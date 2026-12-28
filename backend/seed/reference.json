@@ -1,0 +1,26 @@
+{
+  "sources": [
+    {"code": "kite", "name": "Zerodha Kite Connect", "url": "https://kite.trade/terms/", "storage_status": "unconfirmed", "terms_note": "Owner chose to store Kite data. The PRD says this needs written permission from Zerodha; not yet obtained."},
+    {"code": "nse", "name": "NSE India website", "url": "https://www.nseindia.com/", "storage_status": "unreviewed", "terms_note": "Undocumented public website feeds, read slowly for personal use. Site terms not yet reviewed."},
+    {"code": "fred", "name": "FRED, St. Louis Fed", "url": "https://fred.stlouisfed.org/legal/", "storage_status": "unreviewed", "terms_note": "Public CSV downloads. Check storage and machine-learning terms before model training."},
+    {"code": "claude", "name": "Claude research files", "url": "https://claude.ai/code/routines", "storage_status": "allowed", "terms_note": "Daily research collected from your GitHub repo. Interpretation, not a source of record."},
+    {"code": "manual", "name": "Owner-approved values", "url": "https://www.rbi.org.in/", "storage_status": "allowed", "terms_note": "Public facts entered or approved by the owner, each with its own source link."}
+  ],
+  "indices": ["NIFTY 50", "NIFTY 100", "INDIA VIX", "NIFTY BANK", "NIFTY IT", "NIFTY AUTO", "NIFTY FMCG", "NIFTY PHARMA", "NIFTY METAL", "NIFTY REALTY", "NIFTY ENERGY", "NIFTY FIN SERVICE", "NIFTY MEDIA", "NIFTY PSU BANK", "NIFTY PVT BANK", "NIFTY INFRA", "NIFTY HEALTHCARE", "NIFTY CONSR DURBL", "NIFTY OIL AND GAS",
+              "NIFTY NEXT 50", "NIFTY MIDCAP 150", "NIFTY SMLCAP 250", "NIFTY 500", "NIFTY100 EQL WGT", "NIFTY CHEMICALS", "NIFTY CEMENT", "NIFTY IND DEFENCE", "NIFTY CAPITAL MKT", "NIFTY GS 10YR"],
+  "global_indices": {"GIFT NIFTY": "GIFT Nifty futures index", "US500": "US 500", "JAPAN225": "Japan 225", "HANGSENG": "Hang Seng"},
+  "macro_series": [
+    {"code": "US10Y", "name": "US 10-year Treasury yield", "unit": "percent", "frequency": "daily", "source": "fred", "provider_id": "DGS10", "stale_after_days": 7},
+    {"code": "SP500", "name": "S&P 500", "unit": "index", "frequency": "daily", "source": "fred", "provider_id": "SP500", "stale_after_days": 6},
+    {"code": "VIX_US", "name": "CBOE VIX", "unit": "index", "frequency": "daily", "source": "fred", "provider_id": "VIXCLS", "stale_after_days": 6},
+    {"code": "USDINR", "name": "Rupees per US dollar", "unit": "INR", "frequency": "daily", "source": "fred", "provider_id": "DEXINUS", "stale_after_days": 14},
+    {"code": "BRENT", "name": "Brent crude spot", "unit": "USD/barrel", "frequency": "daily", "source": "fred", "provider_id": "DCOILBRENTEU", "stale_after_days": 14},
+    {"code": "RBI_REPO", "name": "RBI policy repo rate", "unit": "percent", "frequency": "on change", "source": "manual", "provider_id": null, "source_url": "https://www.rbi.org.in/", "stale_after_days": 400},
+    {"code": "INDIA_CPI_YOY", "name": "India CPI inflation, year on year", "unit": "percent", "frequency": "monthly", "source": "manual", "provider_id": null, "source_url": "https://www.mospi.gov.in/", "stale_after_days": 75}
+  ],
+  "macro_values": [
+    {"series": "RBI_REPO", "date": "2025-12-05", "value": "5.25", "source_url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=61749"},
+    {"series": "RBI_REPO", "date": "2026-10-07", "value": "5.50", "source_url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220"},
+    {"series": "RBI_REPO", "date": "2026-12-04", "value": "6.00", "source_url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220"}
+  ]
+}

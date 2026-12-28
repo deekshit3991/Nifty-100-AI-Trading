@@ -1,0 +1,354 @@
+from datetime import date, datetime
+from decimal import Decimal
+
+from sqlalchemy import (BigInteger, Boolean, Date, DateTime, ForeignKey, Index, Integer, Numeric,
+                        SmallInteger, String, Text, UniqueConstraint, func, text)
+from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
+
+TS = DateTime(timezone=True)
+
+
+class Base(DeclarativeBase):
+    type_annotation_map = {datetime: TS, dict: JSONB, list: JSONB, Decimal: Numeric}
+
+
+def pk():
+    return mapped_column(BigInteger, primary_key=True, autoincrement=True)
+
+
+def created():
+    return mapped_column(TS, server_default=func.now())
+
+
+# ---------- operations ----------
+class DataSource(Base):
+    __tablename__ = "data_source"
+    code: Mapped[str] = mapped_column(String(20), primary_key=True)
+    name: Mapped[str] = mapped_column(Text)
+    url: Mapped[str] = mapped_column(Text)
+    terms_note: Mapped[str] = mapped_column(Text)
+    storage_status: Mapped[str] = mapped_column(String(30))
+
+
+class Job(Base):
+    __tablename__ = "job"
+    id: Mapped[int] = pk()
+    name: Mapped[str] = mapped_column(String(50))
+    lane: Mapped[str] = mapped_column(String(20))
+    params: Mapped[dict] = mapped_column(server_default=text("'{}'::jsonb"))
+    status: Mapped[str] = mapped_column(String(20), server_default="queued")
+    trigger: Mapped[str] = mapped_column(String(20), server_default="manual")
+    run_after: Mapped[datetime] = created()
+    attempts: Mapped[int] = mapped_column(SmallInteger, server_default="0")
+    created_at: Mapped[datetime] = created()
+    __table_args__ = (
+        Index("ix_job_claim", "lane", "status", "run_after"),
+        # One waiting or running copy of a job at a time.
+        Index("uq_job_active", "name", unique=True, postgresql_where=text("status in ('queued','running')")),
+    )
+
+
+class IngestionRun(Base):
+    __tablename__ = "ingestion_run"
+    id: Mapped[int] = pk()
+    job_id: Mapped[int | None] = mapped_column(ForeignKey("job.id"), index=True)
+    name: Mapped[str] = mapped_column(String(50), index=True)
+    started_at: Mapped[datetime] = created()
+    heartbeat_at: Mapped[datetime] = created()
+    finished_at: Mapped[datetime | None]
+    status: Mapped[str] = mapped_column(String(20), server_default="running")
+    rows_written: Mapped[int] = mapped_column(server_default="0")
+    progress: Mapped[str | None] = mapped_column(Text)
+    details: Mapped[dict | None]
+    error: Mapped[str | None] = mapped_column(Text)
+
+
+class SourceArtifact(Base):
+    __tablename__ = "source_artifact"
+    id: Mapped[int] = pk()
+    source: Mapped[str] = mapped_column(ForeignKey("data_source.code"))
+    url: Mapped[str] = mapped_column(Text)
+    content_hash: Mapped[str] = mapped_column(String(64))
+    path: Mapped[str] = mapped_column(Text)
+    size: Mapped[int]
+    retrieved_at: Mapped[datetime] = created()
+    run_id: Mapped[int | None] = mapped_column(ForeignKey("ingestion_run.id"))
+    __table_args__ = (UniqueConstraint("url", "content_hash"),)
+
+
+class DataQualityIssue(Base):
+    __tablename__ = "data_quality_issue"
+    id: Mapped[int] = pk()
+    check_name: Mapped[str] = mapped_column(String(50), index=True)
+    severity: Mapped[str] = mapped_column(String(10))
+    instrument_id: Mapped[int | None] = mapped_column(ForeignKey("instrument.id"))
+    on_date: Mapped[date | None]
+    message: Mapped[str] = mapped_column(Text)
+    found_at: Mapped[datetime] = created()
+
+
+class KiteSession(Base):
+    __tablename__ = "kite_session"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    token_encrypted: Mapped[str | None] = mapped_column(Text)
+    login_at: Mapped[datetime | None]
+    expires_at: Mapped[datetime | None]
+    pending_state: Mapped[str | None] = mapped_column(String(64))
+    pending_until: Mapped[datetime | None]
+
+
+# ---------- reference ----------
+class Instrument(Base):
+    __tablename__ = "instrument"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str] = mapped_column(String(10))  # stock | index | global
+    symbol: Mapped[str] = mapped_column(String(40), index=True)
+    isin: Mapped[str | None] = mapped_column(String(12), unique=True)
+    name: Mapped[str] = mapped_column(Text)
+    industry: Mapped[str | None] = mapped_column(Text)
+    is_active: Mapped[bool] = mapped_column(Boolean, server_default="true")
+    __table_args__ = (UniqueConstraint("kind", "symbol"),)
+
+
+class InstrumentMapping(Base):
+    __tablename__ = "instrument_mapping"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"))
+    provider: Mapped[str] = mapped_column(String(20))
+    provider_symbol: Mapped[str] = mapped_column(String(60))
+    provider_token: Mapped[str] = mapped_column(String(30))
+    valid_from: Mapped[date]
+    valid_to: Mapped[date | None]
+    __table_args__ = (Index("uq_mapping_current", "instrument_id", "provider", unique=True,
+                            postgresql_where=text("valid_to is null")),)
+
+
+class UniverseSnapshot(Base):
+    __tablename__ = "universe_snapshot"
+    id: Mapped[int] = pk()
+    index_name: Mapped[str] = mapped_column(String(40))
+    snapshot_date: Mapped[date]
+    content_hash: Mapped[str] = mapped_column(String(64))
+    source_url: Mapped[str] = mapped_column(Text)
+    added: Mapped[list | None]
+    removed: Mapped[list | None]
+    bias_note: Mapped[str] = mapped_column(Text)
+    last_checked_at: Mapped[datetime] = created()
+    created_at: Mapped[datetime] = created()
+
+
+class UniverseMember(Base):
+    __tablename__ = "universe_member"
+    snapshot_id: Mapped[int] = mapped_column(ForeignKey("universe_snapshot.id"), primary_key=True)
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+
+
+class TradingSession(Base):
+    """Past sessions come from actual Nifty 50 bars, so special sessions are included."""
+    __tablename__ = "trading_session"
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    bars_15m: Mapped[int | None]
+
+
+class TradingHoliday(Base):
+    __tablename__ = "trading_holiday"
+    holiday_date: Mapped[date] = mapped_column(primary_key=True)
+    description: Mapped[str] = mapped_column(Text)
+
+
+# ---------- prices ----------
+class MarketBar(Base):
+    __tablename__ = "market_bar"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    interval: Mapped[str] = mapped_column(String(10), primary_key=True)  # day | 15minute
+    ts: Mapped[datetime] = mapped_column(TS, primary_key=True)
+    session_date: Mapped[date]
+    open: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    high: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    low: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    close: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    volume: Mapped[int] = mapped_column(BigInteger)
+    source: Mapped[str] = mapped_column(String(20))  # kite | kite_provisional (official close not out yet)
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+    __table_args__ = (Index("ix_bar_session", "interval", "session_date"),)
+
+
+class PriceSeries(Base):
+    """How far each series is loaded. Updated in the same transaction as its bars."""
+    __tablename__ = "price_series"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    interval: Mapped[str] = mapped_column(String(10), primary_key=True)
+    loaded_from: Mapped[date]
+    loaded_to: Mapped[date]
+    updated_at: Mapped[datetime] = created()
+
+
+class PriceRevision(Base):
+    __tablename__ = "price_revision"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"))
+    kind: Mapped[str] = mapped_column(String(20))  # rebased | corrected
+    ratio: Mapped[Decimal | None] = mapped_column(Numeric(18, 8))
+    details: Mapped[dict | None]
+    detected_at: Mapped[datetime] = created()
+
+
+class PriceFlag(Base):
+    """Bars that need care. Rebuilt by every quality check; the bars themselves are never changed."""
+    __tablename__ = "price_flag"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    interval: Mapped[str] = mapped_column(String(10), primary_key=True)
+    ts: Mapped[datetime] = mapped_column(TS, primary_key=True)
+    kind: Mapped[str] = mapped_column(String(20), primary_key=True)  # demerger | bad_bar
+    session_date: Mapped[date]
+    note: Mapped[str] = mapped_column(Text)
+
+
+class QuoteSnapshot(Base):
+    __tablename__ = "quote_snapshot"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    captured_at: Mapped[datetime] = mapped_column(TS, primary_key=True)
+    quoted_at: Mapped[datetime]
+    last_price: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    average_price: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    volume: Mapped[int | None] = mapped_column(BigInteger)
+    best_bid: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    best_ask: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    spread_bps: Mapped[Decimal | None] = mapped_column(Numeric(12, 4))
+    buy_quantity: Mapped[int | None] = mapped_column(BigInteger)
+    sell_quantity: Mapped[int | None] = mapped_column(BigInteger)
+    lower_circuit: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    upper_circuit: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    depth: Mapped[dict | None]
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+# ---------- events ----------
+class CorporateAction(Base):
+    __tablename__ = "corporate_action"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), index=True)
+    ex_date: Mapped[date]
+    record_date: Mapped[date | None]
+    subject: Mapped[str] = mapped_column(Text)
+    action_types: Mapped[list]
+    price_factor: Mapped[Decimal | None] = mapped_column(Numeric(18, 10))
+    cash_amount: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    published_at: Mapped[datetime | None]
+    first_seen_at: Mapped[datetime] = created()
+    source_url: Mapped[str] = mapped_column(Text)
+    __table_args__ = (UniqueConstraint("instrument_id", "ex_date", "subject"),)
+
+
+class Announcement(Base):
+    __tablename__ = "announcement"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), index=True)
+    seq_id: Mapped[str] = mapped_column(String(30), unique=True)
+    category: Mapped[str] = mapped_column(Text)
+    summary: Mapped[str | None] = mapped_column(Text)
+    attachment_url: Mapped[str | None] = mapped_column(Text)
+    published_at: Mapped[datetime] = mapped_column(TS, index=True)
+    first_seen_at: Mapped[datetime] = created()
+
+
+# ---------- results ----------
+class FinancialFiling(Base):
+    __tablename__ = "financial_filing"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), index=True)
+    feed: Mapped[str] = mapped_column(String(20))  # legacy | insurance | integrated
+    source_key: Mapped[str] = mapped_column(Text)
+    period_end: Mapped[date]
+    basis: Mapped[str] = mapped_column(String(15))  # standalone | consolidated
+    is_revision: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    published_at: Mapped[datetime]
+    xbrl_url: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20), server_default="listed")  # listed|parsed|no_xbrl|failed
+    error: Mapped[str | None] = mapped_column(Text)
+    template: Mapped[str | None] = mapped_column(String(15))
+    raw_facts: Mapped[dict | None]
+    first_seen_at: Mapped[datetime] = created()
+    __table_args__ = (UniqueConstraint("feed", "source_key"),)
+
+
+class ResultFlag(Base):
+    """Results that contradict themselves. Rebuilt by every quality check; the figures stay as filed."""
+    __tablename__ = "result_flag"
+    filing_id: Mapped[int] = mapped_column(ForeignKey("financial_filing.id", ondelete="CASCADE"), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(20), primary_key=True)  # profit_split | year_to_date | scale
+    period_type: Mapped[str] = mapped_column(String(10), primary_key=True)  # quarter | ytd | all
+    note: Mapped[str] = mapped_column(Text)
+
+
+class FinancialFact(Base):
+    __tablename__ = "financial_fact"
+    id: Mapped[int] = pk()
+    filing_id: Mapped[int] = mapped_column(ForeignKey("financial_filing.id", ondelete="CASCADE"))
+    metric: Mapped[str] = mapped_column(String(40))
+    period_type: Mapped[str] = mapped_column(String(10))  # quarter | ytd | instant
+    period_start: Mapped[date | None]
+    period_end: Mapped[date]
+    value: Mapped[Decimal] = mapped_column(Numeric(24, 4))
+    unit: Mapped[str] = mapped_column(String(15))
+    source_tag: Mapped[str] = mapped_column(Text)
+    __table_args__ = (UniqueConstraint("filing_id", "metric", "period_type"),)
+
+
+# ---------- macro ----------
+class MacroSeries(Base):
+    __tablename__ = "macro_series"
+    code: Mapped[str] = mapped_column(String(30), primary_key=True)
+    name: Mapped[str] = mapped_column(Text)
+    unit: Mapped[str] = mapped_column(String(30))
+    frequency: Mapped[str] = mapped_column(String(15))
+    source: Mapped[str] = mapped_column(ForeignKey("data_source.code"))
+    provider_id: Mapped[str | None] = mapped_column(String(40))
+    source_url: Mapped[str] = mapped_column(Text)
+    stale_after_days: Mapped[int]
+
+
+class MacroObservation(Base):
+    """A changed value adds a row, so earlier values stay visible."""
+    __tablename__ = "macro_observation"
+    id: Mapped[int] = pk()
+    series_code: Mapped[str] = mapped_column(ForeignKey("macro_series.code"))
+    observation_date: Mapped[date]
+    value: Mapped[Decimal] = mapped_column(Numeric(20, 6))
+    release_date: Mapped[date | None]
+    source_url: Mapped[str] = mapped_column(Text)
+    first_seen_at: Mapped[datetime] = created()
+    is_latest: Mapped[bool] = mapped_column(Boolean, server_default="true")
+    __table_args__ = (Index("uq_macro_latest", "series_code", "observation_date", unique=True,
+                            postgresql_where=text("is_latest")),)
+
+
+# ---------- Claude research (staging only) ----------
+class ResearchRun(Base):
+    __tablename__ = "research_run"
+    id: Mapped[int] = pk()
+    run_date: Mapped[date] = mapped_column(index=True)
+    content_hash: Mapped[str] = mapped_column(String(64), unique=True)
+    file_name: Mapped[str] = mapped_column(Text)
+    model: Mapped[str | None] = mapped_column(Text)
+    prompt_version: Mapped[str | None] = mapped_column(Text)
+    macro_summary: Mapped[str | None] = mapped_column(Text)
+    gaps: Mapped[list | None]
+    rejected_items: Mapped[list | None]
+    superseded: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    imported_at: Mapped[datetime] = created()
+
+
+class ResearchAssessment(Base):
+    __tablename__ = "research_assessment"
+    id: Mapped[int] = pk()
+    run_id: Mapped[int] = mapped_column(ForeignKey("research_run.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(15))  # filing | macro | proposal
+    instrument_id: Mapped[int | None] = mapped_column(ForeignKey("instrument.id"))
+    announcement_id: Mapped[int | None] = mapped_column(ForeignKey("announcement.id"))
+    source_url: Mapped[str] = mapped_column(Text)
+    payload: Mapped[dict]
+    needs_review: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    review_status: Mapped[str] = mapped_column(String(15), server_default="pending")
+    reviewed_at: Mapped[datetime | None]

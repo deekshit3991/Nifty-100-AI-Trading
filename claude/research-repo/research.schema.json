@@ -1,0 +1,320 @@
+{
+  "$defs": {
+    "FilingItem": {
+      "additionalProperties": false,
+      "properties": {
+        "source_url": {
+          "description": "Link to the original source. Items without one are rejected.",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "symbol": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Symbol",
+          "type": "string"
+        },
+        "seq_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "NSE seq_id of the announcement, when known",
+          "title": "Seq Id"
+        },
+        "category": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Category",
+          "type": "string"
+        },
+        "published_at": {
+          "format": "date-time",
+          "title": "Published At",
+          "type": "string"
+        },
+        "reported_facts": {
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "minItems": 1,
+          "title": "Reported Facts",
+          "type": "array"
+        },
+        "interpretation": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Interpretation",
+          "type": "string"
+        },
+        "impact": {
+          "enum": [
+            "positive",
+            "negative",
+            "neutral",
+            "unclear"
+          ],
+          "title": "Impact",
+          "type": "string"
+        },
+        "materiality": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "title": "Materiality",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "needs_review": {
+          "title": "Needs Review",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "source_url",
+        "symbol",
+        "category",
+        "published_at",
+        "reported_facts",
+        "interpretation",
+        "impact",
+        "materiality",
+        "confidence",
+        "needs_review"
+      ],
+      "title": "FilingItem",
+      "type": "object"
+    },
+    "MacroItem": {
+      "additionalProperties": false,
+      "properties": {
+        "source_url": {
+          "description": "Link to the original source. Items without one are rejected.",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "topic": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Topic",
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Observation",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "observation_date": {
+          "format": "date",
+          "title": "Observation Date",
+          "type": "string"
+        },
+        "interpretation": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Interpretation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_url",
+        "topic",
+        "observation",
+        "observation_date",
+        "interpretation"
+      ],
+      "title": "MacroItem",
+      "type": "object"
+    },
+    "Proposal": {
+      "additionalProperties": false,
+      "properties": {
+        "source_url": {
+          "description": "Link to the original source. Items without one are rejected.",
+          "title": "Source Url",
+          "type": "string"
+        },
+        "series_code": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Series Code",
+          "type": "string"
+        },
+        "observation_date": {
+          "format": "date",
+          "title": "Observation Date",
+          "type": "string"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "string"
+            }
+          ],
+          "title": "Value"
+        },
+        "quote": {
+          "description": "Exact words from the source that state the value",
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Quote",
+          "type": "string"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "maximum": 1,
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "How sure you are of the value. Without it, the owner is asked.",
+          "title": "Confidence"
+        }
+      },
+      "required": [
+        "source_url",
+        "series_code",
+        "observation_date",
+        "value",
+        "quote"
+      ],
+      "title": "Proposal",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "run_date": {
+      "format": "date",
+      "title": "Run Date",
+      "type": "string"
+    },
+    "model": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Model"
+    },
+    "prompt_version": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Prompt Version"
+    },
+    "macro_summary": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Macro Summary",
+      "type": "string"
+    },
+    "macro": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/MacroItem"
+      },
+      "title": "Macro",
+      "type": "array"
+    },
+    "filings": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/FilingItem"
+      },
+      "title": "Filings",
+      "type": "array"
+    },
+    "macro_proposals": {
+      "default": [],
+      "items": {
+        "$ref": "#/$defs/Proposal"
+      },
+      "title": "Macro Proposals",
+      "type": "array"
+    },
+    "gaps": {
+      "default": [],
+      "items": {
+        "maxLength": 4000,
+        "minLength": 1,
+        "type": "string"
+      },
+      "title": "Gaps",
+      "type": "array"
+    }
+  },
+  "required": [
+    "schema_version",
+    "run_date",
+    "macro_summary"
+  ],
+  "title": "ResearchFile",
+  "type": "object"
+}

@@ -1,0 +1,35 @@
+:root { color-scheme: light dark; --page: #f9f9f9; --surface: #fff; --ink: #191919; --muted: #666; --grid: #e7e7e7; --axis: #c2c2c2; --series: #257de0; --link: #1b64be; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #0b0b0b; --surface: #191919; --ink: #efefef; --muted: #9c9c9c; --grid: #303030; --axis: #474747; --series: #338ced; --link: #6aabf1; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; padding: 10px 24px; background: var(--surface); border-bottom: 1px solid var(--grid); }
+nav a { color: var(--muted); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+nav a[aria-current] { color: var(--ink); border-color: var(--series); }
+h1 { font-size: 16px; margin: 0 12px 0 0; } h2 { font-size: 15px; margin: 0; }
+main { max-width: 1240px; margin: 0 auto; padding: 20px 24px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.card { background: var(--surface); border: 1px solid var(--grid); border-radius: 8px; padding: 16px; min-width: 0; }
+.card > header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; } .tiles h2 { margin-bottom: 8px; }
+.muted { color: var(--muted); } .alert { margin: 0; padding: 10px 14px; border: 1px solid #dc3c3d; border-radius: 8px; }
+.scroll { overflow-x: auto; } .tall { max-height: 380px; overflow-y: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; white-space: nowrap; }
+th { color: var(--muted); font-weight: 500; position: sticky; top: 0; background: var(--surface); }
+.detail { white-space: normal; min-width: 200px; } .n { text-align: right; font-variant-numeric: tabular-nums; }
+button, select, input[type=search], .button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 4px 10px; text-decoration: none; cursor: pointer; }
+input[type=search] { cursor: text; } button[aria-pressed=true] { border-color: var(--series); box-shadow: inset 0 0 0 1px var(--series); } button:disabled { opacity: .5; cursor: default; }
+.link { border: 0; padding: 0; background: none; color: var(--link); } a { color: var(--link); } nav a { color: var(--muted); } .button { color: var(--ink); display: inline-block; }
+:focus-visible { outline: 2px solid var(--series); outline-offset: 2px; }
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.upload { color: var(--link); cursor: pointer; } .upload input { position: absolute; width: 1px; height: 1px; opacity: 0; } .upload:focus-within { outline: 2px solid var(--series); }
+.badge { display: inline-flex; align-items: center; gap: 6px; }
+.dot { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; font: 700 10px/1 system-ui; color: #fff; }
+.dot.good { background: #0aac23; } .dot.warning { background: #fbb315; color: #0b0b0b; } .dot.critical { background: #dc3c3d; } .dot.idle { background: #7a7a7a; }
+.chart { position: relative; } .chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.chart text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.grid { stroke: var(--grid); } .cross { stroke: var(--axis); } .line { fill: none; stroke: var(--series); stroke-width: 2; stroke-linejoin: round; }
+.point { fill: var(--series); stroke: var(--surface); stroke-width: 2; }
+.tip { position: absolute; top: 12px; pointer-events: none; background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 8px 10px; color: var(--muted); } .tip strong { color: var(--ink); font-size: 15px; }
+article { padding: 12px 0; border-top: 1px solid var(--grid); } article p, article ul { margin: 4px 0; }

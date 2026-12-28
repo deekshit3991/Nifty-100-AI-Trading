@@ -1,0 +1,71 @@
+name: nifty100
+
+x-backend: &backend
+  image: nifty100-backend:${APP_VERSION:-dev}
+  env_file:
+    - path: .env
+      required: true
+  environment: &backend-env
+    DATABASE_URL: postgresql+psycopg://nifty:${POSTGRES_PASSWORD:?set in .env}@db:5432/nifty
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: nifty
+      POSTGRES_DB: nifty
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nifty -d nifty"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  migrate:
+    <<: *backend
+    build: ./backend
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  api:
+    <<: *backend
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/v1/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+
+  worker:
+    <<: *backend
+    command: ["python", "-m", "app.worker"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    volumes:
+      - raw_data:/data/raw
+      - ./exchange:/exchange
+    stop_grace_period: 30s
+    restart: unless-stopped
+
+  web:
+    image: nifty100-web:${APP_VERSION:-dev}
+    build: ./frontend
+    depends_on:
+      api: { condition: service_healthy }
+    ports:
+      - "127.0.0.1:3000:80"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  raw_data:

@@ -1,0 +1,9 @@
+# Runs published images with no source code on the host:
+#   docker compose -f compose.yaml -f compose.prod.yaml up -d --no-build
+# Set REGISTRY and APP_VERSION in .env. Ports stay on localhost on purpose: this release has no
+# user login, so reach it through an SSH tunnel or a proxy that adds HTTPS and sign-in.
+services:
+  migrate: { image: "${REGISTRY:?set in .env}/nifty100-backend:${APP_VERSION:?set in .env}" }
+  api: { image: "${REGISTRY}/nifty100-backend:${APP_VERSION}" }
+  worker: { image: "${REGISTRY}/nifty100-backend:${APP_VERSION}" }
+  web: { image: "${REGISTRY}/nifty100-web:${APP_VERSION}" }
