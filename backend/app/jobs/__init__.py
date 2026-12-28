@@ -41,6 +41,7 @@ JOBS = {
     "results": ("nse", "results:run"),
     "prices": ("kite", "prices:run"),
     "quotes": ("kite", "quotes:run"),
+    "derivatives": ("kite", "derivatives:run"),
     "macro": ("general", "macro:run"),
     "research_sync": ("general", "research_sync:run"),
     "quality": ("general", "quality_job:run"),

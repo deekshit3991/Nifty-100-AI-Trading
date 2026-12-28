@@ -12,6 +12,7 @@ from ..core.config import settings
 from ..core.crypto import encrypt
 from ..core.db import session_scope
 from ..core.timeutil import now_ist, now_utc
+from ..derivatives import derivatives
 from ..jobs import JOBS, enqueue
 from ..jobs.macro import record
 from ..jobs.universe import apply_constituents
@@ -70,6 +71,7 @@ def kite_callback(request_token: str = "", state: str = "", status: str = "", s=
     row.expires_at = kite_source.token_expiry(row.login_at)
     enqueue(s, "quotes", "login")  # skips itself when the market is closed
     enqueue(s, "prices", "login")
+    enqueue(s, "derivatives", "login")
     return back("connected")
 
 
@@ -240,6 +242,12 @@ def stock_valuation(symbol: str, s=Depends(db)):
     if i.kind != "stock":
         raise HTTPException(404, "Only stocks have a valuation")
     return valuation(s, i)
+
+
+@router.get("/instruments/{symbol}/derivatives")
+def stock_derivatives(symbol: str, s=Depends(db)):
+    """Empty for a stock or index without futures."""
+    return derivatives(s, find(s, symbol))
 
 
 # ---------- research ----------

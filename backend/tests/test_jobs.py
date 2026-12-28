@@ -319,13 +319,13 @@ def test_kite_login_flow(client, db, monkeypatch):
     with db() as s:
         row = s.get(KiteSession, 1)
         assert "secret-token" not in row.token_encrypted
-        assert set(s.scalars(select(Job.name))) == {"prices", "quotes"}
+        assert set(s.scalars(select(Job.name))) == {"prices", "quotes", "derivatives"}
     body = client.get("/api/v1/status").text
     assert '"connected":true' in body and "secret-token" not in body
 
 
 def test_read_endpoints(client, stocks):
-    for path in ("health", "status", "coverage", "macro", "research", "instruments/INFY", "instruments/INFY/bars"):
+    for path in ("health", "status", "coverage", "macro", "research", "instruments/INFY", "instruments/INFY/bars", "instruments/INFY/derivatives"):
         assert client.get(f"/api/v1/{path}").status_code == 200, path
     assert client.get("/api/v1/instruments/NOPE").status_code == 404
     assert client.get("/api/v1/status", headers={"Host": "evil.example"}).status_code == 400

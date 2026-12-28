@@ -48,6 +48,8 @@ details > summary { cursor: pointer; } .fold > summary { display: flex; align-it
 table { width: 100%; border-collapse: separate; border-spacing: 0; } table.fixed { table-layout: fixed; }
 th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--grid); vertical-align: top; white-space: nowrap; }
 .fixed th, .fixed td { overflow: hidden; text-overflow: ellipsis; }
+.nearest td { background: var(--raised); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 28px; } .facts h3 { color: var(--muted); font-weight: 500; } .facts p { margin: 6px 0; }
 tbody tr:hover td { background: var(--raised); }
 th { color: var(--muted); font-size: 13px; font-weight: 500; position: sticky; top: 0; z-index: 1; background: var(--surface); }
 .grip { position: absolute; top: 0; right: 0; width: 11px; height: 100%; cursor: col-resize; touch-action: none; }

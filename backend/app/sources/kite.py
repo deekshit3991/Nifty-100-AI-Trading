@@ -114,11 +114,21 @@ class KiteClient:
                       {"from": f"{start} 00:00:00", "to": f"{end} 23:59:59"})
         return parse_candles(r.json()), r.content
 
+    def futures(self, token: str, start: date, end: date) -> tuple[list[dict], bytes]:
+        """Daily futures bars with open interest. Expired contracts are joined on, so this can go back years."""
+        r = self._get(f"/instruments/historical/{token}/day",
+                      {"from": f"{start} 00:00:00", "to": f"{end} 23:59:59", "continuous": 1, "oi": 1})
+        return [{"session_date": date.fromisoformat(c[0][:10]), "close": Decimal(str(c[4])), "volume": int(c[5] or 0),
+                 "oi": int(c[6] or 0)} for c in r.json()["data"]["candles"]], r.content
+
     def quotes(self, keys: list[str]) -> tuple[dict[str, dict], list[bytes]]:
-        """Full quotes. Kite accepts up to 500 instruments a request and leaves out any it does not know."""
+        """Full quotes. Kite accepts up to 500 instruments a request, but long option
+        names then make the address too long (HTTP 400), so ask for 400. It leaves out any it does not know."""
         out, raw = {}, []
-        for i in range(0, len(keys), 500):
-            r = self._get("/quote", {"i": keys[i:i + 500]})
+        for i in range(0, len(keys), 400):
+            if i:
+                self.sleep(0.7)  # Kite allows about one quote request a second
+            r = self._get("/quote", {"i": keys[i:i + 400]})
             out |= r.json()["data"]
             raw.append(r.content)
         return out, raw

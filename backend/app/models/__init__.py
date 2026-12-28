@@ -224,6 +224,56 @@ class QuoteSnapshot(Base):
     run_id: Mapped[int | None] = mapped_column(BigInteger)
 
 
+# ---------- futures and options ----------
+class FutureBar(Base):
+    """Daily futures history by position: 1 is the contract nearest expiry on that day. Open interest is as Kite
+    supplies it, so days before a split or bonus are in old shares; app/derivatives.py converts them."""
+    __tablename__ = "future_bar"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    position: Mapped[int] = mapped_column(SmallInteger, primary_key=True, autoincrement=False)
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    close: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    volume: Mapped[int] = mapped_column(BigInteger)
+    oi: Mapped[int] = mapped_column(BigInteger)
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+class OptionSummary(Base):
+    """End of day, one row per expiry. Totals cover every strike."""
+    __tablename__ = "option_summary"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    expiry: Mapped[date] = mapped_column(primary_key=True)
+    captured_at: Mapped[datetime]
+    spot: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    future_price: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    call_oi: Mapped[int] = mapped_column(BigInteger)
+    put_oi: Mapped[int] = mapped_column(BigInteger)
+    call_volume: Mapped[int] = mapped_column(BigInteger)
+    put_volume: Mapped[int] = mapped_column(BigInteger)
+    implied_volatility: Mapped[Decimal | None] = mapped_column(Numeric(8, 4))  # at the futures price; 0.2 is 20% a year
+    top_call_strike: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))  # the strike with the most open interest
+    top_put_strike: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+class OptionStrike(Base):
+    """End of day, only strikes near the price: within 15% for stocks and 10% for indices."""
+    __tablename__ = "option_strike"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    expiry: Mapped[date] = mapped_column(primary_key=True)
+    strike: Mapped[Decimal] = mapped_column(Numeric(14, 4), primary_key=True)
+    call_oi: Mapped[int | None] = mapped_column(BigInteger)
+    call_volume: Mapped[int | None] = mapped_column(BigInteger)
+    call_price: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    call_iv: Mapped[Decimal | None] = mapped_column(Numeric(8, 4))
+    put_oi: Mapped[int | None] = mapped_column(BigInteger)
+    put_volume: Mapped[int | None] = mapped_column(BigInteger)
+    put_price: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    put_iv: Mapped[Decimal | None] = mapped_column(Numeric(8, 4))
+
+
 # ---------- events ----------
 class CorporateAction(Base):
     __tablename__ = "corporate_action"

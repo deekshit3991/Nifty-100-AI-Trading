@@ -3,16 +3,19 @@ import { day, num, when } from "./api";
 
 export type Bar = { ts: string; session_date: string; open: string; high: string; low: string; close: string; volume: number };
 export type EventKind = "action" | "result" | "filing";
-export type ChartEvent = { date: string; kind: EventKind; text: string };
+export type ChartEvent = { date: string; kind: EventKind; text: string; note?: string };
+export type OpenInterest = { date: string; oi: number; spot: string | null };
 export type Step = { start: string; eps: number | null };
 
 /** One drawn slot: a bar, or a week or month of them. */
 type Slot = { from: string; to: string; ts: string; o: number; h: number; l: number; c: number; v: number; n: number };
-type Shown = { style: "Line" | "Candles"; volume: boolean; pe: boolean };
+type Shown = { style: "Line" | "Candles"; volume: boolean; pe: boolean; oi: boolean };
 
-const L = 8, R = 68, PRICE = 330, VOLUME = 74, PE = 84, GAP = 22, AXIS = 26, CHIPS = 20;
+const L = 8, R = 68, PRICE = 330, VOLUME = 74, PE = 84, OI = 84, GAP = 22, AXIS = 26, CHIPS = 20;
 const LETTER: Record<EventKind, string> = { action: "A", result: "R", filing: "F" };
 export const EVENT_NAMES: Record<EventKind, string> = { action: "Corporate actions", result: "Results published", filing: "Other filings" };
+
+export const signed = (v: number) => `${v > 0 ? "+" : ""}${num(v, 1)}%`;
 
 function ticks(lo: number, hi: number, count = 4) {
   const raw = (hi - lo) / count || 1, mag = 10 ** Math.floor(Math.log10(raw));
@@ -34,9 +37,9 @@ function group(bars: Bar[], key: (b: Bar) => string): Slot[] {
   return out;
 }
 
-const compact = (v: number) => (v >= 1e7 ? `${num(v / 1e7, 1)} cr` : v >= 1e5 ? `${num(v / 1e5, 1)} lakh` : num(v, 0));
+export const compact = (v: number) => (v >= 1e7 ? `${num(v / 1e7, 1)} cr` : v >= 1e5 ? `${num(v / 1e5, 1)} lakh` : num(v, 0));
 
-export function PriceChart({ bars, intraday, money, show, events, steps }: { bars: Bar[]; intraday: boolean; money: boolean; show: Shown; events: ChartEvent[]; steps: Step[] }) {
+export function PriceChart({ bars, intraday, money, show, events, steps, openInterest }: { bars: Bar[]; intraday: boolean; money: boolean; show: Shown; events: ChartEvent[]; steps: Step[]; openInterest: OpenInterest[] }) {
   const [at, setAt] = useState<number | null>(null);
   const [W, setW] = useState(960);
   const box = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
@@ -66,20 +69,29 @@ export function PriceChart({ bars, intraday, money, show, events, steps }: { bar
     });
   }, [slots, steps]);
   const hasPe = show.pe && pe.some((v) => v != null);
+  const oi = useMemo(() => {
+    const at = new Map(openInterest.map((r) => [r.date, r.oi])), days = openInterest.map((r) => r.date);
+    // A week or month shows its last known day.
+    return slots.map((s) => at.get(s.to) ?? (s.n > 1 ? at.get(days.filter((d) => d <= s.to && d >= s.from).pop() ?? "") : undefined) ?? null);
+  }, [slots, openInterest]);
+  const hasOi = show.oi && oi.some((v) => v != null);
 
   const marked = useMemo(() => {
     const out = new Map<number, ChartEvent[]>();
     for (const e of events) {
       if (e.date < slots[0].from || e.date > slots[last].to) continue;
       const i = slots.findIndex((s) => s.to >= e.date);  // a weekend event lands on the next session
-      out.set(i, [...(out.get(i) ?? []), e]);
+      const here = out.get(i) ?? [];
+      // The two halves of one set of results can be published days apart yet fall on the same session or candle.
+      const twin = e.kind === "result" ? here.findIndex((o) => o.kind === "result" && o.text === e.text) : -1;
+      out.set(i, twin < 0 ? [...here, e] : here.map((o, k) => (k === twin ? { ...o, note: undefined } : o)));
     }
     return [...out].sort((a, b) => a[0] - b[0]);
   }, [events, slots, last]);
 
   const top = marked.length ? CHIPS : 6;
   const volumeTop = top + PRICE + GAP, peTop = volumeTop + (hasVolume ? VOLUME + GAP : 0);
-  const bottom = peTop + (hasPe ? PE + GAP : 0) - GAP + 4, H = bottom + AXIS;
+  const oiTop = peTop + (hasPe ? PE + GAP : 0), bottom = oiTop + (hasOi ? OI + GAP : 0) - GAP + 4, H = bottom + AXIS;
   const x = (i: number) => L + (i + 0.5) * slot;
   const m = useMemo(() => {
     const lo = Math.min(...slots.map((s) => (candles ? s.l : s.c))), hi = Math.max(...slots.map((s) => (candles ? s.h : s.c)));
@@ -94,6 +106,9 @@ export function PriceChart({ bars, intraday, money, show, events, steps }: { bar
   // One freak quarter should not flatten the rest of the line.
   const peLo = known[0] * 0.95, peHi = Math.min(known[known.length - 1], mid * 4) * 1.05;
   const py = (v: number) => peTop + (1 - (Math.min(v, peHi) - peLo) / (peHi - peLo || 1)) * PE;
+
+  const held = oi.filter((v): v is number => v != null), oiLo = Math.min(...held), oiHi = Math.max(...held);
+  const oy = (v: number) => oiTop + 4 + (1 - (v - oiLo) / (oiHi - oiLo || 1)) * (OI - 8);
 
   const line = (values: (number | null)[], f: (v: number) => number) => values.map((v, i) =>
     v == null ? "" : `${i && values[i - 1] != null ? "L" : "M"}${x(i).toFixed(1)},${f(v).toFixed(1)}`).join("");
@@ -138,10 +153,14 @@ export function PriceChart({ bars, intraday, money, show, events, steps }: { bar
         {hasPe && <g><text className="label" x={L} y={peTop - 6}>P/E on the last four quarters (dashed: middle value in this view)</text>
           <line className="mid" x1={L} x2={W - R} y1={py(mid)} y2={py(mid)} /><text x={W - R + 8} y={py(mid) + 4}>{num(mid, 1)}</text>
           <path className="line thin" d={line(pe, py)} /></g>}
+        {hasOi && <g><text className="label" x={L} y={oiTop - 6}>Futures open interest, all months (not from zero)</text>
+          <text x={W - R + 8} y={oy(oiHi) + 6}>{compact(oiHi)}</text><text x={W - R + 8} y={oy(oiLo) + 2}>{compact(oiLo)}</text>
+          <path className="line thin" d={line(oi, oy)} /></g>}
         {axis.map((k, n) => <text key={k} x={n === 0 ? L : n === axis.length - 1 ? W - R : x(k)} y={H - 6} textAnchor={n === 0 ? "start" : n === axis.length - 1 ? "end" : "middle"}>{intraday ? when(slots[k].ts) : day(slots[k].to)}</text>)}
         {s && i != null && <><line className="cross" x1={x(i)} x2={x(i)} y1={top} y2={bottom} />
           {!candles && <circle className="point" cx={x(i)} cy={y(s.c)} r={5} />}
-          {hasPe && pe[i] != null && <circle className="point" cx={x(i)} cy={py(pe[i]!)} r={4} />}</>}
+          {hasPe && pe[i] != null && <circle className="point" cx={x(i)} cy={py(pe[i]!)} r={4} />}
+          {hasOi && oi[i] != null && <circle className="point" cx={x(i)} cy={oy(oi[i]!)} r={4} />}</>}
       </svg>
       {s && i != null && (
         <div className="tip" style={i > last / 2 ? { left: 12 } : { right: R + 8 }}>
@@ -150,7 +169,8 @@ export function PriceChart({ bars, intraday, money, show, events, steps }: { bar
           <div>Open {num(s.o)} · High {num(s.h)} · Low {num(s.l)}</div>
           {s.v > 0 && <div>Volume {num(s.v, 0)}</div>}
           {pe[i] != null && <div>P/E {num(pe[i], 1)}</div>}
-          {here.slice(0, 5).map((e, k) => <div key={k} className="what"><i className={`key ${e.kind}`} />{e.text}</div>)}
+          {oi[i] != null && <div>Open interest {compact(oi[i]!)}{i > 0 && !!oi[i - 1] && ` (${signed((oi[i]! / oi[i - 1]! - 1) * 100)})`}</div>}
+          {here.slice(0, 5).map((e, k) => <div key={k} className="what"><i className={`key ${e.kind}`} />{e.text}{e.note && `, ${e.note}`}</div>)}
           {here.length > 5 && <div>and {here.length - 5} more</div>}
         </div>
       )}
