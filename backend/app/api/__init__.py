@@ -19,9 +19,13 @@ from ..jobs.universe import apply_constituents
 from ..models import (Announcement, CorporateAction, DataSource, FinancialFact, FinancialFiling, Instrument,
                       KiteSession, MarketBar, PriceFlag, PriceRevision, QuoteSnapshot, ResultFlag,
                       ResearchAssessment, ResearchRun, UniverseSnapshot)
+from ..regime import explain, load, market
+from ..screen import one, overview
 from ..sources import SourceError
 from ..sources import kite as kite_source
 from ..sources.nse import parse_constituents
+from ..paper import overview as paper_overview
+from ..strategy import STUDY, backtest, candlesticks, evening, longer_trades, named_strategies, quick_trades, six_strategies
 from ..valuation import valuation
 
 router = APIRouter()
@@ -248,6 +252,75 @@ def stock_valuation(symbol: str, s=Depends(db)):
 def stock_derivatives(symbol: str, s=Depends(db)):
     """Empty for a stock or index without futures."""
     return derivatives(s, find(s, symbol))
+
+
+@router.get("/screen")
+def screen(s=Depends(db)):
+    return overview(s)
+
+
+@router.get("/instruments/{symbol}/screen")
+def stock_screen(symbol: str, s=Depends(db)):
+    return one(s, find(s, symbol).id)
+
+
+@router.get("/strategy")
+def strategy(s=Depends(db)):
+    return evening(s)
+
+
+@router.get("/strategy/backtest")
+def strategy_backtest(s=Depends(db)):
+    return backtest(s)
+
+
+@router.get("/strategy/study")
+def strategy_study(s=Depends(db)):
+    return backtest(s, STUDY)
+
+
+@router.get("/strategy/intraday")
+def strategy_intraday():
+    return quick_trades()
+
+
+@router.get("/strategy/named")
+def strategy_named():
+    return named_strategies()
+
+
+@router.get("/strategy/six")
+def strategy_six():
+    return six_strategies()
+
+
+@router.get("/strategy/candles")
+def strategy_candles():
+    return candlesticks()
+
+
+@router.get("/strategy/longer")
+def strategy_longer():
+    return longer_trades()
+
+
+@router.get("/paper")
+def paper(s=Depends(db)):
+    return paper_overview(s)
+
+
+@router.get("/regime")
+def regime(day: date | None = None, s=Depends(db)):
+    return market(s, day, now_utc())
+
+
+@router.get("/regime/{day}/detail")
+def regime_detail(day: date, s=Depends(db)):
+    """Worked out on request from the stored prices, with the same code as the score."""
+    m = load(s)
+    if day not in m.sessions:
+        raise HTTPException(404, "Not a trading session")
+    return explain(m, day)
 
 
 # ---------- research ----------

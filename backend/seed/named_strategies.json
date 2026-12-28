@@ -1,0 +1,2663 @@
+{
+ "until": "2026-12-28",
+ "periods": [
+  "2023-24",
+  "2025",
+  "2026"
+ ],
+ "charges": {
+  "day": 0.083,
+  "days": 0.238
+ },
+ "slip": 0.05,
+ "rows": [
+  {
+   "key": "ema_day_buy",
+   "family": "EMA crossover",
+   "name": "EMA 9 crosses above EMA 18",
+   "leaves": "When it crosses back, or at 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 44390,
+    "before": 0.029,
+    "after": -0.154,
+    "excess": -0.171,
+    "win": 0.816,
+    "loss": -0.65,
+    "won": 33.9,
+    "bars": 10.5
+   },
+   "years": [
+    {
+     "trades": 21725,
+     "before": 0.037,
+     "after": -0.146,
+     "excess": -0.168,
+     "win": 0.869,
+     "loss": -0.665,
+     "won": 33.8,
+     "bars": 10.5
+    },
+    {
+     "trades": 11336,
+     "before": 0.034,
+     "after": -0.149,
+     "excess": -0.174,
+     "win": 0.758,
+     "loss": -0.616,
+     "won": 34.0,
+     "bars": 10.6
+    },
+    {
+     "trades": 11329,
+     "before": 0.009,
+     "after": -0.173,
+     "excess": -0.172,
+     "win": 0.774,
+     "loss": -0.656,
+     "won": 33.8,
+     "bars": 10.5
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 8649,
+      "before": 0.037,
+      "after": -0.146,
+      "excess": -0.168,
+      "win": 0.992,
+      "loss": -0.824,
+      "won": 37.3,
+      "bars": 11.5
+     },
+     "without": {
+      "trades": 35741,
+      "before": 0.027,
+      "after": -0.156,
+      "excess": -0.171,
+      "win": 0.768,
+      "loss": -0.611,
+      "won": 33.0,
+      "bars": 10.3
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 24888,
+      "before": 0.046,
+      "after": -0.137,
+      "excess": -0.164,
+      "win": 0.807,
+      "loss": -0.648,
+      "won": 35.1,
+      "bars": 10.8
+     },
+     "without": {
+      "trades": 19502,
+      "before": 0.007,
+      "after": -0.175,
+      "excess": -0.179,
+      "win": 0.829,
+      "loss": -0.653,
+      "won": 32.2,
+      "bars": 10.1
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 23883,
+      "before": 0.023,
+      "after": -0.16,
+      "excess": -0.171,
+      "win": 0.817,
+      "loss": -0.648,
+      "won": 33.3,
+      "bars": 10.4
+     },
+     "without": {
+      "trades": 20507,
+      "before": 0.036,
+      "after": -0.147,
+      "excess": -0.171,
+      "win": 0.816,
+      "loss": -0.653,
+      "won": 34.5,
+      "bars": 10.7
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 5193,
+      "before": 0.03,
+      "after": -0.152,
+      "excess": -0.16,
+      "win": 0.76,
+      "loss": -0.61,
+      "won": 33.4,
+      "bars": 10.0
+     },
+     "without": {
+      "trades": 39197,
+      "before": 0.029,
+      "after": -0.154,
+      "excess": -0.172,
+      "win": 0.824,
+      "loss": -0.656,
+      "won": 33.9,
+      "bars": 10.6
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 417,
+    "before": 0.118,
+    "after": -0.065,
+    "excess": -0.12,
+    "win": 0.987,
+    "loss": -0.733,
+    "won": 38.8,
+    "bars": 11.2
+   },
+   "lengths": [
+    {
+     "pair": "5/20",
+     "trades": 55255,
+     "before": 0.017,
+     "after": -0.166,
+     "excess": -0.177,
+     "win": 0.812,
+     "loss": -0.605,
+     "won": 31.0,
+     "bars": 9.3
+    },
+    {
+     "pair": "9/21",
+     "trades": 41180,
+     "before": 0.027,
+     "after": -0.156,
+     "excess": -0.174,
+     "win": 0.816,
+     "loss": -0.658,
+     "won": 34.1,
+     "bars": 10.8
+    },
+    {
+     "pair": "12/26",
+     "trades": 32402,
+     "before": 0.031,
+     "after": -0.152,
+     "excess": -0.176,
+     "win": 0.813,
+     "loss": -0.687,
+     "won": 35.7,
+     "bars": 11.7
+    },
+    {
+     "pair": "20/50",
+     "trades": 18674,
+     "before": 0.03,
+     "after": -0.153,
+     "excess": -0.173,
+     "win": 0.806,
+     "loss": -0.725,
+     "won": 37.4,
+     "bars": 12.7
+    }
+   ]
+  },
+  {
+   "key": "ema_day_short",
+   "family": "EMA crossover",
+   "name": "EMA 9 crosses below EMA 18, sold short",
+   "leaves": "When it crosses back, or at 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 44497,
+    "before": 0.041,
+    "after": -0.142,
+    "excess": -0.174,
+    "win": 0.732,
+    "loss": -0.62,
+    "won": 35.4,
+    "bars": 10.3
+   },
+   "years": [
+    {
+     "trades": 21632,
+     "before": 0.046,
+     "after": -0.137,
+     "excess": -0.169,
+     "win": 0.76,
+     "loss": -0.617,
+     "won": 34.9,
+     "bars": 10.1
+    },
+    {
+     "trades": 11296,
+     "before": 0.025,
+     "after": -0.158,
+     "excess": -0.187,
+     "win": 0.661,
+     "loss": -0.593,
+     "won": 34.7,
+     "bars": 10.3
+    },
+    {
+     "trades": 11569,
+     "before": 0.045,
+     "after": -0.137,
+     "excess": -0.172,
+     "win": 0.747,
+     "loss": -0.652,
+     "won": 36.8,
+     "bars": 10.7
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 6477,
+      "before": 0.096,
+      "after": -0.087,
+      "excess": -0.14,
+      "win": 0.972,
+      "loss": -0.765,
+      "won": 39.1,
+      "bars": 10.8
+     },
+     "without": {
+      "trades": 38020,
+      "before": 0.031,
+      "after": -0.152,
+      "excess": -0.18,
+      "win": 0.686,
+      "loss": -0.597,
+      "won": 34.7,
+      "bars": 10.2
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 28273,
+      "before": 0.058,
+      "after": -0.124,
+      "excess": -0.172,
+      "win": 0.772,
+      "loss": -0.643,
+      "won": 36.6,
+      "bars": 10.7
+     },
+     "without": {
+      "trades": 16224,
+      "before": 0.01,
+      "after": -0.173,
+      "excess": -0.179,
+      "win": 0.653,
+      "loss": -0.582,
+      "won": 33.1,
+      "bars": 9.6
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 15951,
+      "before": 0.037,
+      "after": -0.145,
+      "excess": -0.176,
+      "win": 0.704,
+      "loss": -0.617,
+      "won": 35.7,
+      "bars": 10.2
+     },
+     "without": {
+      "trades": 28546,
+      "before": 0.042,
+      "after": -0.14,
+      "excess": -0.173,
+      "win": 0.747,
+      "loss": -0.622,
+      "won": 35.2,
+      "bars": 10.3
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 6441,
+      "before": 0.067,
+      "after": -0.115,
+      "excess": -0.171,
+      "win": 0.719,
+      "loss": -0.589,
+      "won": 36.2,
+      "bars": 9.9
+     },
+     "without": {
+      "trades": 38056,
+      "before": 0.036,
+      "after": -0.147,
+      "excess": -0.175,
+      "win": 0.734,
+      "loss": -0.625,
+      "won": 35.2,
+      "bars": 10.3
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 413,
+    "before": 0.126,
+    "after": -0.056,
+    "excess": -0.129,
+    "win": 0.895,
+    "loss": -0.749,
+    "won": 42.1,
+    "bars": 10.6
+   },
+   "lengths": [
+    {
+     "pair": "5/20",
+     "trades": 55628,
+     "before": 0.033,
+     "after": -0.15,
+     "excess": -0.176,
+     "win": 0.734,
+     "loss": -0.576,
+     "won": 32.5,
+     "bars": 9.2
+    },
+    {
+     "pair": "9/21",
+     "trades": 41237,
+     "before": 0.041,
+     "after": -0.142,
+     "excess": -0.174,
+     "win": 0.737,
+     "loss": -0.63,
+     "won": 35.7,
+     "bars": 10.5
+    },
+    {
+     "pair": "12/26",
+     "trades": 32439,
+     "before": 0.047,
+     "after": -0.136,
+     "excess": -0.173,
+     "win": 0.745,
+     "loss": -0.654,
+     "won": 37.0,
+     "bars": 11.3
+    },
+    {
+     "pair": "20/50",
+     "trades": 18614,
+     "before": 0.05,
+     "after": -0.133,
+     "excess": -0.174,
+     "win": 0.736,
+     "loss": -0.697,
+     "won": 39.3,
+     "bars": 12.3
+    }
+   ]
+  },
+  {
+   "key": "ema_swing",
+   "family": "EMA crossover",
+   "name": "EMA 9 crosses above EMA 18, held overnight",
+   "leaves": "When it crosses back",
+   "same_day": false,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 51070,
+    "before": 0.165,
+    "after": -0.173,
+    "excess": -0.321,
+    "win": 2.16,
+    "loss": -0.941,
+    "won": 24.7,
+    "bars": 22.6
+   },
+   "years": [
+    {
+     "trades": 25025,
+     "before": 0.231,
+     "after": -0.107,
+     "excess": -0.301,
+     "win": 2.269,
+     "loss": -0.928,
+     "won": 25.7,
+     "bars": 23.1
+    },
+    {
+     "trades": 12979,
+     "before": 0.155,
+     "after": -0.183,
+     "excess": -0.336,
+     "win": 2.035,
+     "loss": -0.896,
+     "won": 24.3,
+     "bars": 22.5
+    },
+    {
+     "trades": 13066,
+     "before": 0.046,
+     "after": -0.291,
+     "excess": -0.345,
+     "win": 2.057,
+     "loss": -1.008,
+     "won": 23.4,
+     "bars": 21.5
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 9921,
+      "before": 0.249,
+      "after": -0.089,
+      "excess": -0.283,
+      "win": 2.52,
+      "loss": -1.163,
+      "won": 29.2,
+      "bars": 26.4
+     },
+     "without": {
+      "trades": 41149,
+      "before": 0.144,
+      "after": -0.194,
+      "excess": -0.33,
+      "win": 2.053,
+      "loss": -0.891,
+      "won": 23.7,
+      "bars": 21.6
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 28486,
+      "before": 0.214,
+      "after": -0.124,
+      "excess": -0.319,
+      "win": 2.164,
+      "loss": -0.936,
+      "won": 26.2,
+      "bars": 23.7
+     },
+     "without": {
+      "trades": 22584,
+      "before": 0.103,
+      "after": -0.235,
+      "excess": -0.324,
+      "win": 2.153,
+      "loss": -0.946,
+      "won": 22.9,
+      "bars": 21.2
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 27525,
+      "before": 0.155,
+      "after": -0.183,
+      "excess": -0.319,
+      "win": 2.145,
+      "loss": -0.933,
+      "won": 24.4,
+      "bars": 22.2
+     },
+     "without": {
+      "trades": 23545,
+      "before": 0.175,
+      "after": -0.163,
+      "excess": -0.324,
+      "win": 2.176,
+      "loss": -0.95,
+      "won": 25.2,
+      "bars": 23.0
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 6075,
+      "before": 0.127,
+      "after": -0.211,
+      "excess": -0.325,
+      "win": 2.024,
+      "loss": -0.911,
+      "won": 23.9,
+      "bars": 21.6
+     },
+     "without": {
+      "trades": 44995,
+      "before": 0.17,
+      "after": -0.168,
+      "excess": -0.321,
+      "win": 2.177,
+      "loss": -0.945,
+      "won": 24.9,
+      "bars": 22.7
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 489,
+    "before": 0.464,
+    "after": 0.126,
+    "excess": -0.179,
+    "win": 2.858,
+    "loss": -1.166,
+    "won": 32.1,
+    "bars": 28.2
+   },
+   "lengths": [
+    {
+     "pair": "5/20",
+     "trades": 64231,
+     "before": 0.128,
+     "after": -0.21,
+     "excess": -0.328,
+     "win": 1.989,
+     "loss": -0.85,
+     "won": 22.6,
+     "bars": 17.9
+    },
+    {
+     "pair": "9/21",
+     "trades": 47165,
+     "before": 0.173,
+     "after": -0.165,
+     "excess": -0.321,
+     "win": 2.269,
+     "loss": -0.965,
+     "won": 24.7,
+     "bars": 24.5
+    },
+    {
+     "pair": "12/26",
+     "trades": 36669,
+     "before": 0.215,
+     "after": -0.123,
+     "excess": -0.318,
+     "win": 2.582,
+     "loss": -1.062,
+     "won": 25.8,
+     "bars": 31.6
+    },
+    {
+     "pair": "20/50",
+     "trades": 20660,
+     "before": 0.318,
+     "after": -0.021,
+     "excess": -0.314,
+     "win": 3.443,
+     "loss": -1.36,
+     "won": 27.9,
+     "bars": 56.8
+    }
+   ]
+  },
+  {
+   "key": "ema_daily",
+   "family": "EMA crossover",
+   "name": "EMA 9 crosses above EMA 18 on daily bars",
+   "leaves": "When it crosses back",
+   "same_day": false,
+   "daily": true,
+   "passes": false,
+   "all": {
+    "trades": 2051,
+    "before": 2.482,
+    "after": 2.139,
+    "excess": -0.175,
+    "win": 14.278,
+    "loss": -3.961,
+    "won": 33.4,
+    "bars": 24.1
+   },
+   "years": [
+    {
+     "trades": 906,
+     "before": 5.518,
+     "after": 5.169,
+     "excess": 0.473,
+     "win": 18.399,
+     "loss": -3.675,
+     "won": 40.1,
+     "bars": 28.9
+    },
+    {
+     "trades": 608,
+     "before": 0.557,
+     "after": 0.219,
+     "excess": -0.479,
+     "win": 9.965,
+     "loss": -4.212,
+     "won": 31.2,
+     "bars": 22.2
+    },
+    {
+     "trades": 537,
+     "before": -0.461,
+     "after": -0.797,
+     "excess": -0.923,
+     "win": 9.192,
+     "loss": -4.086,
+     "won": 24.8,
+     "bars": 18.2
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 549,
+      "before": 3.313,
+      "after": 2.969,
+      "excess": 0.909,
+      "win": 16.321,
+      "loss": -4.564,
+      "won": 36.1,
+      "bars": 26.2
+     },
+     "without": {
+      "trades": 1502,
+      "before": 2.178,
+      "after": 1.836,
+      "excess": -0.571,
+      "win": 13.448,
+      "loss": -3.752,
+      "won": 32.5,
+      "bars": 23.3
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 1514,
+      "before": 2.777,
+      "after": 2.433,
+      "excess": 0.012,
+      "win": 14.455,
+      "loss": -3.911,
+      "won": 34.5,
+      "bars": 25.3
+     },
+     "without": {
+      "trades": 537,
+      "before": 1.651,
+      "after": 1.31,
+      "excess": -0.703,
+      "win": 13.708,
+      "loss": -4.093,
+      "won": 30.4,
+      "bars": 20.8
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 1553,
+      "before": 2.525,
+      "after": 2.182,
+      "excess": -0.034,
+      "win": 13.901,
+      "loss": -4.047,
+      "won": 34.7,
+      "bars": 24.8
+     },
+     "without": {
+      "trades": 498,
+      "before": 2.347,
+      "after": 2.004,
+      "excess": -0.613,
+      "win": 15.658,
+      "loss": -3.714,
+      "won": 29.5,
+      "bars": 22.0
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 447,
+      "before": 2.356,
+      "after": 2.014,
+      "excess": -0.74,
+      "win": 12.159,
+      "loss": -3.922,
+      "won": 36.9,
+      "bars": 25.7
+     },
+     "without": {
+      "trades": 1604,
+      "before": 2.517,
+      "after": 2.174,
+      "excess": -0.017,
+      "win": 14.949,
+      "loss": -3.971,
+      "won": 32.5,
+      "bars": 23.7
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 117,
+    "before": 0.85,
+    "after": 0.511,
+    "excess": -1.269,
+    "win": 8.966,
+    "loss": -4.05,
+    "won": 35.0,
+    "bars": 25.6
+   },
+   "lengths": [
+    {
+     "pair": "5/20",
+     "trades": 2587,
+     "before": 1.923,
+     "after": 1.581,
+     "excess": -0.203,
+     "win": 12.575,
+     "loss": -3.403,
+     "won": 31.2,
+     "bars": 19.0
+    },
+    {
+     "pair": "9/21",
+     "trades": 1878,
+     "before": 2.67,
+     "after": 2.327,
+     "excess": -0.046,
+     "win": 15.373,
+     "loss": -4.01,
+     "won": 32.7,
+     "bars": 25.6
+    },
+    {
+     "pair": "12/26",
+     "trades": 1357,
+     "before": 2.961,
+     "after": 2.618,
+     "excess": -0.118,
+     "win": 17.582,
+     "loss": -4.514,
+     "won": 32.3,
+     "bars": 32.4
+    },
+    {
+     "pair": "20/50",
+     "trades": 655,
+     "before": 3.065,
+     "after": 2.721,
+     "excess": -0.872,
+     "win": 19.459,
+     "loss": -5.744,
+     "won": 33.6,
+     "bars": 54.1
+    }
+   ]
+  },
+  {
+   "key": "ema_daily_trend",
+   "family": "EMA crossover",
+   "name": "The same, only above the 200-day average",
+   "leaves": "When it crosses back",
+   "same_day": false,
+   "daily": true,
+   "passes": false,
+   "all": {
+    "trades": 1150,
+    "before": 2.263,
+    "after": 1.921,
+    "excess": -0.029,
+    "win": 14.201,
+    "loss": -4.021,
+    "won": 32.6,
+    "bars": 23.4
+   },
+   "years": [
+    {
+     "trades": 567,
+     "before": 4.315,
+     "after": 3.968,
+     "excess": 0.182,
+     "win": 17.534,
+     "loss": -3.952,
+     "won": 36.9,
+     "bars": 26.4
+    },
+    {
+     "trades": 317,
+     "before": 0.52,
+     "after": 0.182,
+     "excess": -0.186,
+     "win": 9.751,
+     "loss": -3.975,
+     "won": 30.3,
+     "bars": 22.2
+    },
+    {
+     "trades": 266,
+     "before": -0.032,
+     "after": -0.369,
+     "excess": -0.29,
+     "win": 10.352,
+     "loss": -4.198,
+     "won": 26.3,
+     "bars": 18.6
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 332,
+      "before": 3.607,
+      "after": 3.262,
+      "excess": 1.22,
+      "win": 17.2,
+      "loss": -4.73,
+      "won": 36.4,
+      "bars": 26.7
+     },
+     "without": {
+      "trades": 818,
+      "before": 1.718,
+      "after": 1.377,
+      "excess": -0.536,
+      "win": 12.773,
+      "loss": -3.755,
+      "won": 31.1,
+      "bars": 22.1
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 836,
+      "before": 2.185,
+      "after": 1.843,
+      "excess": -0.068,
+      "win": 13.438,
+      "loss": -4.059,
+      "won": 33.7,
+      "bars": 24.3
+     },
+     "without": {
+      "trades": 314,
+      "before": 2.473,
+      "after": 2.13,
+      "excess": 0.076,
+      "win": 16.517,
+      "loss": -3.924,
+      "won": 29.6,
+      "bars": 21.3
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 972,
+      "before": 2.375,
+      "after": 2.032,
+      "excess": 0.106,
+      "win": 14.191,
+      "loss": -4.104,
+      "won": 33.5,
+      "bars": 24.1
+     },
+     "without": {
+      "trades": 178,
+      "before": 1.657,
+      "after": 1.316,
+      "excess": -0.765,
+      "win": 14.272,
+      "loss": -3.606,
+      "won": 27.5,
+      "bars": 20.1
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 256,
+      "before": 2.256,
+      "after": 1.914,
+      "excess": -0.588,
+      "win": 12.646,
+      "loss": -3.905,
+      "won": 35.2,
+      "bars": 25.0
+     },
+     "without": {
+      "trades": 894,
+      "before": 2.266,
+      "after": 1.923,
+      "excess": 0.131,
+      "win": 14.692,
+      "loss": -4.052,
+      "won": 31.9,
+      "bars": 23.0
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 72,
+    "before": 1.141,
+    "after": 0.801,
+    "excess": -0.813,
+    "win": 8.369,
+    "loss": -4.015,
+    "won": 38.9,
+    "bars": 26.2
+   },
+   "lengths": []
+  },
+  {
+   "key": "band_day_buy",
+   "family": "Mean reversion",
+   "name": "Falls below the lower Bollinger band",
+   "leaves": "At the 20-bar average, 1% stop, or 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 44709,
+    "before": -0.027,
+    "after": -0.21,
+    "excess": -0.179,
+    "win": 0.55,
+    "loss": -0.808,
+    "won": 44.0,
+    "bars": 8.5
+   },
+   "years": [
+    {
+     "trades": 21330,
+     "before": -0.034,
+     "after": -0.216,
+     "excess": -0.182,
+     "win": 0.568,
+     "loss": -0.817,
+     "won": 43.3,
+     "bars": 8.2
+    },
+    {
+     "trades": 11642,
+     "before": -0.041,
+     "after": -0.223,
+     "excess": -0.179,
+     "win": 0.509,
+     "loss": -0.783,
+     "won": 43.3,
+     "bars": 8.6
+    },
+    {
+     "trades": 11737,
+     "before": -0.002,
+     "after": -0.185,
+     "excess": -0.174,
+     "win": 0.558,
+     "loss": -0.818,
+     "won": 46.0,
+     "bars": 8.9
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 10513,
+      "before": -0.027,
+      "after": -0.21,
+      "excess": -0.182,
+      "win": 0.724,
+      "loss": -0.851,
+      "won": 40.7,
+      "bars": 7.7
+     },
+     "without": {
+      "trades": 34196,
+      "before": -0.027,
+      "after": -0.21,
+      "excess": -0.179,
+      "win": 0.502,
+      "loss": -0.794,
+      "won": 45.1,
+      "bars": 8.7
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 13212,
+      "before": -0.011,
+      "after": -0.194,
+      "excess": -0.179,
+      "win": 0.539,
+      "loss": -0.797,
+      "won": 45.2,
+      "bars": 8.6
+     },
+     "without": {
+      "trades": 31497,
+      "before": -0.034,
+      "after": -0.217,
+      "excess": -0.18,
+      "win": 0.556,
+      "loss": -0.812,
+      "won": 43.6,
+      "bars": 8.4
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 24532,
+      "before": -0.024,
+      "after": -0.207,
+      "excess": -0.182,
+      "win": 0.537,
+      "loss": -0.804,
+      "won": 44.6,
+      "bars": 8.4
+     },
+     "without": {
+      "trades": 20177,
+      "before": -0.031,
+      "after": -0.213,
+      "excess": -0.176,
+      "win": 0.568,
+      "loss": -0.812,
+      "won": 43.4,
+      "bars": 8.6
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 5809,
+      "before": -0.028,
+      "after": -0.211,
+      "excess": -0.181,
+      "win": 0.527,
+      "loss": -0.793,
+      "won": 44.1,
+      "bars": 8.5
+     },
+     "without": {
+      "trades": 38900,
+      "before": -0.027,
+      "after": -0.21,
+      "excess": -0.179,
+      "win": 0.554,
+      "loss": -0.81,
+      "won": 44.0,
+      "bars": 8.5
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 350,
+    "before": -0.034,
+    "after": -0.217,
+    "excess": -0.231,
+    "win": 0.58,
+    "loss": -0.828,
+    "won": 43.4,
+    "bars": 8.2
+   },
+   "lengths": []
+  },
+  {
+   "key": "band_day_short",
+   "family": "Mean reversion",
+   "name": "Rises above the upper Bollinger band, sold short",
+   "leaves": "At the 20-bar average, 1% stop, or 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 47381,
+    "before": 0.002,
+    "after": -0.181,
+    "excess": -0.181,
+    "win": 0.557,
+    "loss": -0.832,
+    "won": 46.9,
+    "bars": 8.4
+   },
+   "years": [
+    {
+     "trades": 23793,
+     "before": 0.01,
+     "after": -0.173,
+     "excess": -0.181,
+     "win": 0.571,
+     "loss": -0.836,
+     "won": 47.1,
+     "bars": 8.3
+    },
+    {
+     "trades": 11771,
+     "before": -0.02,
+     "after": -0.203,
+     "excess": -0.178,
+     "win": 0.525,
+     "loss": -0.807,
+     "won": 45.3,
+     "bars": 8.6
+    },
+    {
+     "trades": 11817,
+     "before": 0.009,
+     "after": -0.174,
+     "excess": -0.186,
+     "win": 0.558,
+     "loss": -0.85,
+     "won": 48.0,
+     "bars": 8.5
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 17136,
+      "before": -0.006,
+      "after": -0.189,
+      "excess": -0.184,
+      "win": 0.704,
+      "loss": -0.879,
+      "won": 43.6,
+      "bars": 7.8
+     },
+     "without": {
+      "trades": 30245,
+      "before": 0.007,
+      "after": -0.176,
+      "excess": -0.18,
+      "win": 0.482,
+      "loss": -0.802,
+      "won": 48.7,
+      "bars": 8.8
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 20244,
+      "before": 0.016,
+      "after": -0.166,
+      "excess": -0.176,
+      "win": 0.568,
+      "loss": -0.853,
+      "won": 48.3,
+      "bars": 8.3
+     },
+     "without": {
+      "trades": 27137,
+      "before": -0.009,
+      "after": -0.191,
+      "excess": -0.185,
+      "win": 0.548,
+      "loss": -0.817,
+      "won": 45.8,
+      "bars": 8.5
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 17959,
+      "before": -0.021,
+      "after": -0.204,
+      "excess": -0.189,
+      "win": 0.542,
+      "loss": -0.82,
+      "won": 45.2,
+      "bars": 8.5
+     },
+     "without": {
+      "trades": 29422,
+      "before": 0.016,
+      "after": -0.166,
+      "excess": -0.177,
+      "win": 0.565,
+      "loss": -0.839,
+      "won": 47.9,
+      "bars": 8.4
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 7510,
+      "before": -0.0,
+      "after": -0.183,
+      "excess": -0.192,
+      "win": 0.536,
+      "loss": -0.823,
+      "won": 47.1,
+      "bars": 8.5
+     },
+     "without": {
+      "trades": 39871,
+      "before": 0.003,
+      "after": -0.18,
+      "excess": -0.179,
+      "win": 0.561,
+      "loss": -0.833,
+      "won": 46.8,
+      "bars": 8.4
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 665,
+    "before": -0.016,
+    "after": -0.199,
+    "excess": -0.212,
+    "win": 0.682,
+    "loss": -0.88,
+    "won": 43.6,
+    "bars": 7.8
+   },
+   "lengths": []
+  },
+  {
+   "key": "market_day_buy",
+   "family": "Mean reversion",
+   "name": "Falls 1.5% behind the Nifty 100 today",
+   "leaves": "When half the gap closes, 1% stop, or 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 15853,
+    "before": -0.003,
+    "after": -0.185,
+    "excess": -0.186,
+    "win": 0.757,
+    "loss": -0.823,
+    "won": 40.4,
+    "bars": 8.8
+   },
+   "years": [
+    {
+     "trades": 8044,
+     "before": 0.0,
+     "after": -0.182,
+     "excess": -0.19,
+     "win": 0.785,
+     "loss": -0.834,
+     "won": 40.3,
+     "bars": 8.6
+    },
+    {
+     "trades": 3701,
+     "before": -0.026,
+     "after": -0.209,
+     "excess": -0.188,
+     "win": 0.719,
+     "loss": -0.814,
+     "won": 39.5,
+     "bars": 8.7
+    },
+    {
+     "trades": 4108,
+     "before": 0.013,
+     "after": -0.169,
+     "excess": -0.176,
+     "win": 0.736,
+     "loss": -0.809,
+     "won": 41.4,
+     "bars": 9.2
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 5352,
+      "before": 0.008,
+      "after": -0.175,
+      "excess": -0.175,
+      "win": 0.849,
+      "loss": -0.864,
+      "won": 40.3,
+      "bars": 8.2
+     },
+     "without": {
+      "trades": 10501,
+      "before": -0.008,
+      "after": -0.191,
+      "excess": -0.191,
+      "win": 0.71,
+      "loss": -0.802,
+      "won": 40.4,
+      "bars": 9.1
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 6878,
+      "before": 0.003,
+      "after": -0.179,
+      "excess": -0.198,
+      "win": 0.686,
+      "loss": -0.77,
+      "won": 40.6,
+      "bars": 9.2
+     },
+     "without": {
+      "trades": 8975,
+      "before": -0.007,
+      "after": -0.19,
+      "excess": -0.177,
+      "win": 0.812,
+      "loss": -0.863,
+      "won": 40.2,
+      "bars": 8.4
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 9116,
+      "before": -0.011,
+      "after": -0.193,
+      "excess": -0.193,
+      "win": 0.737,
+      "loss": -0.815,
+      "won": 40.1,
+      "bars": 8.7
+     },
+     "without": {
+      "trades": 6737,
+      "before": 0.008,
+      "after": -0.174,
+      "excess": -0.176,
+      "win": 0.783,
+      "loss": -0.833,
+      "won": 40.8,
+      "bars": 8.8
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 2227,
+      "before": -0.03,
+      "after": -0.212,
+      "excess": -0.204,
+      "win": 0.7,
+      "loss": -0.809,
+      "won": 39.6,
+      "bars": 8.8
+     },
+     "without": {
+      "trades": 13626,
+      "before": 0.002,
+      "after": -0.181,
+      "excess": -0.183,
+      "win": 0.766,
+      "loss": -0.825,
+      "won": 40.5,
+      "bars": 8.8
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 273,
+    "before": -0.04,
+    "after": -0.222,
+    "excess": -0.249,
+    "win": 0.755,
+    "loss": -0.815,
+    "won": 37.7,
+    "bars": 8.4
+   },
+   "lengths": []
+  },
+  {
+   "key": "market_day_short",
+   "family": "Mean reversion",
+   "name": "Gets 1.5% ahead of the Nifty 100 today, sold short",
+   "leaves": "When half the gap closes, 1% stop, or 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 16001,
+    "before": -0.012,
+    "after": -0.195,
+    "excess": -0.191,
+    "win": 0.741,
+    "loss": -0.848,
+    "won": 41.1,
+    "bars": 8.7
+   },
+   "years": [
+    {
+     "trades": 8088,
+     "before": -0.016,
+     "after": -0.199,
+     "excess": -0.196,
+     "win": 0.777,
+     "loss": -0.871,
+     "won": 40.8,
+     "bars": 8.2
+    },
+    {
+     "trades": 3748,
+     "before": -0.034,
+     "after": -0.217,
+     "excess": -0.199,
+     "win": 0.689,
+     "loss": -0.817,
+     "won": 39.8,
+     "bars": 9.0
+    },
+    {
+     "trades": 4165,
+     "before": 0.017,
+     "after": -0.166,
+     "excess": -0.175,
+     "win": 0.719,
+     "loss": -0.83,
+     "won": 42.9,
+     "bars": 9.2
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 9132,
+      "before": -0.008,
+      "after": -0.191,
+      "excess": -0.191,
+      "win": 0.785,
+      "loss": -0.88,
+      "won": 41.4,
+      "bars": 8.4
+     },
+     "without": {
+      "trades": 6869,
+      "before": -0.017,
+      "after": -0.2,
+      "excess": -0.192,
+      "win": 0.683,
+      "loss": -0.806,
+      "won": 40.7,
+      "bars": 9.0
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 8260,
+      "before": 0.019,
+      "after": -0.163,
+      "excess": -0.18,
+      "win": 0.752,
+      "loss": -0.843,
+      "won": 42.6,
+      "bars": 8.7
+     },
+     "without": {
+      "trades": 7741,
+      "before": -0.045,
+      "after": -0.228,
+      "excess": -0.203,
+      "win": 0.729,
+      "loss": -0.853,
+      "won": 39.5,
+      "bars": 8.6
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 6010,
+      "before": -0.024,
+      "after": -0.207,
+      "excess": -0.194,
+      "win": 0.727,
+      "loss": -0.834,
+      "won": 40.2,
+      "bars": 8.8
+     },
+     "without": {
+      "trades": 9991,
+      "before": -0.004,
+      "after": -0.187,
+      "excess": -0.19,
+      "win": 0.75,
+      "loss": -0.856,
+      "won": 41.7,
+      "bars": 8.6
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 2574,
+      "before": -0.0,
+      "after": -0.183,
+      "excess": -0.197,
+      "win": 0.736,
+      "loss": -0.839,
+      "won": 41.6,
+      "bars": 8.8
+     },
+     "without": {
+      "trades": 13427,
+      "before": -0.014,
+      "after": -0.197,
+      "excess": -0.19,
+      "win": 0.742,
+      "loss": -0.85,
+      "won": 41.0,
+      "bars": 8.6
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 382,
+    "before": 0.008,
+    "after": -0.175,
+    "excess": -0.184,
+    "win": 0.873,
+    "loss": -0.882,
+    "won": 40.3,
+    "bars": 7.7
+   },
+   "lengths": []
+  },
+  {
+   "key": "band_daily",
+   "family": "Mean reversion",
+   "name": "Falls below the lower Bollinger band on daily bars",
+   "leaves": "At the 20-day average, or after 20 sessions",
+   "same_day": false,
+   "daily": true,
+   "passes": false,
+   "all": {
+    "trades": 1534,
+    "before": 1.226,
+    "after": 0.886,
+    "excess": -0.302,
+    "win": 4.27,
+    "loss": -5.969,
+    "won": 66.9,
+    "bars": 11.8
+   },
+   "years": [
+    {
+     "trades": 674,
+     "before": 1.31,
+     "after": 0.97,
+     "excess": -0.585,
+     "win": 4.275,
+     "loss": -6.59,
+     "won": 69.6,
+     "bars": 11.5
+    },
+    {
+     "trades": 407,
+     "before": 2.2,
+     "after": 1.858,
+     "excess": 0.029,
+     "win": 4.548,
+     "loss": -4.973,
+     "won": 71.7,
+     "bars": 11.3
+    },
+    {
+     "trades": 453,
+     "before": 0.225,
+     "after": -0.113,
+     "excess": -0.179,
+     "win": 3.957,
+     "loss": -5.902,
+     "won": 58.7,
+     "bars": 12.8
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 598,
+      "before": 1.035,
+      "after": 0.695,
+      "excess": -0.602,
+      "win": 4.486,
+      "loss": -6.361,
+      "won": 65.1,
+      "bars": 12.3
+     },
+     "without": {
+      "trades": 936,
+      "before": 1.349,
+      "after": 1.008,
+      "excess": -0.111,
+      "win": 4.139,
+      "loss": -5.695,
+      "won": 68.2,
+      "bars": 11.5
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 376,
+      "before": 0.714,
+      "after": 0.375,
+      "excess": -0.598,
+      "win": 3.673,
+      "loss": -5.722,
+      "won": 64.9,
+      "bars": 11.8
+     },
+     "without": {
+      "trades": 1158,
+      "before": 1.392,
+      "after": 1.052,
+      "excess": -0.206,
+      "win": 4.456,
+      "loss": -6.056,
+      "won": 67.6,
+      "bars": 11.8
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 167,
+      "before": 1.901,
+      "after": 1.559,
+      "excess": 0.082,
+      "win": 3.653,
+      "loss": -5.315,
+      "won": 76.6,
+      "bars": 9.6
+     },
+     "without": {
+      "trades": 1367,
+      "before": 1.144,
+      "after": 0.804,
+      "excess": -0.349,
+      "win": 4.358,
+      "loss": -6.024,
+      "won": 65.8,
+      "bars": 12.1
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 0
+     },
+     "without": {
+      "trades": 1534,
+      "before": 1.226,
+      "after": 0.886,
+      "excess": -0.302,
+      "win": 4.27,
+      "loss": -5.969,
+      "won": 66.9,
+      "bars": 11.8
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 0
+   },
+   "lengths": []
+  },
+  {
+   "key": "rsi2_daily",
+   "family": "Mean reversion",
+   "name": "2-day RSI below 10, above the 200-day average",
+   "leaves": "Above the 5-day average, or after 10 sessions",
+   "same_day": false,
+   "daily": true,
+   "passes": false,
+   "all": {
+    "trades": 2248,
+    "before": 0.616,
+    "after": 0.277,
+    "excess": -0.193,
+    "win": 2.157,
+    "loss": -2.834,
+    "won": 62.3,
+    "bars": 4.0
+   },
+   "years": [
+    {
+     "trades": 1109,
+     "before": 0.864,
+     "after": 0.524,
+     "excess": -0.153,
+     "win": 2.405,
+     "loss": -2.917,
+     "won": 64.7,
+     "bars": 4.0
+    },
+    {
+     "trades": 610,
+     "before": 0.53,
+     "after": 0.191,
+     "excess": -0.252,
+     "win": 1.845,
+     "loss": -2.394,
+     "won": 61.0,
+     "bars": 3.9
+    },
+    {
+     "trades": 529,
+     "before": 0.195,
+     "after": -0.143,
+     "excess": -0.208,
+     "win": 1.96,
+     "loss": -3.167,
+     "won": 59.0,
+     "bars": 4.1
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 392,
+      "before": 0.654,
+      "after": 0.315,
+      "excess": -0.19,
+      "win": 2.305,
+      "loss": -2.794,
+      "won": 61.0,
+      "bars": 4.3
+     },
+     "without": {
+      "trades": 1856,
+      "before": 0.608,
+      "after": 0.269,
+      "excess": -0.194,
+      "win": 2.127,
+      "loss": -2.843,
+      "won": 62.6,
+      "bars": 3.9
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 1088,
+      "before": 0.67,
+      "after": 0.331,
+      "excess": -0.121,
+      "win": 2.173,
+      "loss": -2.632,
+      "won": 61.7,
+      "bars": 4.0
+     },
+     "without": {
+      "trades": 1160,
+      "before": 0.564,
+      "after": 0.226,
+      "excess": -0.26,
+      "win": 2.143,
+      "loss": -3.03,
+      "won": 62.9,
+      "bars": 3.9
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 1248,
+      "before": 0.716,
+      "after": 0.377,
+      "excess": -0.137,
+      "win": 2.225,
+      "loss": -2.878,
+      "won": 63.8,
+      "bars": 3.9
+     },
+     "without": {
+      "trades": 1000,
+      "before": 0.49,
+      "after": 0.151,
+      "excess": -0.263,
+      "win": 2.068,
+      "loss": -2.784,
+      "won": 60.5,
+      "bars": 4.1
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 3
+     },
+     "without": {
+      "trades": 2245,
+      "before": 0.617,
+      "after": 0.278,
+      "excess": -0.194,
+      "win": 2.156,
+      "loss": -2.835,
+      "won": 62.4,
+      "bars": 4.0
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 0
+   },
+   "lengths": []
+  },
+  {
+   "key": "vwap_trend_buy",
+   "family": "VWAP",
+   "name": "Closes above VWAP",
+   "leaves": "Closes below VWAP, or at 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 167025,
+    "before": 0.017,
+    "after": -0.165,
+    "excess": -0.173,
+    "win": 0.859,
+    "loss": -0.427,
+    "won": 20.3,
+    "bars": 5.5
+   },
+   "years": [
+    {
+     "trades": 81332,
+     "before": 0.02,
+     "after": -0.163,
+     "excess": -0.171,
+     "win": 0.909,
+     "loss": -0.433,
+     "won": 20.1,
+     "bars": 5.5
+    },
+    {
+     "trades": 42589,
+     "before": 0.015,
+     "after": -0.168,
+     "excess": -0.177,
+     "win": 0.8,
+     "loss": -0.415,
+     "won": 20.3,
+     "bars": 5.6
+    },
+    {
+     "trades": 43104,
+     "before": 0.015,
+     "after": -0.168,
+     "excess": -0.175,
+     "win": 0.825,
+     "loss": -0.426,
+     "won": 20.6,
+     "bars": 5.4
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 31748,
+      "before": 0.04,
+      "after": -0.143,
+      "excess": -0.154,
+      "win": 1.057,
+      "loss": -0.525,
+      "won": 24.1,
+      "bars": 6.2
+     },
+     "without": {
+      "trades": 135277,
+      "before": 0.012,
+      "after": -0.171,
+      "excess": -0.178,
+      "win": 0.802,
+      "loss": -0.405,
+      "won": 19.4,
+      "bars": 5.3
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 84842,
+      "before": 0.02,
+      "after": -0.162,
+      "excess": -0.173,
+      "win": 0.846,
+      "loss": -0.428,
+      "won": 20.8,
+      "bars": 5.7
+     },
+     "without": {
+      "trades": 82183,
+      "before": 0.014,
+      "after": -0.168,
+      "excess": -0.174,
+      "win": 0.874,
+      "loss": -0.425,
+      "won": 19.8,
+      "bars": 5.3
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 93611,
+      "before": 0.014,
+      "after": -0.169,
+      "excess": -0.174,
+      "win": 0.867,
+      "loss": -0.428,
+      "won": 20.0,
+      "bars": 5.4
+     },
+     "without": {
+      "trades": 73414,
+      "before": 0.022,
+      "after": -0.161,
+      "excess": -0.173,
+      "win": 0.849,
+      "loss": -0.424,
+      "won": 20.7,
+      "bars": 5.6
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 22504,
+      "before": 0.005,
+      "after": -0.178,
+      "excess": -0.178,
+      "win": 0.823,
+      "loss": -0.426,
+      "won": 19.9,
+      "bars": 5.4
+     },
+     "without": {
+      "trades": 144521,
+      "before": 0.019,
+      "after": -0.163,
+      "excess": -0.173,
+      "win": 0.865,
+      "loss": -0.427,
+      "won": 20.4,
+      "bars": 5.5
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 1914,
+    "before": 0.026,
+    "after": -0.157,
+    "excess": -0.17,
+    "win": 0.932,
+    "loss": -0.517,
+    "won": 24.9,
+    "bars": 6.5
+   },
+   "lengths": []
+  },
+  {
+   "key": "vwap_trend_short",
+   "family": "VWAP",
+   "name": "Closes below VWAP, sold short",
+   "leaves": "Closes above VWAP, or at 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 174308,
+    "before": 0.022,
+    "after": -0.16,
+    "excess": -0.174,
+    "win": 0.793,
+    "loss": -0.434,
+    "won": 22.3,
+    "bars": 6.1
+   },
+   "years": [
+    {
+     "trades": 85098,
+     "before": 0.027,
+     "after": -0.156,
+     "excess": -0.171,
+     "win": 0.826,
+     "loss": -0.439,
+     "won": 22.4,
+     "bars": 6.2
+    },
+    {
+     "trades": 44159,
+     "before": 0.019,
+     "after": -0.164,
+     "excess": -0.178,
+     "win": 0.737,
+     "loss": -0.419,
+     "won": 22.1,
+     "bars": 6.0
+    },
+    {
+     "trades": 45051,
+     "before": 0.018,
+     "after": -0.164,
+     "excess": -0.175,
+     "win": 0.784,
+     "loss": -0.436,
+     "won": 22.3,
+     "bars": 6.0
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 28247,
+      "before": 0.041,
+      "after": -0.142,
+      "excess": -0.155,
+      "win": 0.973,
+      "loss": -0.523,
+      "won": 25.5,
+      "bars": 6.5
+     },
+     "without": {
+      "trades": 146061,
+      "before": 0.019,
+      "after": -0.164,
+      "excess": -0.177,
+      "win": 0.752,
+      "loss": -0.417,
+      "won": 21.7,
+      "bars": 6.0
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 99592,
+      "before": 0.026,
+      "after": -0.157,
+      "excess": -0.177,
+      "win": 0.821,
+      "loss": -0.449,
+      "won": 23.0,
+      "bars": 6.3
+     },
+     "without": {
+      "trades": 74716,
+      "before": 0.018,
+      "after": -0.165,
+      "excess": -0.169,
+      "win": 0.753,
+      "loss": -0.413,
+      "won": 21.3,
+      "bars": 5.9
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 68377,
+      "before": 0.018,
+      "after": -0.165,
+      "excess": -0.175,
+      "win": 0.776,
+      "loss": -0.432,
+      "won": 22.1,
+      "bars": 6.0
+     },
+     "without": {
+      "trades": 105931,
+      "before": 0.025,
+      "after": -0.157,
+      "excess": -0.173,
+      "win": 0.804,
+      "loss": -0.434,
+      "won": 22.4,
+      "bars": 6.2
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 29375,
+      "before": 0.024,
+      "after": -0.159,
+      "excess": -0.179,
+      "win": 0.79,
+      "loss": -0.434,
+      "won": 22.5,
+      "bars": 6.0
+     },
+     "without": {
+      "trades": 144933,
+      "before": 0.022,
+      "after": -0.161,
+      "excess": -0.173,
+      "win": 0.794,
+      "loss": -0.433,
+      "won": 22.2,
+      "bars": 6.1
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 2123,
+    "before": 0.021,
+    "after": -0.162,
+    "excess": -0.206,
+    "win": 0.96,
+    "loss": -0.543,
+    "won": 25.3,
+    "bars": 6.4
+   },
+   "lengths": []
+  },
+  {
+   "key": "vwap_fade_buy",
+   "family": "VWAP",
+   "name": "Falls 2 deviations below VWAP",
+   "leaves": "Back at VWAP, 1% stop, or 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 47568,
+    "before": -0.034,
+    "after": -0.217,
+    "excess": -0.197,
+    "win": 0.357,
+    "loss": -0.692,
+    "won": 45.2,
+    "bars": 7.1
+   },
+   "years": [
+    {
+     "trades": 23319,
+     "before": -0.041,
+     "after": -0.223,
+     "excess": -0.201,
+     "win": 0.371,
+     "loss": -0.709,
+     "won": 44.9,
+     "bars": 7.2
+    },
+    {
+     "trades": 11822,
+     "before": -0.026,
+     "after": -0.209,
+     "excess": -0.19,
+     "win": 0.341,
+     "loss": -0.653,
+     "won": 44.7,
+     "bars": 7.2
+    },
+    {
+     "trades": 12427,
+     "before": -0.03,
+     "after": -0.213,
+     "excess": -0.195,
+     "win": 0.348,
+     "loss": -0.697,
+     "won": 46.3,
+     "bars": 7.0
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 8724,
+      "before": -0.048,
+      "after": -0.231,
+      "excess": -0.205,
+      "win": 0.539,
+      "loss": -0.788,
+      "won": 42.0,
+      "bars": 6.7
+     },
+     "without": {
+      "trades": 38844,
+      "before": -0.031,
+      "after": -0.214,
+      "excess": -0.195,
+      "win": 0.32,
+      "loss": -0.668,
+      "won": 46.0,
+      "bars": 7.2
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 16684,
+      "before": -0.023,
+      "after": -0.205,
+      "excess": -0.203,
+      "win": 0.32,
+      "loss": -0.655,
+      "won": 46.1,
+      "bars": 7.1
+     },
+     "without": {
+      "trades": 30884,
+      "before": -0.041,
+      "after": -0.223,
+      "excess": -0.193,
+      "win": 0.378,
+      "loss": -0.711,
+      "won": 44.8,
+      "bars": 7.1
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 26921,
+      "before": -0.04,
+      "after": -0.223,
+      "excess": -0.202,
+      "win": 0.354,
+      "loss": -0.697,
+      "won": 45.1,
+      "bars": 7.2
+     },
+     "without": {
+      "trades": 20647,
+      "before": -0.027,
+      "after": -0.209,
+      "excess": -0.19,
+      "win": 0.361,
+      "loss": -0.685,
+      "won": 45.5,
+      "bars": 7.1
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 6550,
+      "before": -0.04,
+      "after": -0.222,
+      "excess": -0.197,
+      "win": 0.354,
+      "loss": -0.689,
+      "won": 44.7,
+      "bars": 7.3
+     },
+     "without": {
+      "trades": 41018,
+      "before": -0.034,
+      "after": -0.216,
+      "excess": -0.197,
+      "win": 0.358,
+      "loss": -0.692,
+      "won": 45.3,
+      "bars": 7.1
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 362,
+    "before": -0.064,
+    "after": -0.247,
+    "excess": -0.228,
+    "win": 0.411,
+    "loss": -0.78,
+    "won": 44.8,
+    "bars": 7.1
+   },
+   "lengths": []
+  },
+  {
+   "key": "vwap_fade_short",
+   "family": "VWAP",
+   "name": "Rises 2 deviations above VWAP, sold short",
+   "leaves": "Back at VWAP, 1% stop, or 15:15",
+   "same_day": true,
+   "daily": false,
+   "passes": false,
+   "all": {
+    "trades": 39713,
+    "before": -0.027,
+    "after": -0.209,
+    "excess": -0.193,
+    "win": 0.334,
+    "loss": -0.692,
+    "won": 47.1,
+    "bars": 6.5
+   },
+   "years": [
+    {
+     "trades": 19080,
+     "before": -0.035,
+     "after": -0.218,
+     "excess": -0.201,
+     "win": 0.343,
+     "loss": -0.708,
+     "won": 46.6,
+     "bars": 6.4
+    },
+    {
+     "trades": 10147,
+     "before": -0.026,
+     "after": -0.209,
+     "excess": -0.188,
+     "win": 0.318,
+     "loss": -0.657,
+     "won": 45.9,
+     "bars": 6.8
+    },
+    {
+     "trades": 10486,
+     "before": -0.01,
+     "after": -0.193,
+     "excess": -0.185,
+     "win": 0.333,
+     "loss": -0.699,
+     "won": 49.0,
+     "bars": 6.4
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 10958,
+      "before": -0.045,
+      "after": -0.228,
+      "excess": -0.207,
+      "win": 0.479,
+      "loss": -0.792,
+      "won": 44.4,
+      "bars": 6.2
+     },
+     "without": {
+      "trades": 28755,
+      "before": -0.019,
+      "after": -0.202,
+      "excess": -0.188,
+      "win": 0.283,
+      "loss": -0.652,
+      "won": 48.1,
+      "bars": 6.6
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 15859,
+      "before": -0.019,
+      "after": -0.202,
+      "excess": -0.194,
+      "win": 0.338,
+      "loss": -0.698,
+      "won": 47.9,
+      "bars": 6.3
+     },
+     "without": {
+      "trades": 23854,
+      "before": -0.031,
+      "after": -0.214,
+      "excess": -0.193,
+      "win": 0.331,
+      "loss": -0.689,
+      "won": 46.5,
+      "bars": 6.6
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 16420,
+      "before": -0.035,
+      "after": -0.218,
+      "excess": -0.191,
+      "win": 0.33,
+      "loss": -0.687,
+      "won": 46.2,
+      "bars": 6.6
+     },
+     "without": {
+      "trades": 23293,
+      "before": -0.021,
+      "after": -0.203,
+      "excess": -0.195,
+      "win": 0.336,
+      "loss": -0.696,
+      "won": 47.7,
+      "bars": 6.4
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 7062,
+      "before": -0.014,
+      "after": -0.197,
+      "excess": -0.183,
+      "win": 0.338,
+      "loss": -0.683,
+      "won": 47.6,
+      "bars": 6.6
+     },
+     "without": {
+      "trades": 32651,
+      "before": -0.029,
+      "after": -0.212,
+      "excess": -0.195,
+      "win": 0.333,
+      "loss": -0.694,
+      "won": 47.0,
+      "bars": 6.5
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 514,
+    "before": 0.015,
+    "after": -0.167,
+    "excess": -0.159,
+    "win": 0.455,
+    "loss": -0.789,
+    "won": 50.0,
+    "bars": 6.1
+   },
+   "lengths": []
+  },
+  {
+   "key": "vwap_daily",
+   "family": "VWAP",
+   "name": "Closes above the 20-day VWAP on daily bars",
+   "leaves": "Closes below it",
+   "same_day": false,
+   "daily": true,
+   "passes": false,
+   "all": {
+    "trades": 5448,
+    "before": 0.757,
+    "after": 0.418,
+    "excess": -0.37,
+    "win": 7.879,
+    "loss": -2.355,
+    "won": 27.1,
+    "bars": 9.2
+   },
+   "years": [
+    {
+     "trades": 2588,
+     "before": 1.503,
+     "after": 1.163,
+     "excess": -0.264,
+     "win": 9.242,
+     "loss": -2.304,
+     "won": 30.0,
+     "bars": 10.2
+    },
+    {
+     "trades": 1516,
+     "before": 0.038,
+     "after": -0.3,
+     "excess": -0.419,
+     "win": 6.301,
+     "loss": -2.363,
+     "won": 23.8,
+     "bars": 8.5
+    },
+    {
+     "trades": 1344,
+     "before": 0.131,
+     "after": -0.207,
+     "excess": -0.518,
+     "win": 6.433,
+     "loss": -2.437,
+     "won": 25.1,
+     "bars": 8.1
+    }
+   ],
+   "supports": [
+    {
+     "name": "Volume at least 1.5 times the usual",
+     "with": {
+      "trades": 1268,
+      "before": 0.741,
+      "after": 0.402,
+      "excess": -0.504,
+      "win": 8.523,
+      "loss": -2.983,
+      "won": 29.4,
+      "bars": 10.9
+     },
+     "without": {
+      "trades": 4180,
+      "before": 0.762,
+      "after": 0.423,
+      "excess": -0.329,
+      "win": 7.662,
+      "loss": -2.172,
+      "won": 26.4,
+      "bars": 8.7
+     }
+    },
+    {
+     "name": "Nifty 100 moving the same way",
+     "with": {
+      "trades": 3370,
+      "before": 0.829,
+      "after": 0.49,
+      "excess": -0.339,
+      "win": 7.959,
+      "loss": -2.37,
+      "won": 27.7,
+      "bars": 9.6
+     },
+     "without": {
+      "trades": 2078,
+      "before": 0.641,
+      "after": 0.302,
+      "excess": -0.419,
+      "win": 7.743,
+      "loss": -2.331,
+      "won": 26.1,
+      "bars": 8.6
+     }
+    },
+    {
+     "name": "50-day trend the same way",
+     "with": {
+      "trades": 3279,
+      "before": 0.715,
+      "after": 0.376,
+      "excess": -0.373,
+      "win": 7.65,
+      "loss": -2.322,
+      "won": 27.1,
+      "bars": 9.1
+     },
+     "without": {
+      "trades": 2169,
+      "before": 0.821,
+      "after": 0.481,
+      "excess": -0.365,
+      "win": 8.224,
+      "loss": -2.405,
+      "won": 27.2,
+      "bars": 9.4
+     }
+    },
+    {
+     "name": "Open interest building the same way",
+     "with": {
+      "trades": 970,
+      "before": 0.54,
+      "after": 0.201,
+      "excess": -0.681,
+      "win": 7.524,
+      "loss": -2.595,
+      "won": 27.6,
+      "bars": 10.2
+     },
+     "without": {
+      "trades": 4478,
+      "before": 0.804,
+      "after": 0.465,
+      "excess": -0.302,
+      "win": 7.958,
+      "loss": -2.303,
+      "won": 27.0,
+      "bars": 9.0
+     }
+    }
+   ],
+   "every_support": {
+    "trades": 147,
+    "before": 0.418,
+    "after": 0.079,
+    "excess": -0.723,
+    "win": 6.456,
+    "loss": -3.109,
+    "won": 33.3,
+    "bars": 11.9
+   },
+   "lengths": []
+  }
+ ]
+}

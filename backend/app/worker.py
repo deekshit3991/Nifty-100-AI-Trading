@@ -32,11 +32,12 @@ class Slot:
 
 SCHEDULE = [
     Slot("universe", clock(6, 45)), Slot("macro", clock(6, 50)), Slot("filings", clock(7, 0)),
+    Slot("notices", clock(7, 5)),
     Slot("research_sync", clock(8, 30)),
     *(Slot("quotes", clock(h, m)) for h, m in ((9, 45), (11, 0), (12, 30), (14, 0), (15, 15))),
-    Slot("prices", clock(16, 15)), Slot("derivatives", clock(16, 20)),
+    Slot("macro", clock(16, 5)), Slot("prices", clock(16, 15)), Slot("derivatives", clock(16, 20)),
     Slot("corporate_actions", clock(18, 30)), Slot("results", clock(18, 40)),
-    Slot("quality", clock(10, 0), SATURDAY),
+    Slot("quality", clock(10, 0), SATURDAY), Slot("shareholding", clock(10, 5), SATURDAY),
 ]
 
 

@@ -109,6 +109,21 @@ def test_backfill_rerun_and_catch_up(db, stocks, server):
     assert issues["bar_shape"] == issues["missing_sessions"] == issues["short_intraday"] == 0
 
 
+def test_company_held_on_paper_keeps_prices_after_it_leaves(db, stocks, server):
+    from app.jobs.universe import apply_constituents
+    from app.models import StrategyReport
+    load(server, date(2024, 1, 5))
+    with db() as s:
+        apply_constituents(s, stocks[1:], "test", b"v2")  # RELIANCE leaves
+    load(server, date(2024, 1, 8))
+    assert series(db, "RELIANCE")[-1][0] == date(2024, 1, 5)
+    with db() as s:
+        i = s.scalar(select(Instrument.id).where(Instrument.symbol == "RELIANCE"))
+        s.add(StrategyReport(version="paper-1", session_date=date(2024, 1, 8), report={"held": [i]}, computed_at=datetime.now(IST)))
+    load(server, date(2024, 1, 9))
+    assert series(db, "RELIANCE")[-1][0] == date(2024, 1, 9)
+
+
 def test_bonus_restates_the_whole_history(db, stocks, server):
     load(server, END)
     before = dict(series(db, "RELIANCE"))

@@ -16,7 +16,7 @@ type StatusData = {
 
 const LABELS: Record<string, string> = {
   universe: "Nifty 100 list", filings: "New filings", corporate_actions: "Corporate actions",
-  results: "Quarterly results", prices: "Prices", quotes: "Quote snapshots", derivatives: "Derivatives (futures and options)", macro: "Macro series", research_sync: "Claude research files", quality: "Quality checks",
+  results: "Quarterly results", prices: "Prices", quotes: "Quote snapshots", derivatives: "Derivatives (futures and options)", macro: "Macro series", research_sync: "Claude research files", quality: "Quality checks", regime: "Market score", screen: "Stock screen", strategy: "Strategy check and backtest", paper: "Paper tracking", study: "Study of measures (once)", notices: "Results dates and surveillance", shareholding: "Shareholding",
 };
 const CHECKS: Record<string, string> = {
   bad_bars: "Wrong 15-minute bars, marked", bar_shape: "Broken bars", missing_sessions: "Missing trading days", short_intraday: "Short 15-minute days",

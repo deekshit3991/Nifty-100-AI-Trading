@@ -3,6 +3,7 @@ import { crore, day, num, useApi, when } from "./api";
 import { compact, EVENT_NAMES, PriceChart, signed, type OpenInterest, type Bar, type ChartEvent, type EventKind, type Step } from "./Chart";
 import type { CoverageRow } from "./Coverage";
 import { Card, Check, Failed, Notice, RangeBar, Segmented, Source, Table, useSaved } from "./ui";
+import { Scores } from "./Screen";
 
 type Fact = { metric: string; period_type: string; value: string; unit: string };
 type Detail = {
@@ -163,6 +164,7 @@ export function Stock({ symbol, open }: { symbol: string; open: (s: string) => v
         <p className="muted small">These ratios are worked out from reported results and adjusted for splits and bonuses. Earnings include one-off gains and losses. {v.demerged_on
           ? `They also include business that left in the demerger of ${day(v.demerged_on)}, so P/E looks lower than it is.` : ""} Peers are the other Nifty 100 companies in the same industry.</p>
       </>}
+      {stock && <Scores key={symbol} symbol={symbol} heading />}
       {derived.data && (!!derived.data.open_interest.length || derived.data.options) && <FuturesAndOptions data={derived.data} />}
       {!!data?.flags.length && <Card title="Marked prices">
         <Table id="marked" tall cols={["Bar", "Type", "Why"]}>

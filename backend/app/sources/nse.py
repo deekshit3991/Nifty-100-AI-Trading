@@ -45,6 +45,23 @@ class Filing:
     xbrl_url: str | None
 
 
+@dataclass(frozen=True)
+class Holding:
+    period_end: date
+    published_at: datetime
+    is_revision: bool
+    promoter_pct: Decimal
+    source_url: str
+
+
+@dataclass(frozen=True)
+class Notice:
+    symbol: str
+    kind: str
+    on_date: date
+    note: str
+
+
 def parse_constituents(text: str) -> list[Constituent]:
     rows = list(csv.DictReader(io.StringIO(text.lstrip("\ufeff"))))
     try:
@@ -137,6 +154,31 @@ def parse_integrated_results(rows: list[dict], symbol: str) -> list[Filing]:
     return out
 
 
+def parse_shareholdings(rows: list[dict], symbol: str) -> list[Holding]:
+    out = []
+    for r in rows:
+        end, pub, url = parse_nse_date(r.get("date")), parse_nse_datetime(r.get("broadcastDate")), _xbrl(r.get("xbrl"))
+        if r.get("symbol") == symbol and end and pub and url:
+            out.append(Holding(end, pub, r.get("revisedStatus") == "Revised", Decimal(r.get("pr_and_prgrp") or "0"), url))
+    if rows and not out:
+        raise SourceError(f"No shareholding row for {symbol} could be read")
+    return out
+
+
+def parse_calendar(rows: list[dict]) -> list[Notice]:
+    """Board meetings that will approve results."""
+    return [Notice(r["symbol"], "results", d, "Results due") for r in rows
+            if "financial results" in (r.get("purpose") or "").lower() and (d := parse_nse_date(r.get("date")))]
+
+
+def parse_surveillance(rows: list[dict], stamp: str) -> list[Notice]:
+    out = [Notice(r["symbol"], "surveillance", d, r.get("survDesc") or r.get("survCode") or "Surveillance") for r in rows
+           if (d := parse_nse_date((r.get(stamp) or "")[:11]))]
+    if rows and not out:
+        raise SourceError("The surveillance list could not be read")
+    return out
+
+
 class NseClient:
     def __init__(self, client: PoliteClient | None = None):
         self.http = client or PoliteClient(settings().nse_min_interval)
@@ -185,6 +227,22 @@ class NseClient:
             if len(rows) < 100 or page >= 5:
                 return out
             page += 1
+
+    def shareholdings(self, symbol: str) -> list[Holding]:
+        rows, _, _ = self._list("corporate-share-holdings-master", {"index": "equities", "symbol": symbol})
+        return parse_shareholdings(rows, symbol)
+
+    def notices(self) -> list[tuple[list[Notice], str, bytes]]:
+        """Coming results dates and the two surveillance lists, each with its address and original."""
+        calendar, *a = self._list("event-calendar", {"index": "equities"})
+        additional, *b = self._json("reportASM", {"json": "true"})
+        graded, *c = self._list("reportGSM", {"json": "true"})
+        try:
+            asm = [r for term in ("longterm", "shortterm") for r in additional[term]["data"]]
+        except (KeyError, TypeError):
+            raise SourceError("NSE returned an unexpected shape for reportASM")
+        return [(parse_calendar(calendar), *a), (parse_surveillance(asm, "asmTime"), *b),
+                (parse_surveillance(graded, "gsmTime"), *c)]
 
     def document(self, url: str) -> bytes:
         return self.http.get(url).content

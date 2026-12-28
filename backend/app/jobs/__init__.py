@@ -39,12 +39,19 @@ JOBS = {
     "filings": ("nse", "filings:run"),
     "corporate_actions": ("nse", "corporate_actions:run"),
     "results": ("nse", "results:run"),
+    "notices": ("nse", "notices:run"),
+    "shareholding": ("nse", "shareholding:run"),
     "prices": ("kite", "prices:run"),
     "quotes": ("kite", "quotes:run"),
     "derivatives": ("kite", "derivatives:run"),
     "macro": ("general", "macro:run"),
     "research_sync": ("general", "research_sync:run"),
     "quality": ("general", "quality_job:run"),
+    "regime": ("general", "regime:run"),
+    "screen": ("general", "screen:run"),
+    "strategy": ("general", "strategy:run"),
+    "study": ("general", "study:run"),
+    "paper": ("general", "paper:run"),
 }
 LANES = ("nse", "kite", "general")
 

@@ -3,7 +3,9 @@
 Traps handled here, all seen in real files:
 * Kite's prices are split-adjusted and reported EPS is not, so each figure is moved to today's share basis.
 * Some files state a wrong share capital or EPS. The share count is taken from the value most nearby files
-  agree on, and an EPS that does not fit it is replaced by profit divided by that count.
+  agree on, and an EPS that does not fit it is replaced by profit divided by that count. Just after a share issue
+  older files would outvote the right one, so a file whose own share capital and EPS agree is believed if it is
+  within reach of the others.
 * A figure counts only from the day it was published, so the history does not look ahead.
 """
 from collections import defaultdict
@@ -21,7 +23,7 @@ BANK_EPS = "BasicEarningsPerShareAfterExtraordinaryItems"
 INSURER_EPS = "BasicAndDilutedEPSAfterExtraordinaryItemsNetOfTaxExpenseForThePeriodNotToBeAnnualized"
 
 FILINGS = """
-    select f.instrument_id, f.basis, f.template, f.period_end, f.published_at,
+    select f.id, f.instrument_id, f.basis, f.template, f.period_end, f.published_at,
            q ->> 'BasicEarningsLossPerShareFromContinuingAndDiscontinuedOperations' eps_company,
            q ->> :bank_eps eps_bank, q ->> :insurer_eps eps_insurer,
            q ->> 'PaidUpValueOfEquityShareCapital' capital, q ->> 'FaceValueOfEquityShareCapital' face,
@@ -44,6 +46,8 @@ class Result:
     start: date  # first session that could use it
     eps: float | None = None
     book: float | None = None
+    shares: float | None = None  # on today's share basis
+    filing_id: int | None = None
 
 
 def number(value) -> float | None:
@@ -75,8 +79,9 @@ def factor_after(splits: list[tuple[date, float]], day: date) -> float:
     return out
 
 
-def read(rows, splits) -> list[Result]:
-    """One stock's filings, in publication order, on today's share basis."""
+def read(rows, splits, hindsight: bool = True) -> list[Result]:
+    """One stock's filings, in publication order, on today's share basis. Without hindsight, a share count is
+    checked only against files published by then."""
     parsed, witnesses = [], []
     for r in rows:
         moment = r.published_at.astimezone(IST)
@@ -84,27 +89,33 @@ def read(rows, splits) -> list[Result]:
         eps = number(r.eps_bank if r.template == "bank" else r.eps_insurer if r.template == "insurer" else r.eps_company)
         eps = eps * factor if eps is not None else None
         profit, capital, face = number(r.profit), number(r.capital), number(r.face)
-        trusted = not r.flags
+        trusted, stated, implied = not r.flags, None, None
         if capital and face:
-            witnesses.append((r.period_end, capital / face / factor))
+            stated = capital / face / factor
+            witnesses.append((r.period_end, stated, moment))
         if profit and eps and trusted and profit / eps > 0:
-            witnesses.append((r.period_end, profit / eps))
+            implied = profit / eps
+            witnesses.append((r.period_end, implied, moment))
         if r.template == "company":
             equity = number(r.equity_owners if r.basis == "consolidated" else None) or number(r.equity)
         else:
             parts = number(r.share_capital), number(r.reserves)
             equity = sum(parts) if None not in parts else None
-        parsed.append((r, moment, eps, profit if trusted else None, equity if "scale" not in r.flags else None))
+        parsed.append((r, moment, eps, profit if trusted else None, equity if "scale" not in r.flags else None,
+                       stated if stated and implied and close_to(stated, implied) else None))
     out = []
-    for r, moment, eps, profit, equity in parsed:
-        near = sorted(witnesses, key=lambda w: abs((w[0] - r.period_end).days))[:16]
-        shares = agreed([v for _, v in near])
+    for r, moment, eps, profit, equity, own in parsed:
+        known = witnesses if hindsight else [w for w in witnesses if w[2] <= moment]
+        near = sorted(known, key=lambda w: abs((w[0] - r.period_end).days))[:16]
+        shares = agreed([v for _, v, _ in near])
+        if own and (shares is None or 1 / 1.6 < own / shares < 1.6):
+            shares = own
         if shares and profit is not None:
             implied = profit / shares
             if eps is None or abs(eps - implied) > 0.3 * abs(implied) + 0.1:
                 eps = implied
         start = moment.date() + timedelta(days=moment.time() > MARKET_CLOSE)
-        out.append(Result(r.basis, r.period_end, start, eps, equity / shares if equity and shares else None))
+        out.append(Result(r.basis, r.period_end, start, eps, equity / shares if equity and shares else None, shares, r.id))
     # A balance sheet far from the company's others is misfiled (HDFC Life left out most of its reserves twice).
     for basis in {x.basis for x in out}:
         books = [x for x in out if x.basis == basis and x.book]

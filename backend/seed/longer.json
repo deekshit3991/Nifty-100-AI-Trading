@@ -1,0 +1,1983 @@
+{
+ "until": "2026-12-28",
+ "first": "2023-10-23",
+ "scored": "2024-11-08",
+ "cost": 0.34,
+ "holds": [
+  {
+   "sessions": 1,
+   "cost_a_year": 85.1,
+   "trades": 2422,
+   "before": -0.04,
+   "after": -0.38,
+   "lead": -0.46,
+   "win": 1.67,
+   "loss": -1.68,
+   "won": 38.8,
+   "stopped": 0.0,
+   "t": -10.3
+  },
+  {
+   "sessions": 3,
+   "cost_a_year": 28.4,
+   "trades": 2422,
+   "before": 0.15,
+   "after": -0.19,
+   "lead": -0.6,
+   "win": 2.65,
+   "loss": -2.65,
+   "won": 46.4,
+   "stopped": 0.0,
+   "t": -6.7
+  },
+  {
+   "sessions": 5,
+   "cost_a_year": 17.0,
+   "trades": 2422,
+   "before": 0.52,
+   "after": 0.18,
+   "lead": -0.46,
+   "win": 3.81,
+   "loss": -3.17,
+   "won": 48.0,
+   "stopped": 0.0,
+   "t": -3.8
+  },
+  {
+   "sessions": 10,
+   "cost_a_year": 8.5,
+   "trades": 2422,
+   "before": 1.07,
+   "after": 0.73,
+   "lead": -0.37,
+   "win": 5.46,
+   "loss": -4.33,
+   "won": 51.7,
+   "stopped": 0.0,
+   "t": -2.4
+  },
+  {
+   "sessions": 20,
+   "cost_a_year": 4.3,
+   "trades": 2422,
+   "before": 2.25,
+   "after": 1.91,
+   "lead": -0.45,
+   "win": 7.82,
+   "loss": -5.43,
+   "won": 55.4,
+   "stopped": 0.0,
+   "t": -1.7
+  },
+  {
+   "sessions": 60,
+   "cost_a_year": 1.4,
+   "trades": 2422,
+   "before": 5.07,
+   "after": 4.73,
+   "lead": -0.58,
+   "win": 15.38,
+   "loss": -9.46,
+   "won": 57.1,
+   "stopped": 0.0,
+   "t": -1.5
+  },
+  {
+   "sessions": 120,
+   "cost_a_year": 0.7,
+   "trades": 2422,
+   "before": 7.77,
+   "after": 7.41,
+   "lead": -1.34,
+   "win": 22.84,
+   "loss": -12.65,
+   "won": 56.5,
+   "stopped": 0.0,
+   "t": -2.0
+  }
+ ],
+ "stops": [
+  {
+   "stop": null,
+   "trades": 2576,
+   "before": 4.56,
+   "after": 4.21,
+   "lead": -0.68,
+   "win": 15.14,
+   "loss": -9.54,
+   "won": 55.7,
+   "stopped": 0.0,
+   "t": -2.3
+  },
+  {
+   "stop": 2,
+   "trades": 2576,
+   "before": 2.16,
+   "after": 1.82,
+   "lead": -0.51,
+   "win": 19.16,
+   "loss": -5.61,
+   "won": 30.0,
+   "stopped": 67.5,
+   "t": -3.1
+  },
+  {
+   "stop": 3,
+   "trades": 2576,
+   "before": 2.78,
+   "after": 2.43,
+   "lead": -0.5,
+   "win": 17.21,
+   "loss": -7.72,
+   "won": 40.7,
+   "stopped": 52.6,
+   "t": -2.8
+  },
+  {
+   "stop": 4,
+   "trades": 2576,
+   "before": 3.24,
+   "after": 2.9,
+   "lead": -0.54,
+   "win": 16.47,
+   "loss": -9.23,
+   "won": 47.2,
+   "stopped": 40.5,
+   "t": -2.5
+  },
+  {
+   "stop": 6,
+   "trades": 2576,
+   "before": 3.99,
+   "after": 3.64,
+   "lead": -0.59,
+   "win": 15.45,
+   "loss": -10.19,
+   "won": 54.0,
+   "stopped": 20.3,
+   "t": -2.2
+  }
+ ],
+ "quality": [
+  {
+   "group": "all",
+   "trades": 1257,
+   "before": -0.22,
+   "after": -0.56,
+   "lead": -0.91,
+   "win": 12.31,
+   "loss": -9.0,
+   "lead_good": -1.22,
+   "won": 39.6,
+   "stopped": 47.3,
+   "t": -3.0,
+   "parts": [
+    {
+     "trades": 746,
+     "before": 0.27,
+     "after": -0.07,
+     "lead": -0.92,
+     "win": 11.17,
+     "loss": -8.7,
+     "lead_good": -1.28,
+     "won": 43.4,
+     "stopped": 42.9,
+     "t": -2.2
+    },
+    {
+     "trades": 511,
+     "before": -0.95,
+     "after": -1.28,
+     "lead": -0.9,
+     "win": 14.41,
+     "loss": -9.39,
+     "lead_good": -1.15,
+     "won": 34.1,
+     "stopped": 53.8
+    }
+   ]
+  },
+  {
+   "group": "high",
+   "trades": 773,
+   "before": 0.28,
+   "after": -0.06,
+   "lead": -0.57,
+   "win": 13.5,
+   "loss": -9.0,
+   "lead_good": -0.86,
+   "won": 39.7,
+   "stopped": 47.1,
+   "t": -1.9,
+   "parts": [
+    {
+     "trades": 453,
+     "before": 0.68,
+     "after": 0.34,
+     "lead": -0.39,
+     "win": 12.71,
+     "loss": -8.76,
+     "lead_good": -0.76,
+     "won": 42.4,
+     "stopped": 43.9,
+     "t": -1.0
+    },
+    {
+     "trades": 320,
+     "before": -0.29,
+     "after": -0.63,
+     "lead": -0.84,
+     "win": 14.82,
+     "loss": -9.3,
+     "lead_good": -0.99,
+     "won": 35.9,
+     "stopped": 51.6
+    }
+   ]
+  },
+  {
+   "group": "best",
+   "trades": 323,
+   "before": -0.38,
+   "after": -0.72,
+   "lead": -1.06,
+   "win": 13.22,
+   "loss": -8.84,
+   "lead_good": -1.2,
+   "won": 36.8,
+   "stopped": 50.8,
+   "t": -0.1,
+   "parts": [
+    {
+     "trades": 206,
+     "before": 0.05,
+     "after": -0.29,
+     "lead": -0.67,
+     "win": 12.42,
+     "loss": -8.36,
+     "lead_good": -0.93,
+     "won": 38.8,
+     "stopped": 48.1,
+     "t": 0.5
+    },
+    {
+     "trades": 117,
+     "before": -1.13,
+     "after": -1.47,
+     "lead": -1.75,
+     "win": 14.85,
+     "loss": -9.63,
+     "lead_good": -1.69,
+     "won": 33.3,
+     "stopped": 55.6
+    }
+   ]
+  },
+  {
+   "group": "fair",
+   "trades": 364,
+   "before": 0.4,
+   "after": 0.06,
+   "lead": -0.65,
+   "win": 14.86,
+   "loss": -8.86,
+   "lead_good": -0.92,
+   "won": 37.6,
+   "stopped": 48.1,
+   "t": -0.7,
+   "parts": [
+    {
+     "trades": 226,
+     "before": 0.68,
+     "after": 0.35,
+     "lead": -0.49,
+     "win": 13.43,
+     "loss": -8.48,
+     "lead_good": -0.9,
+     "won": 40.3,
+     "stopped": 44.7,
+     "t": -0.2
+    },
+    {
+     "trades": 138,
+     "before": -0.06,
+     "after": -0.4,
+     "lead": -0.9,
+     "win": 17.67,
+     "loss": -9.43,
+     "lead_good": -0.95,
+     "won": 33.3,
+     "stopped": 53.6
+    }
+   ]
+  },
+  {
+   "group": "low",
+   "trades": 374,
+   "before": -0.05,
+   "after": -0.39,
+   "lead": -0.52,
+   "win": 10.8,
+   "loss": -9.13,
+   "lead_good": -0.89,
+   "won": 43.9,
+   "stopped": 45.2,
+   "t": -1.3,
+   "parts": [
+    {
+     "trades": 222,
+     "before": 0.26,
+     "after": -0.08,
+     "lead": -0.9,
+     "win": 9.1,
+     "loss": -8.94,
+     "lead_good": -1.27,
+     "won": 49.1,
+     "stopped": 40.1,
+     "t": -1.3
+    },
+    {
+     "trades": 152,
+     "before": -0.51,
+     "after": -0.85,
+     "lead": 0.03,
+     "win": 14.16,
+     "loss": -9.36,
+     "lead_good": -0.34,
+     "won": 36.2,
+     "stopped": 52.6
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "passes": false,
+  "trades": 175,
+  "before": 0.65,
+  "after": 0.31,
+  "lead": -0.33,
+  "win": 15.26,
+  "loss": -8.75,
+  "lead_good": -0.61,
+  "won": 37.7,
+  "stopped": 46.9,
+  "t": 0.4,
+  "parts": [
+   {
+    "trades": 108,
+    "before": 0.98,
+    "after": 0.64,
+    "lead": 0.14,
+    "win": 14.04,
+    "loss": -8.57,
+    "lead_good": -0.21,
+    "won": 40.7,
+    "stopped": 43.5,
+    "t": 1.0
+   },
+   {
+    "trades": 67,
+    "before": 0.11,
+    "after": -0.23,
+    "lead": -1.08,
+    "win": 17.7,
+    "loss": -8.99,
+    "lead_good": -1.25,
+    "won": 32.8,
+    "stopped": 52.2
+   }
+  ]
+ },
+ "grid": [
+  {
+   "buy": "pullback",
+   "sessions": 20,
+   "stop": null,
+   "trades": 249,
+   "before": 1.03,
+   "after": 0.69,
+   "lead": -0.2,
+   "win": 7.35,
+   "loss": -5.31,
+   "lead_good": -0.44,
+   "won": 47.4,
+   "stopped": 0.0,
+   "t": 0.7,
+   "parts": [
+    {
+     "trades": 145,
+     "before": 0.78,
+     "after": 0.44,
+     "lead": 0.07,
+     "win": 7.15,
+     "loss": -5.18,
+     "lead_good": -0.12,
+     "won": 45.5,
+     "stopped": 0.0,
+     "t": 0.9
+    },
+    {
+     "trades": 104,
+     "before": 1.39,
+     "after": 1.05,
+     "lead": -0.57,
+     "win": 7.61,
+     "loss": -5.51,
+     "lead_good": -0.88,
+     "won": 50.0,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 20,
+   "stop": 2,
+   "trades": 315,
+   "before": 0.34,
+   "after": 0.0,
+   "lead": -0.5,
+   "win": 8.38,
+   "loss": -4.75,
+   "lead_good": -0.66,
+   "won": 36.2,
+   "stopped": 48.3,
+   "t": 0.4,
+   "parts": [
+    {
+     "trades": 174,
+     "before": 0.49,
+     "after": 0.15,
+     "lead": 0.01,
+     "win": 7.73,
+     "loss": -4.37,
+     "lead_good": -0.19,
+     "won": 37.4,
+     "stopped": 42.0,
+     "t": 1.1
+    },
+    {
+     "trades": 141,
+     "before": 0.16,
+     "after": -0.18,
+     "lead": -1.13,
+     "win": 9.25,
+     "loss": -5.21,
+     "lead_good": -1.24,
+     "won": 34.8,
+     "stopped": 56.0
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 20,
+   "stop": 4,
+   "trades": 261,
+   "before": 0.78,
+   "after": 0.44,
+   "lead": -0.44,
+   "win": 7.58,
+   "loss": -5.72,
+   "lead_good": -0.69,
+   "won": 46.4,
+   "stopped": 16.9,
+   "t": 0.5,
+   "parts": [
+    {
+     "trades": 149,
+     "before": 0.71,
+     "after": 0.37,
+     "lead": -0.01,
+     "win": 7.32,
+     "loss": -5.15,
+     "lead_good": -0.24,
+     "won": 44.3,
+     "stopped": 13.4,
+     "t": 0.9
+    },
+    {
+     "trades": 112,
+     "before": 0.87,
+     "after": 0.53,
+     "lead": -1.03,
+     "win": 7.88,
+     "loss": -6.56,
+     "lead_good": -1.29,
+     "won": 49.1,
+     "stopped": 21.4
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 20,
+   "stop": 6,
+   "trades": 249,
+   "before": 1.01,
+   "after": 0.67,
+   "lead": -0.19,
+   "win": 7.36,
+   "loss": -5.45,
+   "lead_good": -0.43,
+   "won": 47.8,
+   "stopped": 3.6,
+   "t": 0.7,
+   "parts": [
+    {
+     "trades": 145,
+     "before": 0.79,
+     "after": 0.46,
+     "lead": 0.06,
+     "win": 7.15,
+     "loss": -5.14,
+     "lead_good": -0.12,
+     "won": 45.5,
+     "stopped": 2.1,
+     "t": 0.9
+    },
+    {
+     "trades": 104,
+     "before": 1.32,
+     "after": 0.97,
+     "lead": -0.53,
+     "win": 7.62,
+     "loss": -5.93,
+     "lead_good": -0.86,
+     "won": 51.0,
+     "stopped": 5.8
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 60,
+   "stop": null,
+   "trades": 155,
+   "before": 1.78,
+   "after": 1.44,
+   "lead": -0.33,
+   "win": 13.07,
+   "loss": -9.18,
+   "lead_good": -0.68,
+   "won": 47.7,
+   "stopped": 0.0,
+   "t": 0.7,
+   "parts": [
+    {
+     "trades": 98,
+     "before": 1.76,
+     "after": 1.41,
+     "lead": 0.27,
+     "win": 12.28,
+     "loss": -9.45,
+     "lead_good": 0.07,
+     "won": 50.0,
+     "stopped": 0.0,
+     "t": 1.2
+    },
+    {
+     "trades": 57,
+     "before": 1.82,
+     "after": 1.48,
+     "lead": -1.36,
+     "win": 14.61,
+     "loss": -8.77,
+     "lead_good": -1.97,
+     "won": 43.9,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 60,
+   "stop": 2,
+   "trades": 240,
+   "before": 0.2,
+   "after": -0.14,
+   "lead": -0.72,
+   "win": 16.83,
+   "loss": -5.42,
+   "lead_good": -0.86,
+   "won": 23.8,
+   "stopped": 72.9,
+   "t": 0.1,
+   "parts": [
+    {
+     "trades": 142,
+     "before": 0.73,
+     "after": 0.39,
+     "lead": -0.17,
+     "win": 15.77,
+     "loss": -5.23,
+     "lead_good": -0.45,
+     "won": 26.8,
+     "stopped": 70.4,
+     "t": 0.7
+    },
+    {
+     "trades": 98,
+     "before": -0.57,
+     "after": -0.91,
+     "lead": -1.52,
+     "win": 18.95,
+     "loss": -5.68,
+     "lead_good": -1.45,
+     "won": 19.4,
+     "stopped": 76.5
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 60,
+   "stop": 4,
+   "trades": 175,
+   "before": 0.65,
+   "after": 0.31,
+   "lead": -0.33,
+   "win": 15.26,
+   "loss": -8.75,
+   "lead_good": -0.61,
+   "won": 37.7,
+   "stopped": 46.9,
+   "t": 0.4,
+   "parts": [
+    {
+     "trades": 108,
+     "before": 0.98,
+     "after": 0.64,
+     "lead": 0.14,
+     "win": 14.04,
+     "loss": -8.57,
+     "lead_good": -0.21,
+     "won": 40.7,
+     "stopped": 43.5,
+     "t": 1.0
+    },
+    {
+     "trades": 67,
+     "before": 0.11,
+     "after": -0.23,
+     "lead": -1.08,
+     "win": 17.7,
+     "loss": -8.99,
+     "lead_good": -1.25,
+     "won": 32.8,
+     "stopped": 52.2
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 60,
+   "stop": 6,
+   "trades": 157,
+   "before": 1.14,
+   "after": 0.8,
+   "lead": -0.32,
+   "win": 13.34,
+   "loss": -9.56,
+   "lead_good": -0.65,
+   "won": 45.2,
+   "stopped": 23.6,
+   "t": 0.6,
+   "parts": [
+    {
+     "trades": 99,
+     "before": 1.85,
+     "after": 1.5,
+     "lead": 0.54,
+     "win": 12.3,
+     "loss": -9.07,
+     "lead_good": 0.27,
+     "won": 49.5,
+     "stopped": 17.2,
+     "t": 1.2
+    },
+    {
+     "trades": 58,
+     "before": -0.07,
+     "after": -0.41,
+     "lead": -1.78,
+     "win": 15.67,
+     "loss": -10.23,
+     "lead_good": -2.21,
+     "won": 37.9,
+     "stopped": 34.5
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 120,
+   "stop": null,
+   "trades": 106,
+   "before": 7.7,
+   "after": 7.35,
+   "lead": 1.85,
+   "win": 23.89,
+   "loss": -9.82,
+   "lead_good": 1.57,
+   "won": 50.9,
+   "stopped": 0.0,
+   "t": 1.2,
+   "parts": [
+    {
+     "trades": 78,
+     "before": 9.07,
+     "after": 8.71,
+     "lead": 3.32,
+     "win": 24.9,
+     "loss": -10.17,
+     "lead_good": 3.0,
+     "won": 53.8,
+     "stopped": 0.0,
+     "t": 4.1
+    },
+    {
+     "trades": 28,
+     "before": 3.9,
+     "after": 3.55,
+     "lead": -2.24,
+     "win": 20.34,
+     "loss": -9.03,
+     "lead_good": -2.42,
+     "won": 42.9,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 120,
+   "stop": 2,
+   "trades": 179,
+   "before": 1.04,
+   "after": 0.7,
+   "lead": -0.18,
+   "win": 23.79,
+   "loss": -5.53,
+   "lead_good": -0.4,
+   "won": 21.2,
+   "stopped": 77.1,
+   "t": 0.9,
+   "parts": [
+    {
+     "trades": 126,
+     "before": 0.99,
+     "after": 0.65,
+     "lead": -0.06,
+     "win": 22.2,
+     "loss": -5.23,
+     "lead_good": -0.41,
+     "won": 21.4,
+     "stopped": 78.6,
+     "t": 0.9
+    },
+    {
+     "trades": 53,
+     "before": 1.16,
+     "after": 0.82,
+     "lead": -0.46,
+     "win": 27.69,
+     "loss": -6.22,
+     "lead_good": -0.4,
+     "won": 20.8,
+     "stopped": 73.6
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 120,
+   "stop": 4,
+   "trades": 132,
+   "before": 2.28,
+   "after": 1.94,
+   "lead": 0.53,
+   "win": 25.06,
+   "loss": -10.02,
+   "lead_good": 0.18,
+   "won": 34.1,
+   "stopped": 59.1,
+   "t": 0.6,
+   "parts": [
+    {
+     "trades": 92,
+     "before": 2.84,
+     "after": 2.5,
+     "lead": 1.35,
+     "win": 24.89,
+     "loss": -10.02,
+     "lead_good": 0.83,
+     "won": 35.9,
+     "stopped": 62.0,
+     "t": 1.6
+    },
+    {
+     "trades": 40,
+     "before": 0.97,
+     "after": 0.63,
+     "lead": -1.36,
+     "win": 25.51,
+     "loss": -10.03,
+     "lead_good": -1.31,
+     "won": 30.0,
+     "stopped": 52.5
+    }
+   ]
+  },
+  {
+   "buy": "pullback",
+   "sessions": 120,
+   "stop": 6,
+   "trades": 112,
+   "before": 3.92,
+   "after": 3.58,
+   "lead": 1.3,
+   "win": 24.09,
+   "loss": -12.97,
+   "lead_good": 0.92,
+   "won": 44.6,
+   "stopped": 39.3,
+   "t": 1.1,
+   "parts": [
+    {
+     "trades": 80,
+     "before": 5.57,
+     "after": 5.22,
+     "lead": 3.23,
+     "win": 25.03,
+     "loss": -13.62,
+     "lead_good": 2.72,
+     "won": 48.8,
+     "stopped": 42.5,
+     "t": 4.2
+    },
+    {
+     "trades": 32,
+     "before": -0.2,
+     "after": -0.53,
+     "lead": -3.51,
+     "win": 20.79,
+     "loss": -11.7,
+     "lead_good": -3.58,
+     "won": 34.4,
+     "stopped": 31.2
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 20,
+   "stop": null,
+   "trades": 234,
+   "before": 0.99,
+   "after": 0.65,
+   "lead": 0.51,
+   "win": 7.26,
+   "loss": -6.42,
+   "lead_good": 0.38,
+   "won": 51.7,
+   "stopped": 0.0,
+   "t": 1.2,
+   "parts": [
+    {
+     "trades": 137,
+     "before": 1.36,
+     "after": 1.02,
+     "lead": 0.85,
+     "win": 6.86,
+     "loss": -5.26,
+     "lead_good": 0.71,
+     "won": 51.8,
+     "stopped": 0.0,
+     "t": 0.9
+    },
+    {
+     "trades": 97,
+     "before": 0.47,
+     "after": 0.14,
+     "lead": 0.04,
+     "win": 7.83,
+     "loss": -8.06,
+     "lead_good": -0.09,
+     "won": 51.5,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 20,
+   "stop": 2,
+   "trades": 248,
+   "before": 0.35,
+   "after": 0.01,
+   "lead": 0.49,
+   "win": 7.95,
+   "loss": -4.92,
+   "lead_good": 0.3,
+   "won": 38.3,
+   "stopped": 52.4,
+   "t": 0.7,
+   "parts": [
+    {
+     "trades": 144,
+     "before": 0.33,
+     "after": -0.01,
+     "lead": 0.47,
+     "win": 7.09,
+     "loss": -4.66,
+     "lead_good": 0.32,
+     "won": 39.6,
+     "stopped": 47.9,
+     "t": 0.3
+    },
+    {
+     "trades": 104,
+     "before": 0.37,
+     "after": 0.03,
+     "lead": 0.52,
+     "win": 9.24,
+     "loss": -5.27,
+     "lead_good": 0.28,
+     "won": 36.5,
+     "stopped": 58.7
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 20,
+   "stop": 4,
+   "trades": 235,
+   "before": 0.89,
+   "after": 0.55,
+   "lead": 0.54,
+   "win": 7.26,
+   "loss": -6.33,
+   "lead_good": 0.38,
+   "won": 50.6,
+   "stopped": 20.9,
+   "t": 1.1,
+   "parts": [
+    {
+     "trades": 137,
+     "before": 1.18,
+     "after": 0.84,
+     "lead": 0.75,
+     "win": 6.9,
+     "loss": -5.5,
+     "lead_good": 0.61,
+     "won": 51.1,
+     "stopped": 16.1,
+     "t": 0.7
+    },
+    {
+     "trades": 98,
+     "before": 0.48,
+     "after": 0.14,
+     "lead": 0.25,
+     "win": 7.76,
+     "loss": -7.47,
+     "lead_good": 0.05,
+     "won": 50.0,
+     "stopped": 27.6
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 20,
+   "stop": 6,
+   "trades": 234,
+   "before": 0.99,
+   "after": 0.65,
+   "lead": 0.52,
+   "win": 7.26,
+   "loss": -6.43,
+   "lead_good": 0.38,
+   "won": 51.7,
+   "stopped": 8.5,
+   "t": 1.2,
+   "parts": [
+    {
+     "trades": 137,
+     "before": 1.28,
+     "after": 0.94,
+     "lead": 0.8,
+     "win": 6.86,
+     "loss": -5.42,
+     "lead_good": 0.65,
+     "won": 51.8,
+     "stopped": 5.1,
+     "t": 0.8
+    },
+    {
+     "trades": 97,
+     "before": 0.58,
+     "after": 0.24,
+     "lead": 0.14,
+     "win": 7.83,
+     "loss": -7.84,
+     "lead_good": -0.01,
+     "won": 51.5,
+     "stopped": 13.4
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 60,
+   "stop": null,
+   "trades": 148,
+   "before": 0.62,
+   "after": 0.28,
+   "lead": 0.41,
+   "win": 12.11,
+   "loss": -10.93,
+   "lead_good": -0.02,
+   "won": 48.6,
+   "stopped": 0.0,
+   "t": -0.6,
+   "parts": [
+    {
+     "trades": 96,
+     "before": 0.72,
+     "after": 0.38,
+     "lead": 0.32,
+     "win": 11.17,
+     "loss": -10.41,
+     "lead_good": -0.02,
+     "won": 50.0,
+     "stopped": 0.0,
+     "t": -0.5
+    },
+    {
+     "trades": 52,
+     "before": 0.44,
+     "after": 0.1,
+     "lead": 0.58,
+     "win": 14.0,
+     "loss": -11.82,
+     "lead_good": -0.02,
+     "won": 46.2,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 60,
+   "stop": 2,
+   "trades": 184,
+   "before": 0.16,
+   "after": -0.18,
+   "lead": 0.66,
+   "win": 15.51,
+   "loss": -5.41,
+   "lead_good": 0.46,
+   "won": 25.0,
+   "stopped": 73.4,
+   "t": 0.1,
+   "parts": [
+    {
+     "trades": 118,
+     "before": 0.1,
+     "after": -0.23,
+     "lead": 0.22,
+     "win": 13.99,
+     "loss": -5.3,
+     "lead_good": -0.03,
+     "won": 26.3,
+     "stopped": 71.2,
+     "t": -0.4
+    },
+    {
+     "trades": 66,
+     "before": 0.26,
+     "after": -0.08,
+     "lead": 1.46,
+     "win": 18.66,
+     "loss": -5.59,
+     "lead_good": 1.35,
+     "won": 22.7,
+     "stopped": 77.3
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 60,
+   "stop": 4,
+   "trades": 159,
+   "before": 0.19,
+   "after": -0.15,
+   "lead": 0.3,
+   "win": 12.5,
+   "loss": -8.89,
+   "lead_good": 0.04,
+   "won": 40.9,
+   "stopped": 45.9,
+   "t": -0.2,
+   "parts": [
+    {
+     "trades": 101,
+     "before": 0.43,
+     "after": 0.1,
+     "lead": 0.06,
+     "win": 11.5,
+     "loss": -8.36,
+     "lead_good": -0.24,
+     "won": 42.6,
+     "stopped": 40.6,
+     "t": -0.8
+    },
+    {
+     "trades": 58,
+     "before": -0.23,
+     "after": -0.57,
+     "lead": 0.72,
+     "win": 14.44,
+     "loss": -9.74,
+     "lead_good": 0.51,
+     "won": 37.9,
+     "stopped": 55.2
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 60,
+   "stop": 6,
+   "trades": 151,
+   "before": 0.12,
+   "after": -0.21,
+   "lead": 0.38,
+   "win": 12.16,
+   "loss": -10.63,
+   "lead_good": -0.01,
+   "won": 45.7,
+   "stopped": 29.1,
+   "t": -0.7,
+   "parts": [
+    {
+     "trades": 96,
+     "before": 0.68,
+     "after": 0.34,
+     "lead": 0.32,
+     "win": 11.21,
+     "loss": -9.67,
+     "lead_good": -0.09,
+     "won": 47.9,
+     "stopped": 24.0,
+     "t": -0.6
+    },
+    {
+     "trades": 55,
+     "before": -0.84,
+     "after": -1.17,
+     "lead": 0.49,
+     "win": 14.06,
+     "loss": -12.12,
+     "lead_good": 0.15,
+     "won": 41.8,
+     "stopped": 38.2
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 120,
+   "stop": null,
+   "trades": 100,
+   "before": 5.01,
+   "after": 4.66,
+   "lead": 0.54,
+   "win": 17.87,
+   "loss": -10.85,
+   "lead_good": 0.1,
+   "won": 54.0,
+   "stopped": 0.0,
+   "t": -0.2,
+   "parts": [
+    {
+     "trades": 75,
+     "before": 6.77,
+     "after": 6.42,
+     "lead": 1.59,
+     "win": 20.12,
+     "loss": -11.02,
+     "lead_good": 1.18,
+     "won": 56.0,
+     "stopped": 0.0,
+     "t": 0.2
+    },
+    {
+     "trades": 25,
+     "before": -0.27,
+     "after": -0.61,
+     "lead": -2.6,
+     "win": 10.0,
+     "loss": -10.4,
+     "lead_good": -3.13,
+     "won": 48.0,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 120,
+   "stop": 2,
+   "trades": 144,
+   "before": 0.68,
+   "after": 0.34,
+   "lead": 0.58,
+   "win": 21.23,
+   "loss": -5.39,
+   "lead_good": 0.35,
+   "won": 21.5,
+   "stopped": 77.8,
+   "t": -0.5,
+   "parts": [
+    {
+     "trades": 107,
+     "before": 0.81,
+     "after": 0.47,
+     "lead": 0.21,
+     "win": 22.95,
+     "loss": -5.35,
+     "lead_good": -0.04,
+     "won": 20.6,
+     "stopped": 78.5,
+     "t": -0.7
+    },
+    {
+     "trades": 37,
+     "before": 0.32,
+     "after": -0.02,
+     "lead": 1.63,
+     "win": 17.01,
+     "loss": -5.5,
+     "lead_good": 1.48,
+     "won": 24.3,
+     "stopped": 75.7
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 120,
+   "stop": 4,
+   "trades": 114,
+   "before": 1.33,
+   "after": 0.99,
+   "lead": 0.13,
+   "win": 17.62,
+   "loss": -9.47,
+   "lead_good": -0.23,
+   "won": 38.6,
+   "stopped": 57.0,
+   "t": -1.0,
+   "parts": [
+    {
+     "trades": 87,
+     "before": 1.4,
+     "after": 1.06,
+     "lead": -0.25,
+     "win": 18.89,
+     "loss": -9.31,
+     "lead_good": -0.58,
+     "won": 36.8,
+     "stopped": 58.6,
+     "t": -1.4
+    },
+    {
+     "trades": 27,
+     "before": 1.09,
+     "after": 0.75,
+     "lead": 1.34,
+     "win": 14.23,
+     "loss": -10.04,
+     "lead_good": 0.9,
+     "won": 44.4,
+     "stopped": 51.9
+    }
+   ]
+  },
+  {
+   "buy": "breakout",
+   "sessions": 120,
+   "stop": 6,
+   "trades": 107,
+   "before": 1.55,
+   "after": 1.21,
+   "lead": -0.06,
+   "win": 17.44,
+   "loss": -12.0,
+   "lead_good": -0.58,
+   "won": 44.9,
+   "stopped": 39.3,
+   "t": -0.7,
+   "parts": [
+    {
+     "trades": 77,
+     "before": 2.94,
+     "after": 2.59,
+     "lead": 0.47,
+     "win": 19.23,
+     "loss": -12.02,
+     "lead_good": -0.02,
+     "won": 46.8,
+     "stopped": 40.3,
+     "t": -0.2
+    },
+    {
+     "trades": 30,
+     "before": -2.01,
+     "after": -2.35,
+     "lead": -1.44,
+     "win": 12.08,
+     "loss": -11.96,
+     "lead_good": -2.01,
+     "won": 40.0,
+     "stopped": 36.7
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 20,
+   "stop": null,
+   "trades": 910,
+   "before": -1.09,
+   "after": -1.42,
+   "lead": -0.11,
+   "win": 5.78,
+   "loss": -6.39,
+   "lead_good": -0.33,
+   "won": 40.8,
+   "stopped": 0.0,
+   "t": 0.5,
+   "parts": [
+    {
+     "trades": 509,
+     "before": -0.48,
+     "after": -0.82,
+     "lead": -0.29,
+     "win": 5.16,
+     "loss": -6.2,
+     "lead_good": -0.39,
+     "won": 47.3,
+     "stopped": 0.0,
+     "t": -1.5
+    },
+    {
+     "trades": 401,
+     "before": -1.86,
+     "after": -2.19,
+     "lead": 0.12,
+     "win": 6.93,
+     "loss": -6.57,
+     "lead_good": -0.25,
+     "won": 32.4,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 20,
+   "stop": 2,
+   "trades": 1133,
+   "before": 0.82,
+   "after": 0.48,
+   "lead": -0.08,
+   "win": 7.32,
+   "loss": -4.56,
+   "lead_good": -0.28,
+   "won": 42.5,
+   "stopped": 45.0,
+   "t": -1.0,
+   "parts": [
+    {
+     "trades": 611,
+     "before": 0.58,
+     "after": 0.25,
+     "lead": -0.45,
+     "win": 6.24,
+     "loss": -4.57,
+     "lead_good": -0.52,
+     "won": 44.5,
+     "stopped": 41.6,
+     "t": -3.8
+    },
+    {
+     "trades": 522,
+     "before": 1.1,
+     "after": 0.76,
+     "lead": 0.34,
+     "win": 8.72,
+     "loss": -4.55,
+     "lead_good": -0.01,
+     "won": 40.0,
+     "stopped": 49.0
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 20,
+   "stop": 4,
+   "trades": 1022,
+   "before": 0.06,
+   "after": -0.28,
+   "lead": -0.06,
+   "win": 6.58,
+   "loss": -6.03,
+   "lead_good": -0.28,
+   "won": 45.6,
+   "stopped": 19.2,
+   "t": -1.3,
+   "parts": [
+    {
+     "trades": 551,
+     "before": 0.0,
+     "after": -0.33,
+     "lead": -0.39,
+     "win": 5.79,
+     "loss": -6.09,
+     "lead_good": -0.47,
+     "won": 48.5,
+     "stopped": 15.2,
+     "t": -3.1
+    },
+    {
+     "trades": 471,
+     "before": 0.12,
+     "after": -0.22,
+     "lead": 0.33,
+     "win": 7.64,
+     "loss": -5.96,
+     "lead_good": -0.07,
+     "won": 42.3,
+     "stopped": 23.8
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 20,
+   "stop": 6,
+   "trades": 950,
+   "before": -0.61,
+   "after": -0.95,
+   "lead": -0.05,
+   "win": 6.0,
+   "loss": -6.34,
+   "lead_good": -0.27,
+   "won": 43.7,
+   "stopped": 6.8,
+   "t": -0.7,
+   "parts": [
+    {
+     "trades": 518,
+     "before": -0.36,
+     "after": -0.69,
+     "lead": -0.32,
+     "win": 5.36,
+     "loss": -6.21,
+     "lead_good": -0.41,
+     "won": 47.7,
+     "stopped": 4.1,
+     "t": -2.0
+    },
+    {
+     "trades": 432,
+     "before": -0.92,
+     "after": -1.25,
+     "lead": 0.28,
+     "win": 6.93,
+     "loss": -6.46,
+     "lead_good": -0.11,
+     "won": 38.9,
+     "stopped": 10.2
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 60,
+   "stop": null,
+   "trades": 408,
+   "before": 1.79,
+   "after": 1.45,
+   "lead": 0.52,
+   "win": 13.6,
+   "loss": -10.35,
+   "lead_good": 0.07,
+   "won": 49.3,
+   "stopped": 0.0,
+   "t": 0.9,
+   "parts": [
+    {
+     "trades": 240,
+     "before": 3.99,
+     "after": 3.64,
+     "lead": -0.12,
+     "win": 14.11,
+     "loss": -9.36,
+     "lead_good": -0.34,
+     "won": 55.4,
+     "stopped": 0.0
+    },
+    {
+     "trades": 168,
+     "before": -1.34,
+     "after": -1.68,
+     "lead": 1.45,
+     "win": 12.61,
+     "loss": -11.39,
+     "lead_good": 0.66,
+     "won": 40.5,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 60,
+   "stop": 2,
+   "trades": 626,
+   "before": 1.71,
+   "after": 1.37,
+   "lead": 0.02,
+   "win": 15.26,
+   "loss": -5.25,
+   "lead_good": -0.13,
+   "won": 32.3,
+   "stopped": 65.8,
+   "t": 0.1,
+   "parts": [
+    {
+     "trades": 372,
+     "before": 2.12,
+     "after": 1.78,
+     "lead": -0.24,
+     "win": 15.28,
+     "loss": -5.3,
+     "lead_good": -0.45,
+     "won": 34.4,
+     "stopped": 62.9,
+     "t": -0.5
+    },
+    {
+     "trades": 254,
+     "before": 1.1,
+     "after": 0.76,
+     "lead": 0.41,
+     "win": 15.23,
+     "loss": -5.18,
+     "lead_good": 0.35,
+     "won": 29.1,
+     "stopped": 70.1
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 60,
+   "stop": 4,
+   "trades": 487,
+   "before": 1.53,
+   "after": 1.19,
+   "lead": -0.29,
+   "win": 13.45,
+   "loss": -8.75,
+   "lead_good": -0.48,
+   "won": 44.8,
+   "stopped": 43.1,
+   "t": -1.2,
+   "parts": [
+    {
+     "trades": 291,
+     "before": 2.12,
+     "after": 1.77,
+     "lead": -0.6,
+     "win": 12.94,
+     "loss": -8.58,
+     "lead_good": -0.79,
+     "won": 48.1,
+     "stopped": 38.1,
+     "t": -1.6
+    },
+    {
+     "trades": 196,
+     "before": 0.66,
+     "after": 0.32,
+     "lead": 0.17,
+     "win": 14.36,
+     "loss": -8.96,
+     "lead_good": -0.02,
+     "won": 39.8,
+     "stopped": 50.5
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 60,
+   "stop": 6,
+   "trades": 433,
+   "before": 2.26,
+   "after": 1.92,
+   "lead": 0.2,
+   "win": 14.14,
+   "loss": -9.81,
+   "lead_good": -0.01,
+   "won": 49.0,
+   "stopped": 24.7,
+   "t": 0.6,
+   "parts": [
+    {
+     "trades": 259,
+     "before": 3.05,
+     "after": 2.71,
+     "lead": -0.38,
+     "win": 13.6,
+     "loss": -9.16,
+     "lead_good": -0.55,
+     "won": 52.1,
+     "stopped": 17.4,
+     "t": -0.5
+    },
+    {
+     "trades": 174,
+     "before": 1.09,
+     "after": 0.75,
+     "lead": 1.07,
+     "win": 15.1,
+     "loss": -10.65,
+     "lead_good": 0.79,
+     "won": 44.3,
+     "stopped": 35.6
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 120,
+   "stop": null,
+   "trades": 227,
+   "before": 5.44,
+   "after": 5.09,
+   "lead": 0.37,
+   "win": 18.59,
+   "loss": -10.33,
+   "lead_good": -0.11,
+   "won": 53.3,
+   "stopped": 0.0,
+   "t": 0.1,
+   "parts": [
+    {
+     "trades": 172,
+     "before": 5.69,
+     "after": 5.34,
+     "lead": -0.51,
+     "win": 19.56,
+     "loss": -9.9,
+     "lead_good": -0.21,
+     "won": 51.7,
+     "stopped": 0.0
+    },
+    {
+     "trades": 55,
+     "before": 4.64,
+     "after": 4.29,
+     "lead": 3.13,
+     "win": 15.92,
+     "loss": -11.89,
+     "lead_good": 0.22,
+     "won": 58.2,
+     "stopped": 0.0
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 120,
+   "stop": 2,
+   "trades": 412,
+   "before": 3.2,
+   "after": 2.86,
+   "lead": 0.07,
+   "win": 21.79,
+   "loss": -5.58,
+   "lead_good": -0.14,
+   "won": 30.8,
+   "stopped": 68.2,
+   "t": 0.6,
+   "parts": [
+    {
+     "trades": 270,
+     "before": 2.93,
+     "after": 2.58,
+     "lead": -0.57,
+     "win": 22.02,
+     "loss": -5.6,
+     "lead_good": -0.77,
+     "won": 29.6,
+     "stopped": 70.0,
+     "t": -0.9
+    },
+    {
+     "trades": 142,
+     "before": 3.72,
+     "after": 3.37,
+     "lead": 1.29,
+     "win": 21.39,
+     "loss": -5.54,
+     "lead_good": 1.06,
+     "won": 33.1,
+     "stopped": 64.8
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 120,
+   "stop": 4,
+   "trades": 310,
+   "before": 3.34,
+   "after": 3.0,
+   "lead": -0.17,
+   "win": 20.62,
+   "loss": -10.07,
+   "lead_good": -0.37,
+   "won": 42.6,
+   "stopped": 52.3,
+   "t": 0.5,
+   "parts": [
+    {
+     "trades": 209,
+     "before": 2.86,
+     "after": 2.51,
+     "lead": -0.56,
+     "win": 20.25,
+     "loss": -10.38,
+     "lead_good": -0.77,
+     "won": 42.1,
+     "stopped": 56.0,
+     "t": -0.8
+    },
+    {
+     "trades": 101,
+     "before": 4.34,
+     "after": 3.99,
+     "lead": 0.63,
+     "win": 21.35,
+     "loss": -9.4,
+     "lead_good": 0.46,
+     "won": 43.6,
+     "stopped": 44.6
+    }
+   ]
+  },
+  {
+   "buy": "monthly",
+   "sessions": 120,
+   "stop": 6,
+   "trades": 256,
+   "before": 4.4,
+   "after": 4.05,
+   "lead": 0.17,
+   "win": 20.93,
+   "loss": -12.3,
+   "lead_good": -0.03,
+   "won": 49.2,
+   "stopped": 35.2,
+   "t": 0.8,
+   "parts": [
+    {
+     "trades": 178,
+     "before": 3.47,
+     "after": 3.13,
+     "lead": -0.57,
+     "win": 20.17,
+     "loss": -12.8,
+     "lead_good": -0.69,
+     "won": 48.3,
+     "stopped": 39.9
+    },
+    {
+     "trades": 78,
+     "before": 6.51,
+     "after": 6.16,
+     "lead": 1.84,
+     "win": 22.54,
+     "loss": -11.09,
+     "lead_good": 1.49,
+     "won": 51.3,
+     "stopped": 24.4
+    }
+   ]
+  }
+ ],
+ "start": "2024-12-02",
+ "holding": [
+  {
+   "group": "all",
+   "companies": 100,
+   "turnover": 0.59,
+   "a_year": 7.3,
+   "total": 15.4,
+   "fall": -14.9,
+   "years": [
+    {
+     "year": 2024,
+     "return": -2.0
+    },
+    {
+     "year": 2025,
+     "return": 13.8
+    },
+    {
+     "year": 2026,
+     "return": 3.4
+    }
+   ]
+  },
+  {
+   "group": "high",
+   "companies": 55,
+   "turnover": 0.87,
+   "a_year": 9.5,
+   "total": 20.3,
+   "fall": -14.9,
+   "years": [
+    {
+     "year": 2024,
+     "return": -1.7
+    },
+    {
+     "year": 2025,
+     "return": 13.7
+    },
+    {
+     "year": 2026,
+     "return": 7.7
+    }
+   ]
+  },
+  {
+   "group": "best",
+   "companies": 25,
+   "turnover": 1.17,
+   "a_year": 8.2,
+   "total": 17.5,
+   "fall": -12.5,
+   "years": [
+    {
+     "year": 2024,
+     "return": -1.9
+    },
+    {
+     "year": 2025,
+     "return": 16.5
+    },
+    {
+     "year": 2026,
+     "return": 2.9
+    }
+   ]
+  },
+  {
+   "group": "fair",
+   "companies": 40,
+   "turnover": 2.34,
+   "a_year": 10.9,
+   "total": 23.4,
+   "fall": -13.9,
+   "years": [
+    {
+     "year": 2024,
+     "return": -1.3
+    },
+    {
+     "year": 2025,
+     "return": 12.9
+    },
+    {
+     "year": 2026,
+     "return": 10.9
+    }
+   ]
+  },
+  {
+   "group": "low",
+   "companies": 35,
+   "turnover": 1.06,
+   "a_year": 8.0,
+   "total": 17.0,
+   "fall": -16.8,
+   "years": [
+    {
+     "year": 2024,
+     "return": -2.4
+    },
+    {
+     "year": 2025,
+     "return": 15.8
+    },
+    {
+     "year": 2026,
+     "return": 3.5
+    }
+   ]
+  }
+ ],
+ "index": {
+  "a_year": 2.3,
+  "total": 4.7,
+  "fall": -15.0,
+  "years": [
+   {
+    "year": 2024,
+    "return": -2.2
+   },
+   {
+    "year": 2025,
+    "return": 9.0
+   },
+   {
+    "year": 2026,
+    "return": -1.8
+   }
+  ]
+ },
+ "account": {
+  "a_year": -2.6,
+  "total": -5.2,
+  "fall": -19.4,
+  "years": [
+   {
+    "year": 2024,
+    "return": -0.6
+   },
+   {
+    "year": 2025,
+    "return": 1.1
+   },
+   {
+    "year": 2026,
+    "return": -5.7
+   }
+  ],
+  "invested": 84,
+  "trades": 108
+ }
+}

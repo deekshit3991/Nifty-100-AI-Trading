@@ -374,6 +374,104 @@ class MacroObservation(Base):
                             postgresql_where=text("is_latest")),)
 
 
+# ---------- market regime ----------
+class RegimeScore(Base):
+    """One row per session and method version. The published columns keep what was first shown, before any correction."""
+    __tablename__ = "regime_score"
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    version: Mapped[str] = mapped_column(String(10), primary_key=True)
+    score: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
+    regime: Mapped[str] = mapped_column(String(10))  # GREEN | AMBER | RED | UNKNOWN
+    components: Mapped[dict]
+    computed_at: Mapped[datetime]
+    published_score: Mapped[Decimal | None] = mapped_column(Numeric(5, 2))
+    published_regime: Mapped[str | None] = mapped_column(String(10))
+    published_at: Mapped[datetime | None]
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+# ---------- stock screen ----------
+class Shareholding(Base):
+    """Who owns the company, from the quarterly shareholding files. Percentages run from 0 to 100."""
+    __tablename__ = "shareholding"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), index=True)
+    source_url: Mapped[str] = mapped_column(Text, unique=True)
+    period_end: Mapped[date]
+    published_at: Mapped[datetime]
+    is_revision: Mapped[bool] = mapped_column(Boolean, server_default="false")
+    promoter_pct: Mapped[Decimal] = mapped_column(Numeric(7, 4))
+    pledged_pct: Mapped[Decimal | None] = mapped_column(Numeric(7, 4))  # of the promoters' own shares
+    foreign_pct: Mapped[Decimal | None] = mapped_column(Numeric(7, 4))
+    domestic_pct: Mapped[Decimal | None] = mapped_column(Numeric(7, 4))
+    status: Mapped[str] = mapped_column(String(10), server_default="listed")  # listed | parsed | failed
+    error: Mapped[str | None] = mapped_column(Text)
+    first_seen_at: Mapped[datetime] = created()
+
+
+class ExchangeNotice(Base):
+    """A coming results date, or a surveillance listing. It is in force if the latest check still saw it."""
+    __tablename__ = "exchange_notice"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(15), primary_key=True)  # results | surveillance
+    on_date: Mapped[date] = mapped_column(primary_key=True)
+    note: Mapped[str] = mapped_column(Text, primary_key=True)
+    first_seen_at: Mapped[datetime]
+    last_seen_at: Mapped[datetime]
+
+
+class StockScore(Base):
+    """One row per session, stock and method version. `detail` is kept from the day scores go live."""
+    __tablename__ = "stock_score"
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    version: Mapped[str] = mapped_column(String(10), primary_key=True)
+    quality: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
+    valuation: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
+    parts: Mapped[dict]
+    detail: Mapped[dict | None]
+    computed_at: Mapped[datetime]
+    published_quality: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
+    published_valuation: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
+    published_at: Mapped[datetime | None]
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+# ---------- strategy ----------
+class StrategyReport(Base):
+    """The latest backtest of each rule version."""
+    __tablename__ = "strategy_report"
+    version: Mapped[str] = mapped_column(String(10), primary_key=True)
+    session_date: Mapped[date]
+    report: Mapped[dict]
+    computed_at: Mapped[datetime]
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+class StrategyDay(Base):
+    """Every company checked against the rules on one evening. The published column keeps what was first shown."""
+    __tablename__ = "strategy_day"
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    version: Mapped[str] = mapped_column(String(10), primary_key=True)
+    candidates: Mapped[list] = mapped_column(JSONB)
+    computed_at: Mapped[datetime]
+    published_candidates: Mapped[list | None] = mapped_column(JSONB)
+    published_at: Mapped[datetime | None]
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+class PaperDay(Base):
+    """What each paper portfolio decided on one evening. It never changes once the next session has opened."""
+    __tablename__ = "paper_day"
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    version: Mapped[str] = mapped_column(String(10), primary_key=True)
+    decision: Mapped[dict]
+    decided_at: Mapped[datetime]
+    on_time: Mapped[bool] = mapped_column(Boolean)
+    first_values: Mapped[dict | None] = mapped_column(JSONB)
+    run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
 # ---------- Claude research (staging only) ----------
 class ResearchRun(Base):
     __tablename__ = "research_run"

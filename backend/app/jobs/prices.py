@@ -11,6 +11,7 @@ from ..core.db import session_scope
 from ..core.timeutil import date_chunks, last_final_date, last_settled_date, now_ist, now_utc
 from ..models import (Instrument, InstrumentMapping, KiteSession, MarketBar, PriceRevision, PriceSeries,
                       TradingSession)
+from ..paper import held
 from ..sources import LoginRequired
 from ..sources.kite import CHUNK_DAYS, ROOT, Bar, KiteClient, exchange_of, quote_key
 from . import enqueue
@@ -209,6 +210,8 @@ def run(ctx, kite: KiteClient | None = None, end: date | None = None):
             save_artifact(s, "kite", f"{ROOT}/instruments/{exchange}", raw, ctx.run_id)
     with session_scope() as s:
         stocks = members(s)
+        if stocks:  # a company held on paper still needs prices after it leaves the index
+            stocks += s.scalars(select(Instrument).where(Instrument.id.in_(held(s)), Instrument.id.not_in([i.id for i in stocks])))
         indices = list(s.scalars(select(Instrument).where(
             Instrument.kind.in_(("index", "global"))).order_by(Instrument.id)))
         if not stocks:
