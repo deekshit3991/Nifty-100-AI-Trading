@@ -231,6 +231,61 @@
       ],
       "title": "Proposal",
       "type": "object"
+    },
+    "WatchItem": {
+      "additionalProperties": false,
+      "properties": {
+        "theme": {
+          "description": "The idea in a few words, not an event",
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Theme",
+          "type": "string"
+        },
+        "why_it_matters": {
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "Why It Matters",
+          "type": "string"
+        },
+        "what_to_watch": {
+          "description": "The signs that would show it getting better or worse",
+          "maxLength": 4000,
+          "minLength": 1,
+          "title": "What To Watch",
+          "type": "string"
+        },
+        "outlook": {
+          "enum": [
+            "tailwind",
+            "headwind",
+            "mixed",
+            "unclear"
+          ],
+          "title": "Outlook",
+          "type": "string"
+        },
+        "symbols": {
+          "default": [],
+          "description": "Companies most exposed, from universe.csv",
+          "items": {
+            "maxLength": 4000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 20,
+          "title": "Symbols",
+          "type": "array"
+        }
+      },
+      "required": [
+        "theme",
+        "why_it_matters",
+        "what_to_watch",
+        "outlook"
+      ],
+      "title": "WatchItem",
+      "type": "object"
     }
   },
   "additionalProperties": false,
@@ -268,6 +323,30 @@
       ],
       "default": null,
       "title": "Prompt Version"
+    },
+    "executive_summary": {
+      "anyOf": [
+        {
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "The day in three to five plain sentences",
+      "title": "Executive Summary"
+    },
+    "watch": {
+      "default": [],
+      "description": "Themes to look out for, most important first",
+      "items": {
+        "$ref": "#/$defs/WatchItem"
+      },
+      "title": "Watch",
+      "type": "array"
     },
     "macro_summary": {
       "maxLength": 4000,

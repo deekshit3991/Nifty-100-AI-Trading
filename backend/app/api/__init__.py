@@ -21,6 +21,7 @@ from ..models import (Announcement, CorporateAction, DataSource, FinancialFact, 
 from ..sources import SourceError
 from ..sources import kite as kite_source
 from ..sources.nse import parse_constituents
+from ..valuation import valuation
 
 router = APIRouter()
 
@@ -98,10 +99,14 @@ def status(s=Depends(db)):
         "jobs": [{"name": n, "lane": JOBS[n][0], "queued_for": queued.get(n), "last_success": last_good.get(n),
                   "last_run": runs.get(n)} for n in JOBS],
         "issues": rows(s.execute(text("""
-            select q.check_name, q.severity, i.symbol, q.on_date, q.message from data_quality_issue q
+            select q.check_name, q.severity, i.symbol, q.on_date, q.message,
+                   -- Everything else is a known limit of the source that no one can fix from here.
+                   q.severity = 'error' or q.check_name = 'macro_stale'
+                   or (q.check_name = 'missing_sessions' and q.on_date > current_date - 10) needs_action
+            from data_quality_issue q
             left join instrument i on i.id = q.instrument_id
-            order by case q.severity when 'error' then 0 when 'warning' then 1 else 2 end, q.check_name, i.symbol
-            limit 300"""))),
+            order by needs_action desc, case q.severity when 'error' then 0 when 'warning' then 1 else 2 end, q.check_name, i.symbol
+            limit 500"""))),
         "sources": rows(s.execute(select(DataSource.code, DataSource.name, DataSource.url, DataSource.storage_status,
                                          DataSource.terms_note).order_by(DataSource.name))),
     }
@@ -216,7 +221,7 @@ def instrument(symbol: str, s=Depends(db)):
                      "source_url": f.xbrl_url, "facts": facts.get(f.id, []),
                      "flags": notes.get(f.id, [])} for f in filings],
         "announcements": rows(s.execute(select(N.category, N.summary, N.attachment_url, N.published_at).where(
-            N.instrument_id == i.id).order_by(N.published_at.desc()).limit(100))),
+            N.instrument_id == i.id).order_by(N.published_at.desc()).limit(300))),
         "flags": rows(s.execute(select(P.session_date, P.ts, P.interval, P.kind, P.note).where(
             P.instrument_id == i.id).order_by(P.ts.desc()))),
         "provisional_close": s.scalar(select(func.max(MarketBar.session_date)).where(
@@ -227,6 +232,14 @@ def instrument(symbol: str, s=Depends(db)):
         "revisions": rows(s.execute(select(R.kind, R.ratio, R.detected_at).where(
             R.instrument_id == i.id).order_by(R.id.desc()).limit(20))),
     }
+
+
+@router.get("/instruments/{symbol}/valuation")
+def stock_valuation(symbol: str, s=Depends(db)):
+    i = find(s, symbol)
+    if i.kind != "stock":
+        raise HTTPException(404, "Only stocks have a valuation")
+    return valuation(s, i)
 
 
 # ---------- research ----------
@@ -244,6 +257,7 @@ def research(day: date | None = None, s=Depends(db)):
         X.run_id == run.id).order_by(X.needs_review.desc(), X.id))
     return {"dates": dates, "items": rows(items), "run": {
         "run_date": run.run_date, "imported_at": run.imported_at, "model": run.model, "macro_summary": run.macro_summary,
+        "executive_summary": run.executive_summary, "watch": run.watch or [],
         "gaps": run.gaps, "rejected_items": run.rejected_items}}
 
 

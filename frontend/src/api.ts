@@ -22,6 +22,7 @@ export function useApi<T>(path: string, refreshMs = 0) {
   const current = useRef(path);
   current.current = path;
   const reload = useCallback(async () => {
+    if (!path) return;  // nothing to load yet
     try {
       const data = await call<T>(path);
       if (current.current === path) setState({ path, data });

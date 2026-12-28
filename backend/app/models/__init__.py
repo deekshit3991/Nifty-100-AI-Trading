@@ -334,6 +334,8 @@ class ResearchRun(Base):
     model: Mapped[str | None] = mapped_column(Text)
     prompt_version: Mapped[str | None] = mapped_column(Text)
     macro_summary: Mapped[str | None] = mapped_column(Text)
+    executive_summary: Mapped[str | None] = mapped_column(Text)
+    watch: Mapped[list | None]
     gaps: Mapped[list | None]
     rejected_items: Mapped[list | None]
     superseded: Mapped[bool] = mapped_column(Boolean, server_default="false")

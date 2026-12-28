@@ -22,7 +22,7 @@ function App() {
   const open = (s: string) => { location.hash = `stock/${encodeURIComponent(s)}`; };
   return (
     <>
-      <nav><h1>Nifty 100 data</h1>{PAGES.map((p) => <a key={p} href={`#${p.toLowerCase()}`} aria-current={p === at.page ? "page" : undefined}>{p}</a>)}</nav>
+      <nav aria-label="Pages"><span className="brand"><i aria-hidden="true">N</i>Nifty 100 data</span>{PAGES.map((p) => <a key={p} href={`#${p.toLowerCase()}`} aria-current={p === at.page ? "page" : undefined}>{p}</a>)}</nav>
       <main>
         {at.page === "Status" && <Status />}
         {at.page === "Coverage" && <Coverage open={open} />}

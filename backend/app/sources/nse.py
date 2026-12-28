@@ -69,7 +69,9 @@ def parse_subject(subject: str) -> tuple[list[str], Decimal | None, Decimal | No
     """
     s = subject.lower()
     types, factor, cash = [], Decimal(1), None
-    if m := re.search(rf"bonus\D*?{_NUM}\s*:\s*{_NUM}", s):
+    if "bonus" in s and re.search(r"ncrps|preference|debenture", s):
+        types.append("other")  # paid in another security, so the share count is unchanged
+    elif m := re.search(rf"bonus\D*?{_NUM}\s*:\s*{_NUM}", s):
         new, held = Decimal(m[1]), Decimal(m[2])
         types.append("bonus")
         factor *= held / (new + held)

@@ -59,6 +59,8 @@ On GitHub, open the repo, choose **Add file > Upload files**, and upload both fi
 
 Items with a confidence of 40% or more are accepted automatically, and repo rate or CPI values among them are saved as macro data. Only items below that wait for you on the Research page. The limit is `REVIEW_BELOW_CONFIDENCE` in `.env` (default 0.4).
 
+The Research page opens with `executive_summary` and `watch` (themes to look out for), added in prompt version 6. When the prompt or schema changes, update the task's prompt and upload the new `research.schema.json` together. Files without these parts are still accepted.
+
 A file that fails the checks goes to `exchange/rejected` on the PC, with a `.reason.txt` next to it. The checks are in `backend/app/jobs/research_import.py`. After changing them, regenerate the schema and upload it again:
 
     docker compose run --rm --no-deps -T api python -m app.jobs.research_import > claude/research-repo/research.schema.json

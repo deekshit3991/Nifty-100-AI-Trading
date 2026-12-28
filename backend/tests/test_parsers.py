@@ -64,6 +64,7 @@ def test_hostile_or_broken_xml_is_refused():
 
 @pytest.mark.parametrize("subject,types,factor,cash", [
     ("Bonus 1:1", ["bonus"], "0.5", None),
+    ("Scheme Of Arrangement - Bonus Ncrps 4:1", ["other"], None, None),
     ("Dividend - Rs 5.5 Per Share", ["dividend"], None, "5.5"),
     ("Interim Dividend - Re 1 Per Share", ["dividend"], None, "1"),
     ("Face Value Split (Sub-Division) - From Rs 10/- Per Share To Re 1/- Per Share", ["split"], "0.1", None),

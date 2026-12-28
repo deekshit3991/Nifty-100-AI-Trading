@@ -46,6 +46,7 @@ Jobs missed while the PC was off run at the next start.
 - Kite's history already reflects past splits and bonuses, so corporate actions are stored for reference only. When a new one restates prices, the loader notices and reloads that stock's whole history. Original responses stay in the `raw_data` volume.
 - The daily close loaded in the evening comes from the live quote and is marked `kite_provisional`. The next load on a later day replaces it with the official one.
 - `price_flag` marks demerger days (Kite does not fully adjust for them) and wrong 15-minute bars. Prices are never altered, so calculations must check it.
+- P/E and P/B on the Stock page are worked out on request in `backend/app/valuation.py`, not stored. Figures are moved to today's share basis and count only from the day they were published.
 - `result_flag` marks results files that contradict themselves: profit shares that do not add up, year-to-date revenue no higher than the quarter, or amounts in the wrong scale. Figures stay as filed, so calculations must check it too.
 - GIFT Nifty, US 500, Japan 225 and Hang Seng have daily bars only and follow their own trading days.
 - Year-to-date and quarterly results are stored separately (`period_type`). EPS is as reported.

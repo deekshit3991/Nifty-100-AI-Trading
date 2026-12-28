@@ -70,11 +70,21 @@ class Proposal(Sourced):
     confidence: float | None = Field(None, ge=0, le=1, description="How sure you are of the value. Without it, the owner is asked.")
 
 
+class WatchItem(Strict):
+    theme: Text = Field(description="The idea in a few words, not an event")
+    why_it_matters: Text
+    what_to_watch: Text = Field(description="The signs that would show it getting better or worse")
+    outlook: Literal["tailwind", "headwind", "mixed", "unclear"]
+    symbols: list[Text] = Field([], max_length=20, description="Companies most exposed, from universe.csv")
+
+
 class ResearchFile(Strict):
     schema_version: Literal[1]
     run_date: date
     model: str | None = None
     prompt_version: str | None = None
+    executive_summary: Text | None = Field(None, description="The day in three to five plain sentences")
+    watch: list[WatchItem] = Field([], description="Themes to look out for, most important first")
     macro_summary: Text
     macro: list[MacroItem] = []
     filings: list[FilingItem] = []
@@ -82,7 +92,7 @@ class ResearchFile(Strict):
     gaps: list[Text] = []
 
 
-ITEM_TYPES = {"macro": MacroItem, "filings": FilingItem, "macro_proposals": Proposal}
+ITEM_TYPES = {"watch": WatchItem, "macro": MacroItem, "filings": FilingItem, "macro_proposals": Proposal}
 
 
 class Rejected(Exception):
@@ -182,9 +192,11 @@ def import_content(s, name: str, content: bytes) -> tuple[str, int]:
                                        **review_state(p.confidence)))
         if not needs_owner(p.confidence):
             record(s, p.series_code, [(p.observation_date, p.value)], p.source_url)
+    watch = [w.model_dump(mode="json") | {"symbols": [x for x in w.symbols if x in ids]} for w in f.watch]
     s.execute(update(ResearchRun).where(ResearchRun.run_date == f.run_date).values(superseded=True))
     run = ResearchRun(run_date=f.run_date, content_hash=digest, file_name=name, model=f.model,
-                      prompt_version=f.prompt_version, macro_summary=f.macro_summary, gaps=f.gaps,
+                      prompt_version=f.prompt_version, macro_summary=f.macro_summary,
+                      executive_summary=f.executive_summary, watch=watch, gaps=f.gaps,
                       rejected_items=dropped)
     s.add(run)
     s.flush()

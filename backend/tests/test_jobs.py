@@ -228,6 +228,18 @@ def test_bad_items_are_dropped_with_reasons(db, stocks):
         assert not s.scalars(select(ResearchAssessment)).one().announcement_id  # not a filing we collected
 
 
+def test_summary_and_watch_list_are_shown(db, stocks, client):
+    theme = {"theme": "Costlier oil", "why_it_matters": "India imports most of its oil", "what_to_watch": "Brent",
+             "outlook": "headwind", "symbols": ["INFY", "ZZZ"]}
+    data, _ = research(executive_summary="A calm day.", watch=[theme, theme | {"outlook": "buy"}])
+    with db() as s:
+        assert research_import.import_content(s, "x", json.dumps(data).encode())[0] == "imported"
+    run = client.get("/api/v1/research").json()["run"]
+    assert run["executive_summary"] == "A calm day."
+    assert [w["symbols"] for w in run["watch"]] == [["INFY"]]  # unknown symbol removed, bad outlook dropped
+    assert run["rejected_items"][0]["item"] == "watch[1]"
+
+
 def test_file_still_being_written_is_left_alone(db):
     p = drop("a.json", b"{")
     os.utime(p)
