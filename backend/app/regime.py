@@ -434,22 +434,12 @@ def described(row: RegimeScore) -> dict:
             "components": parts}
 
 
-def track_record(rows: list[RegimeScore], nifty: dict[date, float]) -> list[dict]:
-    """What the Nifty 50 did over the 20 sessions after each label. The periods overlap, so this is a rough guide."""
-    after = defaultdict(list)
-    for a, b in zip(rows, rows[20:]):
-        if a.session_date in nifty and b.session_date in nifty:
-            after[a.regime].append(100 * (nifty[b.session_date] / nifty[a.session_date] - 1))
-    return [{"regime": k, "sessions": len(v), "average": fmean(v), "rose": share([x > 0 for x in v]), "worst": min(v),
-             "swing": pstdev(v)} for k in ("GREEN", "AMBER", "RED", "UNKNOWN") if (v := after[k])]
-
-
 def market(s, day: date | None, now: datetime) -> dict:
     R = RegimeScore
     rows = s.scalars(select(R).where(R.version == VERSION).order_by(R.session_date)).all()
     due = expected_session(now, holidays(s))
     if not rows:
-        return {"version": VERSION, "due": due, "current": False, "day": None, "previous": None, "history": [], "record": []}
+        return {"version": VERSION, "due": due, "current": False, "day": None, "previous": None, "history": []}
     at = next((i for i, r in enumerate(rows) if r.session_date == day), None) if day else len(rows) - 1
     nifty = {d: float(c) for d, c in s.execute(select(MarketBar.session_date, MarketBar.close).join(
         Instrument, Instrument.id == MarketBar.instrument_id).where(
@@ -458,5 +448,4 @@ def market(s, day: date | None, now: datetime) -> dict:
             # An old score must not be read as today's market.
             "current": rows[-1].session_date >= due,
             "day": None if at is None else described(rows[at]), "previous": described(rows[at - 1]) if at else None,
-            "record": track_record(rows, nifty),
             "history": [{"date": r.session_date, "score": r.score, "regime": r.regime, "nifty": nifty.get(r.session_date)} for r in rows]}

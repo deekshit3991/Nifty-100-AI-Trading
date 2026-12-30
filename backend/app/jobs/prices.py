@@ -9,14 +9,13 @@ from ..core.config import settings
 from ..core.crypto import decrypt
 from ..core.db import session_scope
 from ..core.timeutil import date_chunks, last_final_date, last_settled_date, now_ist, now_utc
-from ..models import (Instrument, InstrumentMapping, KiteSession, MarketBar, PriceRevision, PriceSeries,
+from ..models import (BuyIdea, BuyOrder, Instrument, InstrumentMapping, KiteSession, MarketBar, PriceRevision, PriceSeries,
                       TradingSession)
-from ..paper import held
 from ..sources import LoginRequired
 from ..sources.kite import CHUNK_DAYS, ROOT, Bar, KiteClient, exchange_of, quote_key
 from . import enqueue
 from .artifacts import save_artifact
-from .universe import members
+from .universe import funds, members, wider
 
 INTERVALS = ("day", "15minute")
 OVERLAP_DAYS = 16  # about 10 sessions
@@ -29,7 +28,7 @@ def current_client() -> KiteClient:
     with session_scope() as s:
         row = s.get(KiteSession, 1)
         if not row or not row.token_encrypted or row.expires_at <= now_utc():
-            raise LoginRequired("Log in to Kite from the Status page")
+            raise LoginRequired("Log in to Kite from the System page")
         return KiteClient(decrypt(row.token_encrypted))
 
 
@@ -143,7 +142,7 @@ def map_instruments(s, listing: list[dict], wanted: list[Instrument]) -> tuple[d
     indices = {(r["exchange"], r["tradingsymbol"]): r["instrument_token"] for r in listing if r["segment"] == "INDICES"}
     tokens, missing, today = {}, [], now_ist().date()
     for inst in wanted:
-        token = stocks.get(inst.symbol) if inst.kind == "stock" else indices.get((exchange_of(inst), inst.symbol))
+        token = stocks.get(inst.symbol) if inst.kind in ("stock", "fund") else indices.get((exchange_of(inst), inst.symbol))
         if not token:
             missing.append(inst.symbol)
             continue
@@ -200,6 +199,11 @@ def settle_from_quotes(ctx, kite: KiteClient, wanted: list[Instrument]):
     ctx.details["closes_from_quotes"] = changed
 
 
+
+def followed(s) -> list[int]:
+    return s.scalars(select(BuyOrder.instrument_id).where(BuyOrder.status.in_(("waiting", "held", "selling"))).union(select(BuyIdea.instrument_id).where(BuyIdea.exit_kind.is_(None) | (BuyIdea.exit_kind == "open")))).all()
+
+
 def run(ctx, kite: KiteClient | None = None, end: date | None = None):
     kite = kite or current_client()
     listing = []
@@ -210,8 +214,10 @@ def run(ctx, kite: KiteClient | None = None, end: date | None = None):
             save_artifact(s, "kite", f"{ROOT}/instruments/{exchange}", raw, ctx.run_id)
     with session_scope() as s:
         stocks = members(s)
-        if stocks:  # a company held on paper still needs prices after it leaves the index
-            stocks += s.scalars(select(Instrument).where(Instrument.id.in_(held(s)), Instrument.id.not_in([i.id for i in stocks])))
+        if stocks:  # a company you bought or that is still followed needs prices after it leaves the index
+            stocks += s.scalars(select(Instrument).where(Instrument.id.in_(followed(s)), Instrument.id.not_in([i.id for i in stocks])))
+            stocks += [i for i in wider(s) if i.id not in {x.id for x in stocks}]  # last, so the Nifty 100 is complete first
+            stocks += funds(s)
         indices = list(s.scalars(select(Instrument).where(
             Instrument.kind.in_(("index", "global"))).order_by(Instrument.id)))
         if not stocks:

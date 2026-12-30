@@ -1,10 +1,11 @@
-"""Collect the Claude cloud task's files from GitHub into the local inbox. Nothing is sent to GitHub."""
+"""Collect the Claude cloud tasks' files from GitHub: the daily ones into the local inbox, deep research straight into the database. Nothing is sent to GitHub."""
 import logging
 import re
 import threading
 
 from sqlalchemy import select
 
+from .. import deep_research
 from ..core.config import settings
 from ..core.db import session_scope
 from ..models import SourceArtifact
@@ -44,17 +45,19 @@ def pull(repo: RepoClient, run_id: int | None = None) -> list[str]:
 
 
 def poll():
-    """Quiet check between jobs. The research_sync job is what reports problems on the Status page."""
+    """Quiet check between jobs. The research_sync job is what reports problems on the System page."""
     if not settings().research_repo:
         return
     try:
-        for name in pull(RepoClient()):
+        repo = RepoClient()
+        for name in pull(repo) + deep_research.collect(repo):
             log.info("received %s", name)
     except SourceError as e:
         log.warning("%s", e)
 
 
 def run(ctx, repo: RepoClient | None = None):
-    got = pull(repo or RepoClient(), ctx.run_id)
+    repo = repo or RepoClient()
+    got = pull(repo, ctx.run_id) + deep_research.collect(repo, ctx.run_id)
     ctx.details["received"] = got
     ctx.step(f"{len(got)} new files" if got else "No new files", len(got))

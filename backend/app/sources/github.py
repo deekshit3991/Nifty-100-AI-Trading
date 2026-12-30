@@ -1,4 +1,4 @@
-"""Read-only access to the GitHub repo where the Claude cloud task leaves its daily file."""
+"""Read-only access to the GitHub repo where the Claude cloud tasks leave their files."""
 import httpx
 
 from ..core.config import settings

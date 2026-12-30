@@ -12,7 +12,7 @@ from sqlalchemy import func, select, text
 from app import worker
 from app.core.config import settings
 from app.core.timeutil import IST, now_ist, now_utc
-from app.jobs import enqueue, filings, macro, research_import, results
+from app.jobs import Context, enqueue, filings, macro, research_import, results
 from app.jobs.universe import apply_constituents, members
 from app.models import (Announcement, FinancialFact, FinancialFiling, IngestionRun, Instrument, Job, KiteSession,
                         MacroObservation, ResearchAssessment, ResearchRun, ResultFlag)
@@ -319,13 +319,13 @@ def test_kite_login_flow(client, db, monkeypatch):
     with db() as s:
         row = s.get(KiteSession, 1)
         assert "secret-token" not in row.token_encrypted
-        assert set(s.scalars(select(Job.name))) == {"prices", "quotes", "derivatives"}
+        assert set(s.scalars(select(Job.name).where(Job.name != "buys_live"))) == {"holdings", "prices", "quotes", "derivatives"}
     body = client.get("/api/v1/status").text
     assert '"connected":true' in body and "secret-token" not in body
 
 
 def test_read_endpoints(client, stocks):
-    for path in ("health", "status", "coverage", "macro", "research", "instruments/INFY", "instruments/INFY/bars", "instruments/INFY/derivatives"):
+    for path in ("health", "pulse", "companies", "buys", "status", "coverage", "macro", "research", "instruments/INFY", "instruments/INFY/bars", "instruments/INFY/derivatives"):
         assert client.get(f"/api/v1/{path}").status_code == 200, path
     assert client.get("/api/v1/instruments/NOPE").status_code == 404
     assert client.get("/api/v1/status", headers={"Host": "evil.example"}).status_code == 400
@@ -340,3 +340,75 @@ def test_models_match_migrations(db):
     from app.models import Base
     with engine().connect() as c:
         assert compare_metadata(MigrationContext.configure(c), Base.metadata) == []
+
+
+# ---------- the wider list ----------
+WIDER = [("RELIANCE", "INE002A01018", "Oil"), ("ABB", "INE117A01022", "Capital Goods"), ("ZEEL", "INE256A01028", "Media")]
+
+
+def widen(s, rows=WIDER, content=b"w1"):
+    return apply_constituents(s, [Constituent(sym, isin, f"{sym} Ltd.", industry) for sym, isin, industry in rows], "wide", content, "NIFTY 500")
+
+
+def test_the_wider_list_leaves_the_nifty_100_alone(db, stocks):
+    from app.jobs.universe import wider
+    with db() as s:
+        assert widen(s)["members"] == 3
+    with db() as s:
+        assert [i.symbol for i in members(s)] == ["HDFCBANK", "INFY", "RELIANCE"] and [i.symbol for i in wider(s)] == ["ABB", "ZEEL"]
+        assert dict(s.execute(select(Instrument.symbol, Instrument.in_500).where(Instrument.kind == "stock")).all()) == {"RELIANCE": True, "INFY": False, "HDFCBANK": False, "ABB": True, "ZEEL": True}
+        assert widen(s, WIDER[:2], b"w2")["removed"] == ["ZEEL"]
+        # ABB joins the Nifty 100 and INFY leaves it.
+        apply_constituents(s, [stocks[0], stocks[2], Constituent("ABB", "INE117A01022", "ABB Ltd.", "Capital Goods")], "test", b"v2")
+    with db() as s:
+        assert [i.symbol for i in members(s)] == ["ABB", "HDFCBANK", "RELIANCE"] and wider(s) == []
+
+
+class FakeCompany:
+    def __init__(self, broken=()):
+        self.broken, self.seen = broken, []
+
+    def actions(self, symbol, start, end):
+        self.seen.append(symbol)
+        if symbol in self.broken:
+            raise SourceError("down")
+        return [], "u", b"[]"
+
+    def result_filings(self, symbol):
+        return [Filing("legacy", symbol, date(2024, 12, 31), "standalone", False, datetime(2025, 1, 16, 12, tzinfo=IST), symbol)]
+
+    def shareholdings(self, symbol):
+        return []
+
+    def document(self, url):
+        raise SourceError("unreadable")
+
+
+def test_the_wider_companies_are_read_in_turns(db, stocks, monkeypatch):
+    from app.jobs import companies
+    with db() as s:
+        widen(s)
+        enqueue(s, "companies")
+    fake = FakeCompany()
+    monkeypatch.setattr(companies, "NseClient", lambda: fake)
+    monkeypatch.setattr(companies, "TURN", -1)
+    with db() as s:
+        enqueue(s, "notices")
+    worker.execute(*worker.claim("nse"), threading.Event())
+    with db() as s:
+        job = s.scalar(select(Job).where(Job.name == "companies"))
+        assert (job.status, job.attempts, job.params["after"], job.params["failed"]) == ("queued", 0, "ABB", 1) and fake.seen == ["ABB"]
+    assert worker.claim("nse")[0].name == "notices"  # whatever waited comes first
+    worker.execute(*worker.claim("nse"), threading.Event())
+    with db() as s:
+        assert s.scalar(select(Job.status).where(Job.name == "companies")) == "succeeded" and fake.seen == ["ABB", "ZEEL"]
+        assert s.scalars(select(FinancialFiling.status)).all() == ["failed"] * 2
+
+
+def test_one_broken_company_does_not_stop_the_rest(db, stocks):
+    from app.jobs import companies
+    with db() as s:
+        widen(s)
+    ctx, fake = Context(), FakeCompany(broken=("ABB",))
+    companies.run(ctx, client=fake)
+    assert ctx.details["skipped"] == ["ABB"] and fake.seen == ["ABB", "ZEEL"]

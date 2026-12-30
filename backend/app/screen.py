@@ -36,12 +36,21 @@ RESULTS_WINDOW = 3  # sessions
 TRAP_CAP = 50
 
 # ---------- which method suits which company ----------
-LENDERS = {"BAJFINANCE", "CHOLAFIN", "IRFC", "MUTHOOTFIN", "PFC", "SHRIRAMFIN", "TATACAP"}
-FEE_BASED = {"BSE", "HDFCAMC"}  # financial firms that earn fees, so the ordinary method fits
-HOLDINGS = {"BAJAJFINSV", "BAJAJHLDNG", "JIOFIN"}
-PUBLIC_BANKS = {"BANKBARODA", "CANBK", "PNB", "SBIN", "UNIONBANK"}
+# The second line of each list holds companies of the Nifty 500 outside the Nifty 100.
+LENDERS = {"BAJFINANCE", "CHOLAFIN", "IRFC", "MUTHOOTFIN", "PFC", "SHRIRAMFIN", "TATACAP",
+           "AADHARHFC", "AAVAS", "APTUS", "BAJAJHFL", "CANFINHOME", "CGCL", "CREDITACC", "FIVESTAR", "HDBFS", "HOMEFIRST", "HUDCO", "IIFL", "IREDA", "LICHSGFIN", "LTF", "M&MFIN", "MANAPPURAM", "PIRAMALFIN",
+           "PNBHOUSING", "POONAWALLA", "RECLTD", "SAMMAANCAP", "SBICARD", "SUNDARMFIN"}
+FEE_BASED = {"BSE", "HDFCAMC",  # financial firms that earn fees, so the ordinary method fits
+             "ABSLAMC", "ANANDRATHI", "CAMS", "CDSL", "CRISIL", "ICICIAMC", "IEX", "KFINTECH", "MCX", "NAM-INDIA", "PAYTM", "PINELABS", "POLICYBZR", "UTIAMC"}
+HOLDINGS = {"BAJAJFINSV", "BAJAJHLDNG", "JIOFIN",
+            "ABCAPITAL", "AIIL", "CHOLAHLDNG", "MFSL", "TATAINVEST"}
+# Brokers hold their clients' money, which looks like their own cash and debt.
+BROKERS = {"360ONE", "ANGELONE", "CHOICEIN", "GROWW", "JMFINANCIL", "MOTILALOFS", "NUVAMA"}
+PUBLIC_BANKS = {"BANKBARODA", "CANBK", "PNB", "SBIN", "UNIONBANK",
+                "BANKINDIA", "CENTRALBK", "INDIANB", "IOB", "MAHABANK", "UCOBANK"}
 # Their consolidated accounts include a lender, whose borrowings would look like the company's own debt.
-FINANCE_ARM = {"BAJAJ-AUTO", "GRASIM", "LT", "M&M", "TVSMOTOR"}
+FINANCE_ARM = {"BAJAJ-AUTO", "GRASIM", "LT", "M&M", "TVSMOTOR",
+               "ASHOKLEY", "GODREJIND"}
 HEAVY = {"Power", "Telecommunication"}  # large, slow-paying assets: lower returns and more debt are normal
 
 MODELS = {"company": "Ordinary company", "heavy": "Power or telecom company", "bank": "Bank", "lender": "Lender (NBFC)",
@@ -54,6 +63,8 @@ def model_of(symbol: str, industry: str, template: str | None) -> tuple[str | No
         return template, ""
     if symbol in HOLDINGS:
         return None, "A holding company: its value lies in stakes in other businesses, which this method cannot judge."
+    if symbol in BROKERS:
+        return None, "A broker: its accounts hold clients' money, which this method cannot tell from its own."
     if symbol in LENDERS:
         return "lender", ""
     if industry == "Financial Services" and symbol not in FEE_BASED:
@@ -256,6 +267,7 @@ class Company:
     demergers: list[date] = field(default_factory=list)  # only those large enough to break comparisons
     dates: list[date] = field(default_factory=list)
     closes: list[float] = field(default_factory=list)
+    peer: bool = True  # whether others are compared with it. A share you hold outside the Nifty 500 is not
 
 
 def back(day: date, months: int) -> tuple[int, int]:
@@ -813,7 +825,7 @@ def value_day(t: Track, day: date, q: Quality, groups: dict) -> Priced:
         own_scores.append((weight, a))
         peer_scores.append((weight, b))
         rest = list(others)
-        if enough:
+        if enough and t.c.peer:
             rest.remove(x)
         rows[k] = {"yield": x, "own": a, "own_middle": middle if n >= OWN_MIN else None, "sessions": n, "peers": b,
                    "peer_middle": median(rest) if enough else None}
@@ -845,9 +857,10 @@ def iso(x) -> date | None:
         return None
 
 
-def load(s) -> tuple[list[Company], list[date]]:
-    out = {i: Company(i, symbol, name, industry or "") for i, symbol, name, industry in s.execute(text(
-        "select id, symbol, name, industry from instrument where kind = 'stock' and is_active order by symbol"))}
+def load(s, wide: bool = False, only: int | None = None) -> tuple[list[Company], list[date]]:
+    """`wide` takes the Nifty 500, with any share you hold outside it, instead of the Nifty 100, and `only` a single company of either."""
+    out = {i: Company(i, symbol, name, industry or "", peer=peer) for i, symbol, name, industry, peer in s.execute(text(
+        f"select id, symbol, name, industry, is_active or in_500 from instrument where kind = 'stock' and {'id = :i' if only else '(in_500 or id in (select instrument_id from holding))' if wide else 'is_active'} order by symbol"), {"i": only})}
     ids = list(out)
     splits = defaultdict(list)
     for i, day, factor in s.execute(text("""select instrument_id, ex_date, price_factor from corporate_action
@@ -887,7 +900,7 @@ def load(s) -> tuple[list[Company], list[date]]:
 def peers_on(tracks: list[Track], day: date) -> dict:
     groups = defaultdict(list)
     for t in tracks:
-        if (g := peer_group(t.c, t.model)) and not ((w := t.worth(day)) and w.demerged):
+        if t.c.peer and (g := peer_group(t.c, t.model)) and not ((w := t.worth(day)) and w.demerged):
             for k, x in t.yields.get(day, {}).items():
                 if k in PRICED_ON[price_kind(t)]:
                     groups[g, k].append(x)
@@ -933,7 +946,7 @@ def details(rows: list[Row], checks: dict[int, list[dict]], facts: dict[int, dic
     for r in rows:
         q, p, c = r.quality, r.priced, r.track.c
         group = peer_group(c, q.model)
-        others = [o for o in groups[group] if o is not r and o.quality.model == q.model] if group else []
+        others = [o for o in groups[group] if o is not r and o.track.c.peer and o.quality.model == q.model] if group else []
 
         def peer(k):
             have = [o.quality.inputs[k].raw for o in others if k in o.quality.inputs and o.quality.inputs[k].raw is not None]
@@ -1027,30 +1040,24 @@ def live_checks(s, companies: list[Company], day: date, now: datetime, holidays:
     return dict(checks), dict(facts)
 
 
-# ---------- for the Screen page ----------
-def latest_session(s) -> date | None:
-    return s.execute(text("select max(session_date) from stock_score where version = :v"), {"v": VERSION}).scalar()
-
-
+# ---------- for the Companies page ----------
 def overview(s) -> dict:
-    day = latest_session(s)
+    """The newest scores of every company, all compared with peers from the whole Nifty 500, as for the buy list."""
+    day = s.execute(text("select max(session_date) from wide_score where version = :v and detail is not null"), {"v": VERSION}).scalar()
     rows = [] if not day else [dict(r) for r in s.execute(text("""
-        select i.symbol, i.name, i.industry, x.quality, x.valuation, x.parts, x.detail ->> 'result' result, x.detail ->> 'model' model,
-               x.detail ->> 'why_quality' why_quality, x.detail ->> 'why_valuation' why_valuation, x.detail -> 'checks' checks, x.computed_at
-        from stock_score x join instrument i on i.id = x.instrument_id
+        select i.symbol, i.name, i.industry, i.is_active large, x.quality, x.valuation, x.detail ->> 'result' result, x.detail ->> 'model' model,
+               x.detail ->> 'why_quality' why_quality, x.detail ->> 'why_valuation' why_valuation, x.detail -> 'checks' checks
+        from wide_score x join instrument i on i.id = x.instrument_id
         where x.session_date = :d and x.version = :v order by i.symbol"""), {"d": day, "v": VERSION}).mappings()]
     return {"date": day, "version": VERSION, "quality_mark": QUALITY_MARK, "valuation_mark": VALUATION_MARK, "rows": rows,
-            "part_names": {k: name for m in METHODS.values() for k, (name, _, _) in m.items()} | {k: v[0] for k, v in VALUATION_PARTS.items()},
             "methods": [{"model": MODELS[m], "parts": [{"name": name, "weight": w} for name, w, _ in METHODS[m].values()], "not_covered": NOT_COVERED[m]} for m in METHODS]}
 
 
 def one(s, instrument_id: int) -> dict:
     """The latest scores with everything behind them, and where they stood three months or so before."""
-    rows = s.execute(text("""select session_date, quality, valuation, detail, published_quality, published_valuation, published_at from stock_score
+    rows = s.execute(text("""select session_date as date, quality, valuation, detail from wide_score
         where instrument_id = :i and version = :v order by session_date desc limit 64"""), {"i": instrument_id, "v": VERSION}).mappings().all()
-    if not rows or rows[0]["session_date"] != latest_session(s):
+    if not rows or not rows[0]["detail"]:
         return {"date": None}
-    old = rows[-1] if len(rows) == 64 else None
-    now = dict(rows[0])
-    return {"date": now.pop("session_date"), **now, "quality_mark": QUALITY_MARK, "valuation_mark": VALUATION_MARK,
-            "before": old and {"date": old["session_date"], "quality": old["quality"], "valuation": old["valuation"]}}
+    before = rows[-1] if len(rows) == 64 else None
+    return {**rows[0], "quality_mark": QUALITY_MARK, "valuation_mark": VALUATION_MARK, "before": before and {k: before[k] for k in ("date", "quality", "valuation")}}

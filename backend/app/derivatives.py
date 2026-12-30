@@ -1,4 +1,4 @@
-"""Open interest and options for the Stock page, worked out on request."""
+"""Open interest and options for a company's page, worked out on request."""
 from math import sqrt
 
 from sqlalchemy import func, select

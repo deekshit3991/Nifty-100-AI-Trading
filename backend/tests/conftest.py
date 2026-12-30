@@ -11,7 +11,8 @@ ADMIN_URL = os.environ["DATABASE_URL"].rsplit("/", 1)[0] + "/nifty"
 TEST_DB = f"nifty_test_{WORKER}"
 os.environ.update(DATABASE_URL=ADMIN_URL.rsplit("/", 1)[0] + "/" + TEST_DB,
                   APP_ENCRYPTION_KEY="A" * 43 + "=", KITE_API_KEY="key", KITE_API_SECRET="secret",
-                  HISTORY_START="2023-01-01", RESEARCH_REPO="me/research", GITHUB_TOKEN="gh-token", ALLOWED_HOSTS="testserver")
+                  HISTORY_START="2023-01-01", RESEARCH_REPO="me/research", GITHUB_TOKEN="gh-token", ALLOWED_HOSTS="testserver",
+                  DEEP_RESEARCH_TASK="", DEEP_RESEARCH_TOKEN="")  # a test must never start a real run
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -35,6 +36,7 @@ def _database():
     engine().dispose()
     with psycopg.connect(admin, autocommit=True) as c:
         c.execute(f"drop database {TEST_DB} with (force)")
+        c.execute(f"drop role if exists {TEST_DB}_reader")
 
 
 @pytest.fixture

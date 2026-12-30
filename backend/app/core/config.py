@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     kite_api_secret: str = ""
     research_repo: str = ""  # owner/name
     github_token: str = ""
+    deep_research_task: str = ""  # trig_...
+    deep_research_token: str = ""
     review_below_confidence: float = 0.4  # Claude items under this wait for approval
     history_start: date = date(2023, 1, 1)
     raw_dir: Path = Path("/data/raw")

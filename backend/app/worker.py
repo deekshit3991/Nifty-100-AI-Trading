@@ -11,7 +11,9 @@ from sqlalchemy import select, text, update
 
 from .core.db import engine, session_scope
 from .core.timeutil import IST, now_utc
-from .jobs import JOBS, LANES, Context, Stopped, enqueue
+from . import deep_research
+from .jobs import JOBS, LANES, Context, More, Stopped, enqueue
+from .jobs.live import poll as poll_prices
 from .jobs.research_import import poll_inbox
 from .jobs.research_sync import poll as poll_repo
 from .jobs.seed import load_seed
@@ -35,9 +37,11 @@ SCHEDULE = [
     Slot("notices", clock(7, 5)),
     Slot("research_sync", clock(8, 30)),
     *(Slot("quotes", clock(h, m)) for h, m in ((9, 45), (11, 0), (12, 30), (14, 0), (15, 15))),
+    Slot("holdings", clock(9, 20)), Slot("holdings", clock(15, 40)),  # shares bought or sold today show the next morning
     Slot("macro", clock(16, 5)), Slot("prices", clock(16, 15)), Slot("derivatives", clock(16, 20)),
     Slot("corporate_actions", clock(18, 30)), Slot("results", clock(18, 40)),
-    Slot("quality", clock(10, 0), SATURDAY), Slot("shareholding", clock(10, 5), SATURDAY),
+    Slot("companies", clock(19, 0)), Slot("shareholding", clock(14, 20)), Slot("buys_live", clock(15, 0)),  # the files have to be in before 15:00
+    Slot("deals", clock(18, 50)), Slot("quality", clock(10, 0), SATURDAY),
 ]
 
 
@@ -76,12 +80,14 @@ def claim(lane: str) -> tuple[Job, int] | None:
 
 def execute(job: Job, run_id: int, stop: threading.Event):
     ctx = Context(run_id=run_id, stop=stop)
-    status, error, again = "succeeded", None, None
+    status, error, again, params = "succeeded", None, None, {}
     try:
         module, fn = JOBS[job.name][1].split(":")
         getattr(importlib.import_module(f"app.jobs.{module}"), fn)(ctx, **job.params)
     except Stopped:
         status, again = "interrupted", now_utc()
+    except More as e:
+        again, params = now_utc(), {"params": e.params, "attempts": 0}
     except LoginRequired as e:
         status, error = "needs_login", str(e)
     except SourceBlocked as e:
@@ -99,7 +105,7 @@ def execute(job: Job, run_id: int, stop: threading.Event):
         values = {"status": "queued", "run_after": again} if again else {"status": status}
         if status == "interrupted":
             values["attempts"] = Job.attempts - 1
-        s.execute(update(Job).where(Job.id == job.id).values(**values))
+        s.execute(update(Job).where(Job.id == job.id).values(**values, **params))
     log.info("%s %s (%s rows)", job.name, status, ctx.rows)
 
 
@@ -155,6 +161,8 @@ def main():
     threads = [threading.Thread(target=loop, args=(lane(n), stop, 2)) for n in LANES]
     threads += [threading.Thread(target=loop, args=(inbox, stop, 15)),
                 threading.Thread(target=loop, args=(poll_repo, stop, 180)),
+                threading.Thread(target=loop, args=(deep_research.poll, stop, 30)),
+                threading.Thread(target=loop, args=(lambda: poll_prices() and False, stop, 10)),
                 threading.Thread(target=loop, args=(lambda: enqueue_due(now_utc()), stop, 30))]
     for t in threads:
         t.start()

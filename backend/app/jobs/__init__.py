@@ -15,6 +15,13 @@ class Stopped(Exception):
     """The worker is shutting down; the job goes back in the queue."""
 
 
+class More(Exception):
+    """The job has done its turn. The rest follows, with these parameters, after whatever else is waiting."""
+    def __init__(self, params: dict):
+        super().__init__()
+        self.params = params
+
+
 @dataclass
 class Context:
     run_id: int | None = None
@@ -40,8 +47,11 @@ JOBS = {
     "corporate_actions": ("nse", "corporate_actions:run"),
     "results": ("nse", "results:run"),
     "notices": ("nse", "notices:run"),
+    "companies": ("nse", "companies:run"),
     "shareholding": ("nse", "shareholding:run"),
+    "deals": ("nse", "deals:run"),
     "prices": ("kite", "prices:run"),
+    "holdings": ("kite", "holdings:run"),
     "quotes": ("kite", "quotes:run"),
     "derivatives": ("kite", "derivatives:run"),
     "macro": ("general", "macro:run"),
@@ -49,9 +59,9 @@ JOBS = {
     "quality": ("general", "quality_job:run"),
     "regime": ("general", "regime:run"),
     "screen": ("general", "screen:run"),
-    "strategy": ("general", "strategy:run"),
-    "study": ("general", "study:run"),
-    "paper": ("general", "paper:run"),
+    "wide": ("general", "screen:run_wide"),
+    "buys": ("general", "buys:run"),
+    "buys_live": ("kite", "buys:live"),
 }
 LANES = ("nse", "kite", "general")
 

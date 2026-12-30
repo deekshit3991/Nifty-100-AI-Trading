@@ -7,3 +7,5 @@ __pycache__/
 node_modules/
 dist/
 backups/
+# prototypes hold licensed prices and the shares in the Kite account
+Design Docs/App_UI_Prototype*.html

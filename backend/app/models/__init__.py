@@ -102,12 +102,13 @@ class KiteSession(Base):
 class Instrument(Base):
     __tablename__ = "instrument"
     id: Mapped[int] = mapped_column(primary_key=True)
-    kind: Mapped[str] = mapped_column(String(10))  # stock | index | global
+    kind: Mapped[str] = mapped_column(String(10))  # stock | index | global | fund
     symbol: Mapped[str] = mapped_column(String(40), index=True)
     isin: Mapped[str | None] = mapped_column(String(12), unique=True)
     name: Mapped[str] = mapped_column(Text)
     industry: Mapped[str | None] = mapped_column(Text)
-    is_active: Mapped[bool] = mapped_column(Boolean, server_default="true")
+    is_active: Mapped[bool] = mapped_column(Boolean, server_default="true")  # in the Nifty 100
+    in_500: Mapped[bool] = mapped_column(Boolean, server_default="false")  # in the Nifty 500
     __table_args__ = (UniqueConstraint("kind", "symbol"),)
 
 
@@ -404,6 +405,7 @@ class Shareholding(Base):
     pledged_pct: Mapped[Decimal | None] = mapped_column(Numeric(7, 4))  # of the promoters' own shares
     foreign_pct: Mapped[Decimal | None] = mapped_column(Numeric(7, 4))
     domestic_pct: Mapped[Decimal | None] = mapped_column(Numeric(7, 4))
+    mutual_pct: Mapped[Decimal | None] = mapped_column(Numeric(7, 4))  # mutual funds, part of domestic_pct
     status: Mapped[str] = mapped_column(String(10), server_default="listed")  # listed | parsed | failed
     error: Mapped[str | None] = mapped_column(Text)
     first_seen_at: Mapped[datetime] = created()
@@ -437,39 +439,160 @@ class StockScore(Base):
     run_id: Mapped[int | None] = mapped_column(BigInteger)
 
 
-# ---------- strategy ----------
-class StrategyReport(Base):
-    """The latest backtest of each rule version."""
-    __tablename__ = "strategy_report"
+class LargeDeal(Base):
+    """Bulk deals (one client trading over 0.5% of a company's shares in a day) and block deals, as NSE lists them."""
+    __tablename__ = "large_deal"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"))
+    kind: Mapped[str] = mapped_column(String(5))  # bulk | block
+    deal_date: Mapped[date]
+    client: Mapped[str] = mapped_column(Text)
+    side: Mapped[str] = mapped_column(String(4))  # BUY | SELL
+    quantity: Mapped[int] = mapped_column(BigInteger)
+    price: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    copy: Mapped[int] = mapped_column(SmallInteger)  # counts identical lines of one day
+    institution: Mapped[bool] = mapped_column(Boolean)  # judged from the client's name
+    first_seen_at: Mapped[datetime] = created()
+    __table_args__ = (UniqueConstraint("instrument_id", "kind", "deal_date", "client", "side", "quantity", "price", "copy"),)
+
+
+# ---------- buy list ----------
+class WideScore(Base):
+    """The scores of screen.py with the Nifty 500 as peers. Only the buy list uses them."""
+    __tablename__ = "wide_score"
+    session_date: Mapped[date] = mapped_column(primary_key=True)
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
     version: Mapped[str] = mapped_column(String(10), primary_key=True)
-    session_date: Mapped[date]
-    report: Mapped[dict]
+    quality: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
+    valuation: Mapped[Decimal | None] = mapped_column(Numeric(4, 1))
+    parts: Mapped[dict]
+    detail: Mapped[dict | None]
     computed_at: Mapped[datetime]
     run_id: Mapped[int | None] = mapped_column(BigInteger)
+    __table_args__ = (Index("ix_wide_score_stock", "instrument_id", "session_date"),)
 
 
-class StrategyDay(Base):
-    """Every company checked against the rules on one evening. The published column keeps what was first shown."""
-    __tablename__ = "strategy_day"
+class BuyDay(Base):
+    """One day's list. A day given at 15:00 is never worked out again."""
+    __tablename__ = "buy_day"
     session_date: Mapped[date] = mapped_column(primary_key=True)
     version: Mapped[str] = mapped_column(String(10), primary_key=True)
-    candidates: Mapped[list] = mapped_column(JSONB)
-    computed_at: Mapped[datetime]
-    published_candidates: Mapped[list | None] = mapped_column(JSONB)
-    published_at: Mapped[datetime | None]
-    run_id: Mapped[int | None] = mapped_column(BigInteger)
-
-
-class PaperDay(Base):
-    """What each paper portfolio decided on one evening. It never changes once the next session has opened."""
-    __tablename__ = "paper_day"
-    session_date: Mapped[date] = mapped_column(primary_key=True)
-    version: Mapped[str] = mapped_column(String(10), primary_key=True)
-    decision: Mapped[dict]
+    live: Mapped[bool] = mapped_column(Boolean)
     decided_at: Mapped[datetime]
-    on_time: Mapped[bool] = mapped_column(Boolean)
-    first_values: Mapped[dict | None] = mapped_column(JSONB)
+    companies: Mapped[int]
+    background: Mapped[dict]  # market score and research of the day
+    near: Mapped[list]  # good and cheap, but not at support yet
     run_id: Mapped[int | None] = mapped_column(BigInteger)
+
+
+class BuyIdea(Base):
+    """One company recommended on one day, the argument for it, and what a stop and target of 10% would have made of it."""
+    __tablename__ = "buy_idea"
+    id: Mapped[int] = pk()
+    version: Mapped[str] = mapped_column(String(10))
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), index=True)
+    sector_id: Mapped[int | None] = mapped_column(ForeignKey("instrument.id"))
+    session_date: Mapped[date]
+    live: Mapped[bool] = mapped_column(Boolean)
+    given_at: Mapped[datetime]
+    price: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    stop: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    target: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    quality: Mapped[Decimal] = mapped_column(Numeric(4, 1))
+    valuation: Mapped[Decimal] = mapped_column(Numeric(4, 1))
+    base: Mapped[Decimal] = mapped_column(Numeric(4, 1))
+    research: Mapped[Decimal] = mapped_column(Numeric(4, 1))
+    conviction: Mapped[Decimal] = mapped_column(Numeric(4, 1))
+    index_ok: Mapped[bool] = mapped_column(Boolean)
+    reasons: Mapped[dict]
+    facts: Mapped[dict]
+    counted: Mapped[bool | None] = mapped_column(Boolean)
+    entry: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    skipped_at: Mapped[datetime | None]
+    exit_date: Mapped[date | None]
+    exit: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    exit_kind: Mapped[str | None] = mapped_column(String(10))
+    sessions: Mapped[int | None] = mapped_column(SmallInteger)
+    result_pct: Mapped[Decimal | None] = mapped_column(Numeric(9, 4))
+    updated_at: Mapped[datetime] = created()
+    __table_args__ = (UniqueConstraint("version", "instrument_id", "session_date"), Index("ix_buy_idea_day", "session_date"))
+
+
+class BuyOrder(Base):
+    """A purchase the owner approved, with pretend money. The owner alone decides when it is sold. Nothing is sent to a broker."""
+    __tablename__ = "buy_order"
+    id: Mapped[int] = pk()
+    idea_id: Mapped[int] = mapped_column(ForeignKey("buy_idea.id"))
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"))
+    quantity: Mapped[int]
+    status: Mapped[str] = mapped_column(String(10))  # waiting (for a price) | held | selling (waiting for a price) | sold | cancelled
+    approved_at: Mapped[datetime]
+    bought_at: Mapped[datetime | None]
+    entry: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    stop: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    target: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    sell_asked_at: Mapped[datetime | None]
+    sold_at: Mapped[datetime | None]
+    exit: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    costs: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    dividends: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    profit: Mapped[Decimal | None] = mapped_column(Numeric(14, 2))
+    result_pct: Mapped[Decimal | None] = mapped_column(Numeric(9, 4))
+    last_price: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    last_date: Mapped[date | None]
+    touched: Mapped[str | None] = mapped_column(String(10))  # stop or target, whichever came first
+    touched_on: Mapped[date | None]
+    touched_at: Mapped[datetime | None]
+    updated_at: Mapped[datetime] = created()
+    __table_args__ = (Index("uq_buy_order_open", "instrument_id", unique=True, postgresql_where=text("status in ('waiting','held','selling')")),)
+
+
+class LivePrice(Base):
+    """The latest price of a company, renewed once a minute while the market is open. No history."""
+    __tablename__ = "live_price"
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"), primary_key=True)
+    price: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    low: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    high: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    previous_close: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    quoted_at: Mapped[datetime]
+    fetched_at: Mapped[datetime]
+
+
+# ---------- your own shares ----------
+class Holding(Base):
+    """The company shares in your Kite account, and the funds the app follows, as last read. Each read replaces them all."""
+    __tablename__ = "holding"
+    isin: Mapped[str] = mapped_column(String(12), primary_key=True)
+    symbol: Mapped[str] = mapped_column(String(40))  # as Kite shows it
+    exchange: Mapped[str] = mapped_column(String(10))  # whose price Kite shows; the app always uses NSE's
+    instrument_id: Mapped[int | None] = mapped_column(ForeignKey("instrument.id"))  # empty for a share that is not on NSE
+    quantity: Mapped[int]
+    average_price: Mapped[Decimal] = mapped_column(Numeric(14, 4))
+    last_price: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    previous_close: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    read_at: Mapped[datetime]
+
+
+# ---------- deep research ----------
+class DeepReport(Base):
+    """One deep research on one company: asked for on its page, written by a Claude cloud task. The verdict is a label and steers nothing."""
+    __tablename__ = "deep_report"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"))
+    request_id: Mapped[str] = mapped_column(String(40), unique=True)
+    status: Mapped[str] = mapped_column(String(10))  # starting | running | done | failed
+    asked_at: Mapped[datetime]
+    sent: Mapped[dict | None]  # what the run was told
+    run_url: Mapped[str | None] = mapped_column(Text)
+    finished_at: Mapped[datetime | None]
+    error: Mapped[str | None] = mapped_column(Text)
+    run_date: Mapped[date | None]
+    verdict: Mapped[str | None] = mapped_column(String(25))
+    headline: Mapped[str | None] = mapped_column(Text)
+    report: Mapped[dict | None]
+    __table_args__ = (Index("ix_deep_report_stock", "instrument_id", "asked_at"),
+                      Index("uq_deep_report_active", "instrument_id", unique=True, postgresql_where=text("status in ('starting','running')")))
 
 
 # ---------- Claude research (staging only) ----------

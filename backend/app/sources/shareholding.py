@@ -13,6 +13,7 @@ from .xbrl import XBRLDI, XBRLI
 
 PROMOTERS, FOREIGN, DOMESTIC = ("ShareholdingOfPromoterAndPromoterGroupMember", "InstitutionsForeignMember",
                                 "InstitutionsDomesticMember")
+MUTUAL = ("MutualFundsOrUtiMember", "MutualFundsOrUTIMember")  # the capitals changed in 2025
 HELD = "ShareholdingAsAPercentageOfTotalNumberOfShares"
 PLEDGED = ("EncumberedShareUnderPledgedAsPercentageOfTotalNumberOfShares", "PledgedOrEncumberedSharesHeldAsPercentageOfTotalNumberOfShares")
 ANY_PLEDGE = ("WhetherAnySharesHeldByPromotersAreEncumberedUnderPledged", "WhetherAnySharesHeldByPromotersArePledgeOrOtherwiseEncumbered")
@@ -23,6 +24,7 @@ class Owners:
     pledged_pct: Decimal | None  # of the promoters' own shares
     foreign_pct: Decimal | None
     domestic_pct: Decimal | None
+    mutual_pct: Decimal | None = None  # part of domestic_pct
 
 
 def parse(content: bytes, promoter_pct: Decimal) -> Owners:
@@ -58,7 +60,8 @@ def parse(content: bytes, promoter_pct: Decimal) -> Owners:
     elif not promoter_pct or (answers and set(answers.values()) <= {"false", "no"}):
         pledged = Decimal(0)
     pct = lambda g: held[g] * scale if g in held else None
-    return Owners(pledged, pct(FOREIGN), pct(DOMESTIC))
+    mutual = next((pct(g) for g in MUTUAL if g in held), Decimal(0) if DOMESTIC in held else None)
+    return Owners(pledged, pct(FOREIGN), pct(DOMESTIC), mutual)
 
 
 def _tags(root):

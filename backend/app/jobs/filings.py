@@ -1,4 +1,4 @@
-"""New exchange announcements for the Nifty 100."""
+"""New exchange announcements of every company the app follows. NSE lists them by day, so more companies need no more requests."""
 from datetime import timedelta
 
 from sqlalchemy.dialects.postgresql import insert
@@ -10,7 +10,7 @@ from ..sources.nse import NseClient
 from . import last_success
 from .artifacts import save_artifact
 from .research_import import link_filings
-from .universe import members
+from .universe import members, wider
 
 FIRST_LOOKBACK_DAYS = 3
 
@@ -35,7 +35,7 @@ def run(ctx, client: NseClient | None = None):
     today = now_ist().date()
     with session_scope() as s:
         previous = last_success(s, "filings")
-        ids = {i.symbol: i.id for i in members(s)}
+        ids = {i.symbol: i.id for i in members(s) + wider(s)}
     if not ids:
         raise RuntimeError("Load the Nifty 100 list first (job: universe)")
     day = previous.astimezone(IST).date() if previous else today - timedelta(days=FIRST_LOOKBACK_DAYS)

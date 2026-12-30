@@ -1,60 +1,30 @@
-# Study of 15-minute patterns, 28 December 2026
+# The buy list, tested on past data
 
-Question: can chart patterns with volume, open interest and other support earn a quick 0.5 to 1% after costs? Answer: not in this data.
+Question: do good companies at an attractive price, bought at 15:00 when they turn up from support, earn more than holding the same companies?
 
-- `intraday_study.py`: part one, trades closed the same day. The plan is at the top of the file.
-- `intraday_study_2.py`: part two, the same signals held for up to 5 sessions.
-- `followup_flag.py`: why the one promising pattern (a flag) is not an edge. Exploring only, after every year had been seen.
-- `followup_open_interest.py`: open interest during the day, on 22 sessions.
-- `check_plain_loops.py`: recalculates two patterns for three companies with plain loops.
-- `summarise.py`: writes `backend/seed/intraday_study.json` for the app.
+- The plan and every rule are at the top of `backend/app/buys.py`. It was written on 29 December 2026, before any result for the 400 companies outside the Nifty 100. Those 400 alone decide.
+- `buy_list.py` runs the plan and writes `backend/seed/buy_list.json`, which the Portfolio page quotes. With `COUNT=1` it prints only how many companies and signals there are, and no result.
+- `check_buys.py` finds the entries of 40 companies and follows their trades again with plain loops. It also repeats 240 days with everything after 15:00 taken away.
 
-The plan files were fingerprinted (SHA-256) before their first run: `9306eb40…` for part one, `2a666100…` for part two.
+Each file starts with the command that runs it. Run a changed rule only after writing it into the plan and raising `VERSION`.
 
-To run it again, export these tables to CSV files in one folder: `bars` and `daily` (from `market_bar`), `futures` (`future_bar`), `instruments`, `splits` (`corporate_action`), `flags` (`price_flag`) and `results` (`financial_filing`). The expected columns are read in `load()` and `build()`. It needs numpy, pandas and scikit-learn, which the app does not use. All years have now been seen, so a new idea needs new data to be tested fairly.
+The plan file was fingerprinted (SHA-256) before any result: `8d7290ba…`.
 
-## EMA crossover, mean reversion and VWAP
+## Result, 30 December 2026: it does not pass
 
-Question: do these strategies pay when they leave by their own rule, are also sold short, and also run on daily bars? Answer: no. Same-day versions lose after costs. Overnight versions earned less than holding all the companies over the same hours.
+Purchases from January 2025 to 29 December 2026, after Zerodha's charges and slippage. "Against holding" is the result minus what the average of the same companies did over the same days.
 
-- `named_strategies.py`: the plan (at the top) and the study. Fingerprint before its first run: `dc601754…`.
-- `check_named.py`: recalculates four strategies for three companies with plain loops. One of 8,304 trades differs, where a price sits on the Bollinger band to within rounding.
-- `summarise_named.py`: writes `backend/seed/named_strategies.json`.
+| | Trades | Won | Average after costs | Against holding | t |
+|---|---|---|---|---|---|
+| **The rules, outside the Nifty 100 (decides)** | 465 | 43% | −1.57% | −1.39 points | −3.4 |
+| Bought in 2025 | 227 | 42% | −2.24% | −1.45 points | −2.2 |
+| Bought in 2026 | 238 | 45% | −0.94% | −1.33 points | −2.8 |
+| The rules, Nifty 100 | 169 | 56% | +1.46% | −0.04 points | −0.1 |
+| The rules, all of the Nifty 500 | 634 | 47% | −0.76% | −1.02 points | −2.5 |
 
-It uses the same CSV files, and `daily` also needs `o` and `v`.
-
-## Six daily strategies and a market filter
-
-Question: do momentum breakout, trend pullback, volatility contraction, relative strength ranking, mean reversion and the 50/200-day crossover pay, and does a market filter help? Answer: no strategy passed. Nearly all gains came from trades bought before January 2024.
-
-- `six_strategies.py`: the plan (at the top, with every setting the original list left open) and the study. Fingerprint before its first run: `9bccd7bf…`.
-- `check_six.py`: recalculates five of the six for five companies with plain loops.
-- `followup_six.py`: when the gains came, the order of signals, the filter on its own; writes `backend/seed/six_strategies.json`.
-
-It needs only `daily`, `instruments` and `flags`.
-
-## Candlestick patterns
-
-Question: do 11 bullish and 11 bearish candlestick patterns help on 15-minute and daily bars? Answer: no. The 15-minute patterns earn about zero before costs, and the daily ones earned less than holding all the companies.
-
-- `candles.py`: the plan (at the top) and the study. Fingerprint before its first run: `15ac3b53…`.
-- `check_candles.py`: recalculates five patterns for five companies with plain loops. Prices often tie exactly in candle rules, so rounding decides about 0.8% of signals. With prices rounded to whole paise, 12 of 11,536 signals differ and no result does.
-- `summarise_candles.py`: writes `backend/seed/candles.json`.
-
-It uses the same CSV files as `named_strategies.py`.
-
-## Longer trades in high-quality companies
-
-Question: do fewer, longer trades with a wider stop, only in high-quality companies, solve the problem of costs? Answer: costs stop mattering after about 20 sessions, but the signals still earn less than holding the companies. Simply holding high-quality companies did better than trading in and out of them.
-
-- `longer.py`: the plan (at the top) and the study. Fingerprint before its first run: `9db47b6d…`.
-- `check_longer.py`: recalculates 170 trades and the holdings with plain loops. All match.
-- `summarise_longer.py`: writes `backend/seed/longer.json`.
-
-It needs `daily`, `instruments`, `flags` and `scores` (from `stock_score`: i, d, q, v).
-
-## Paper tracking
-
-- `check_paper.py`: follows both paper ideas from December 2024 with plain loops, straight from the database, and compares every day and trade with `backend/app/paper.py`. It then decides 25 evenings again without later data. Everything matches. This is a check of the code: that period had already been studied, so it is not evidence for the ideas.
-
-Run it from the project folder: `docker compose run --rm --no-deps -T migrate python - < research/check_paper.py`
+- It needed more than 0% after costs and a lead over holding in both years, with t of 3 or more. It missed each of these except the number of trades.
+- ₹10 lakh with at most 10 trades at a time became ₹9.57 lakh over all of the Nifty 500. The same companies held equally became ₹11.12 lakh.
+- With the sector index at support too: −1.74% outside the Nifty 100 (192 trades), +4.76% in the Nifty 100 (68 trades, t 2.7). The second figure is not evidence. It is one of many lines, stays below 3, rests on companies that earlier studies had used, and the 396 other companies say the opposite.
+- The order of the list did not help where it counts: outside the Nifty 100 the upper half made −1.37% and the lower half −1.77%, both behind holding.
+- Not in the test: BAGMANE, BIRET, EMBASSY and STLTECH, which have no prices. 31 old results files no longer exist on NSE's site and one cannot be read.
+- `check_buys.py` found no difference: 42 trades of 40 companies followed again, and 224 days cut off at 15:00.

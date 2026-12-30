@@ -1,37 +1,81 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { num, pct } from "./api";
 
-const ICONS = { good: "✓", warning: "!", critical: "✕", idle: "•" } as const;
-export type Tone = keyof typeof ICONS;
+export type Tone = "good" | "warning" | "critical" | "idle" | "blue";
+const LOOK: Record<Tone, string> = { good: "yes", warning: "warn", critical: "bad", idle: "", blue: "blue" };
 
-export const Badge = ({ tone, children }: { tone: Tone; children: ReactNode }) => (
-  <span className="badge"><i className={`dot ${tone}`} aria-hidden="true">{ICONS[tone]}</i>{children}</span>
+export const Badge = ({ tone, children }: { tone: Tone; children: ReactNode }) => <span className={`tag ${LOOK[tone]}`}>{children}</span>;
+
+export const Card = ({ title, action, children }: { title: ReactNode; action?: ReactNode; children: ReactNode }) => (
+  <section className="sec"><header><h2>{title}</h2>{action && <div className="mut s">{action}</div>}</header>{children}</section>
 );
 
-export const Card = ({ title, action, children }: { title: string; action?: ReactNode; children: ReactNode }) => (
-  <section className="card"><header><h2>{title}</h2>{action}</header>{children}</section>
-);
-
-/** A card that stays closed until it is wanted. */
+/** A section that stays closed until it is wanted. */
 export const Fold = ({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) => (
-  <details className="card fold"><summary><h2>{title}</h2>{note && <span className="muted">{note}</span>}</summary>{children}</details>
+  <details className="fold"><summary><h2>{title}</h2>{note && <span className="mut s">{note}</span>}</summary>{children}</details>
 );
 
-export const Notice = ({ children }: { children: ReactNode }) => <p className="muted">{children}</p>;
-
-export const Failed = ({ error }: { error?: string }) => (error ? <p role="alert" className="alert">{error}</p> : null);
+export const Notice = ({ children }: { children: ReactNode }) => <p className="mut s">{children}</p>;
+export const Loading = () => <p className="wrap empty">Loading…</p>;
+export const Failed = ({ error }: { error?: string }) => (error ? <p role="alert" className="note bad">{error}</p> : null);
 
 /** Links come from stored data, so only web addresses are made clickable. */
 export const Source = ({ url, children = "Source" }: { url?: string | null; children?: ReactNode }) =>
   url && /^https?:\/\//.test(url) ? <a href={url} target="_blank" rel="noreferrer noopener">{children}</a> : null;
 
+export const Head = ({ title, text, children, now, above }: { title: ReactNode; text?: ReactNode; children?: ReactNode; now?: boolean; above?: ReactNode }) => (
+  <section className={`head${now ? " now" : ""}`}>{above && <div className="wrap above">{above}</div>}<div className="wrap"><div><h1>{title}</h1>{text && <p>{text}</p>}</div>{children}</div></section>
+);
+
+/** Views of one page. They sit inside that page. */
+export const Views = ({ list, at, label }: { list: [string, ReactNode][]; at: string; label: string }) => (
+  <nav className="seg views" aria-label={label}>{list.map(([h, t]) => <a key={h} href={h} aria-current={h === at ? "page" : undefined}>{t}</a>)}</nav>
+);
+
+export const Figs = ({ list }: { list: [string, ReactNode, string?][] }) => <dl className="figs">{list.map(([k, v, c]) => <div key={k}><dt>{k}</dt><dd className={c}>{v}</dd></div>)}</dl>;
+
 export function Segmented<T extends string>({ label, options, value, onChange }: { label: string; options: readonly T[]; value: T; onChange: (v: T) => void }) {
-  return <div className="segmented" role="group" aria-label={label}>
+  return <div className="seg" role="group" aria-label={label}>
     {options.map((o) => <button key={o} aria-pressed={o === value} onClick={() => onChange(o)}>{o}</button>)}</div>;
 }
 
 export const Check = ({ on, set, disabled, children }: { on: boolean; set: (v: boolean) => void; disabled?: boolean; children: ReactNode }) => (
   <label className={`check${disabled ? " off" : ""}`}><input type="checkbox" checked={on && !disabled} disabled={disabled} onChange={(e) => set(e.target.checked)} />{children}</label>
 );
+
+export const Meter = ({ name, value, text, says }: { name: ReactNode; value: number | null; text?: ReactNode; says?: string }) => (
+  <div className="meter"><span>{name}</span><span className="bar1"><i style={{ width: `${value ?? 0}%` }} /></span><b>{says ?? num(value, 0)}</b>{text && <p>{text}</p>}</div>
+);
+
+/** Where a purchase stands between its stop, 10% below, and its target, 10% above. */
+export const Runway = ({ move }: { move: number }) => {
+  const at = 50 + 5 * Math.max(-10, Math.min(10, move));
+  return <div className={`track ${move >= 0 ? "up" : "down"}`} role="img" aria-label={`${pct(move)} since the purchase, between the stop at −10% and the target at +10%`}><i style={{ left: `${Math.min(50, at)}%`, width: `${Math.abs(at - 50)}%` }} /><em /><b style={{ left: `${at}%` }} /></div>;
+};
+
+/** A window over the page. Escape, a click outside or a button closes it. */
+export function Dialog({ open, close, label, className, children }: { open: boolean; close: () => void; label: string; className?: string; children: ReactNode }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { const d = ref.current!; if (open && !d.open) d.showModal(); if (!open && d.open) d.close(); }, [open]);
+  return <dialog ref={ref} className={className} aria-label={label} onClose={close} onClick={(e) => { if (e.target === ref.current) close(); }}>{open && children}</dialog>;
+}
+
+/** Width of an element, for charts that are drawn to fit. */
+export function useWidth(start = 900) {
+  const box = useRef<HTMLElement>(null), [W, set] = useState(start);
+  useEffect(() => {
+    const watch = new ResizeObserver(([e]) => set(Math.max(280, Math.round(e.contentRect.width))));
+    watch.observe(box.current!);
+    return () => watch.disconnect();
+  }, []);
+  return [box, W] as const;
+}
+
+export const nice = (lo: number, hi: number, k = 5) => {
+  const raw = (hi - lo) / k || 1, m = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map((x) => x * m).find((x) => x >= raw)!, out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) out.push(v);
+  return out;
+};
 
 /** State remembered in this browser. Unreadable or blocked storage just means the default. */
 export function useSaved<T>(key: string, initial: T) {
@@ -43,6 +87,7 @@ export function useSaved<T>(key: string, initial: T) {
 }
 
 export type Col = string | { label: string; n?: boolean };
+export const N = (label: string) => ({ label, n: true });
 const MIN = 48;
 
 /** A table whose columns can be resized: drag a header's right edge, or focus it and use the arrow keys.
@@ -87,6 +132,6 @@ export function RangeBar({ low, high, now, mid, format }: { low: number; high: n
   const at = (v: number) => `${Math.max(0, Math.min(1, (v - low) / (high - low || 1))) * 100}%`;
   return <div className="range" role="img" aria-labelledby={id}>
     <span id={id} hidden>{`Now ${format(now)}, between ${format(low)} and ${format(high)}${mid ? `, middle value ${format(mid)}` : ""}`}</span>
-    <div className="track">{mid != null && <i className="mid" style={{ left: at(mid) }} />}<i className="now" style={{ left: at(now) }} /></div>
+    <div className="rail">{mid != null && <i className="mid" style={{ left: at(mid) }} />}<i className="here" style={{ left: at(now) }} /></div>
     <div className="ends"><span>{format(low)}</span><span>{format(high)}</span></div></div>;
 }

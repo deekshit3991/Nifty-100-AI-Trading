@@ -1,4 +1,4 @@
-"""Kite Connect: login, instrument list and historical candles. No order functions."""
+"""Kite Connect: login, instrument list, prices and the shares you hold. Reading only: there are no order functions."""
 import csv
 import hashlib
 import io
@@ -120,6 +120,9 @@ class KiteClient:
                       {"from": f"{start} 00:00:00", "to": f"{end} 23:59:59", "continuous": 1, "oi": 1})
         return [{"session_date": date.fromisoformat(c[0][:10]), "close": Decimal(str(c[4])), "volume": int(c[5] or 0),
                  "oi": int(c[6] or 0)} for c in r.json()["data"]["candles"]], r.content
+
+    def holdings(self) -> list[dict]:
+        return self._get("/portfolio/holdings").json()["data"]
 
     def quotes(self, keys: list[str]) -> tuple[dict[str, dict], list[bytes]]:
         """Full quotes. Kite accepts up to 500 instruments a request, but long option

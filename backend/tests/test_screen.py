@@ -280,12 +280,13 @@ def test_feeds_and_daily_scores(db, stocks, monkeypatch):
     for run in (lambda: notices_job.run(Context(), FakeNse()), lambda: holding_job.run(Context(), FakeNse())):
         run(), run()  # twice: nothing is doubled
     with db() as s:
-        assert len(s.scalars(select(ExchangeNotice)).all()) == 2 and {j.name for j in s.scalars(select(Job))} == {"screen"}
+        assert len(s.scalars(select(ExchangeNotice)).all()) == 2 and {j.name for j in s.scalars(select(Job))} == {"screen", "wide"}
         files = {i: st for i, st in s.execute(select(Instrument.symbol, Shareholding.status).join(Shareholding))}
         assert files == {"RELIANCE": "parsed", "INFY": "failed", "HDFCBANK": "parsed"}
         run = IngestionRun(name="notices", status="succeeded", started_at=clock[0] - timedelta(hours=9))
         s.add(run)
         s.execute(text("update exchange_notice set last_seen_at = :t"), {"t": clock[0] - timedelta(hours=8)})
+        s.execute(text("update instrument set in_500 = true where kind = 'stock'"))
         ids = dict(s.execute(select(Instrument.symbol, Instrument.id).where(Instrument.kind == "stock")).all())
         days = firm().dates
         s.execute(TradingSession.__table__.insert(), [{"session_date": d} for d in days])
@@ -304,16 +305,16 @@ def test_feeds_and_daily_scores(db, stocks, monkeypatch):
         for impact, words in (("negative", "The auditor has resigned."), ("positive", "A new order.")):
             s.add(ResearchAssessment(run_id=study.id, kind="filing", instrument_id=ids["RELIANCE"], source_url="https://x/f", review_status="pending", needs_review=False,
                                      payload={"impact": impact, "materiality": "high", "published_at": "2026-12-20T10:00:00+05:30", "reported_facts": [words]}))
-    ctx = Context()
-    job.run(ctx)
+    job.run(Context())
+    job.run_wide(Context())
     with db() as s:
         page = S.overview(s)
         rows = {r["symbol"]: r for r in page["rows"]}
         assert page["date"] == DAY and len(rows) == 3 and rows["HDFCBANK"]["result"] == "none"
         assert [(c["level"], c["kind"]) for c in rows["INFY"]["checks"]] == [("hold", "results")] and "2 sessions" in rows["INFY"]["checks"][0]["text"]
         assert [(c["level"], c["text"]) for c in rows["RELIANCE"]["checks"]] == [("hold", "On an exchange surveillance list: Stage I"), ("check", "The auditor has resigned.")]
-        got = S.one(s, ids["RELIANCE"])
-        assert got["quality"] == got["published_quality"] == rows["RELIANCE"]["quality"] and got["before"]["date"] == days[-64]
+        got, shown = S.one(s, ids["RELIANCE"]), lambda: s.scalar(select(StockScore.published_quality).where(StockScore.session_date == DAY, StockScore.instrument_id == ids["RELIANCE"]))
+        assert got["quality"] == shown() == rows["RELIANCE"]["quality"] and rows["RELIANCE"]["large"] and got["before"]["date"] == days[-64]
         d = got["detail"]
         assert float(got["quality"]) == pytest.approx(sum(p["score"] * p["weight"] for p in d["quality"]) / 100, abs=0.1)
         assert d["facts"]["pledged_pct"] == 10 and d["facts"]["traded"] == 1e9
@@ -327,9 +328,9 @@ def test_feeds_and_daily_scores(db, stocks, monkeypatch):
         f = s.scalar(select(FinancialFiling).where(FinancialFiling.source_key == "RELIANCE14"))
         f.raw_facts = f.raw_facts | {"OneI": f.raw_facts["OneI"] | {"BorrowingsNoncurrent": str(9000 * CR)}}
     job.run(Context())
+    job.run_wide(Context())
     with db() as s:
-        after = S.one(s, ids["RELIANCE"])
-        assert float(after["quality"]) < first == float(after["published_quality"])
+        assert float(S.one(s, ids["RELIANCE"])["quality"]) < first == float(shown())
 
 
 def test_screen_api(db, stocks):

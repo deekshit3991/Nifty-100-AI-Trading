@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { day, num, when } from "./api";
 
 export type Bar = { ts: string; session_date: string; open: string; high: string; low: string; close: string; volume: number };
@@ -6,14 +6,19 @@ export type EventKind = "action" | "result" | "filing";
 export type ChartEvent = { date: string; kind: EventKind; text: string; note?: string };
 export type OpenInterest = { date: string; oi: number; spot: string | null };
 export type Step = { start: string; eps: number | null };
+export type Average = { date: string; a20: number | null; a50: number | null; a200: number | null };
+export type Zone = { low: number; high: number; times: number; last: string };
 
 /** One drawn slot: a bar, or a week or month of them. */
 type Slot = { from: string; to: string; ts: string; o: number; h: number; l: number; c: number; v: number; n: number };
-type Shown = { style: "Line" | "Candles"; volume: boolean; pe: boolean; oi: boolean };
+type Shown = { style: "Line" | "Candles"; volume: boolean; pe: boolean; oi: boolean; averages: boolean; zones: boolean };
 
-const L = 8, R = 68, PRICE = 330, VOLUME = 74, PE = 84, OI = 84, GAP = 22, AXIS = 26, CHIPS = 20;
+const L = 8, PRICE = 330, VOLUME = 74, PE = 84, OI = 84, GAP = 22, AXIS = 26, CHIPS = 20;
 const LETTER: Record<EventKind, string> = { action: "A", result: "R", filing: "F" };
 export const EVENT_NAMES: Record<EventKind, string> = { action: "Corporate actions", result: "Results published", filing: "Other filings" };
+
+const AVERAGES = [["a20", "20-day average"], ["a50", "50-day average"], ["a200", "200-day average"]] as const;
+const ZONE_DAYS = 365;  // the levels come from the last 250 sessions, so they are not drawn over older prices
 
 export const signed = (v: number) => `${v > 0 ? "+" : ""}${num(v, 1)}%`;
 
@@ -39,7 +44,7 @@ function group(bars: Bar[], key: (b: Bar) => string): Slot[] {
 
 export const compact = (v: number) => (v >= 1e7 ? `${num(v / 1e7, 1)} cr` : v >= 1e5 ? `${num(v / 1e5, 1)} lakh` : num(v, 0));
 
-export function PriceChart({ bars, intraday, money, show, events, steps, openInterest }: { bars: Bar[]; intraday: boolean; money: boolean; show: Shown; events: ChartEvent[]; steps: Step[]; openInterest: OpenInterest[] }) {
+export function PriceChart({ bars, intraday, money, show, events, steps, openInterest, averages, zones }: { bars: Bar[]; intraday: boolean; money: boolean; show: Shown; events: ChartEvent[]; steps: Step[]; openInterest: OpenInterest[]; averages: Average[]; zones: Zone[] }) {
   const [at, setAt] = useState<number | null>(null);
   const [W, setW] = useState(960);
   const box = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);
@@ -48,7 +53,9 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
     watch.observe(box.current!);
     return () => watch.disconnect();
   }, []);
-  const plot = W - L - R, candles = show.style === "Candles";
+  // The names of the averages stand between the plot and the scale. A narrow screen has no room for them.
+  const named = show.averages && averages.length > 0 && W > 560, R = named ? 118 : 68, T = W - 60;
+  const clip = useId(), plot = W - L - R, candles = show.style === "Candles";
 
   // Candles need room. When a day would be too thin to read, draw weeks, then months.
   const { slots, unit } = useMemo(() => {
@@ -89,15 +96,22 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
     return [...out].sort((a, b) => a[0] - b[0]);
   }, [events, slots, last]);
 
+  const lines = useMemo(() => {
+    if (!show.averages || !averages.length) return [];
+    const by = new Map(averages.map((r) => [r.date, r]));
+    return AVERAGES.map(([key, name]) => ({ key, name, values: slots.map((s) => by.get(s.to)?.[key] ?? null) })).filter((a) => a.values.some((v) => v != null));
+  }, [slots, averages, show.averages]);
   const top = marked.length ? CHIPS : 6;
   const volumeTop = top + PRICE + GAP, peTop = volumeTop + (hasVolume ? VOLUME + GAP : 0);
   const oiTop = peTop + (hasPe ? PE + GAP : 0), bottom = oiTop + (hasOi ? OI + GAP : 0) - GAP + 4, H = bottom + AXIS;
   const x = (i: number) => L + (i + 0.5) * slot;
   const m = useMemo(() => {
     const lo = Math.min(...slots.map((s) => (candles ? s.l : s.c))), hi = Math.max(...slots.map((s) => (candles ? s.h : s.c)));
-    const pad = (hi - lo) * 0.05 || 1;
-    return { lo: lo - pad, hi: hi + pad, ticks: ticks(lo - pad, hi + pad, 5), volume: Math.max(1, ...slots.map((s) => s.v)) };
-  }, [slots, candles]);
+    // Averages widen the scale a little. One that is far away is cut off at the edge instead of flattening the price.
+    const drawn = lines.flatMap((a) => a.values.filter((v): v is number => v != null)), room = (hi - lo) * 0.3;
+    const from = Math.max(lo - room, Math.min(lo, ...drawn)), to = Math.min(hi + room, Math.max(hi, ...drawn)), pad = (to - from) * 0.05 || 1;
+    return { lo: from - pad, hi: to + pad, ticks: ticks(from - pad, to + pad, 5), volume: Math.max(1, ...slots.map((s) => s.v)) };
+  }, [slots, candles, lines]);
   const y = (v: number) => top + (1 - (v - m.lo) / (m.hi - m.lo)) * PRICE;
   const vh = (v: number) => (v / m.volume) * VOLUME;
 
@@ -117,6 +131,16 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
     const px = clientX - svg.current!.getBoundingClientRect().left;
     setAt(Math.max(0, Math.min(last, Math.floor((px - L) / slot))));
   };
+  const recent = new Date(Date.parse(slots[last].to) - ZONE_DAYS * 864e5).toISOString().slice(0, 10), zoneLeft = L + Math.max(0, slots.findIndex((s) => s.to >= recent)) * slot;
+  let zoneEnd = -99;
+  const shownZones = show.zones ? zones.filter((z) => z.high > m.lo && z.low < m.hi).map((z) => {
+    const a = Math.max(top, y(z.high)), h = Math.max(4, Math.min(top + PRICE, y(z.low)) - a), free = Math.abs(a - zoneEnd) > 15;  // no two labels on top of each other
+    if (free) zoneEnd = a;
+    return { ...z, a, h, free };
+  }) : [];
+  // Each name sits at the right end of its line, moved apart where they would overlap.
+  const names = !named ? [] : lines.map((a) => ({ ...a, end: a.values.filter((v) => v != null).at(-1)! })).filter((a) => a.end > m.lo && a.end < m.hi).map((a) => ({ key: a.key, name: a.name.replace(" average", ""), y: y(a.end) + 4 })).sort((a, b) => a.y - b.y);
+  names.forEach((n, k) => { if (k) n.y = Math.max(n.y, names[k - 1].y + 14); });
   const label = (s: Slot) => (intraday ? when(s.ts) : s.n > 1 ? `${day(s.from)} to ${day(s.to)}` : day(s.to));
   const axis = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(f * last)).filter((v, i, a) => a.indexOf(v) === i).filter((_, i, a) => W > 560 || i === 0 || i === a.length - 1);
   const i = at == null ? null : Math.min(at, last), s = i == null ? null : slots[i];
@@ -133,7 +157,9 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
           const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
           if (d) { e.preventDefault(); setAt((v) => Math.max(0, Math.min(last, (v ?? last) + d))); }
         }}>
-        {m.ticks.map((v) => <g key={v}><line className="grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={W - R + 8} y={y(v) + 4}>{num(v)}</text></g>)}
+        {m.ticks.map((v) => <g key={v}><line className="grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={T} y={y(v) + 4}>{num(v)}</text></g>)}
+        <clipPath id={clip}><rect x={L} y={top} width={plot} height={PRICE} /></clipPath>
+        {shownZones.map((z) => <rect key={z.low} className="zone" x={zoneLeft} width={W - R - zoneLeft} y={z.a} height={z.h} />)}
         {marked.map(([k, list]) => {
           const showChip = x(k) - chipEnd > 18;
           if (showChip) chipEnd = x(k);
@@ -147,14 +173,17 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
             <line x1={x(k)} x2={x(k)} y1={y(c.h)} y2={a} /><line x1={x(k)} x2={x(k)} y1={z} y2={y(c.l)} />
             <rect className={body >= 4 ? "body" : "body solid"} x={x(k) - body / 2} width={body} y={a} height={Math.max(1, z - a)} /></g>;
         }) : <><path className="area" d={`${line(slots.map((c) => c.c), y)}L${x(last)},${top + PRICE}L${x(0)},${top + PRICE}Z`} /><path className="line" d={line(slots.map((c) => c.c), y)} /></>}
+        <g clipPath={`url(#${clip})`}>{lines.map((a) => <path key={a.key} className={`average ${a.key}`} d={line(a.values, y)} />)}</g>
+        {shownZones.filter((z) => z.free).map((z) => <text key={z.low} className="label" x={zoneLeft + 4} y={z.a - 4}>Support {num(z.low, z.low >= 1000 ? 0 : 1)} to {num(z.high, z.high >= 1000 ? 0 : 1)}</text>)}
+        {names.map((n) => <text key={n.key} className="ink" x={W - R + 5} y={n.y}>{n.name}</text>)}
         {hasVolume && <g className="volume"><text className="label" x={L} y={volumeTop - 6}>Volume</text>
-          <text x={W - R + 8} y={volumeTop + 8}>{compact(m.volume)}</text><line className="axis" x1={L} x2={W - R} y1={volumeTop + VOLUME} y2={volumeTop + VOLUME} />
+          <text x={T} y={volumeTop + 8}>{compact(m.volume)}</text><line className="axis" x1={L} x2={W - R} y1={volumeTop + VOLUME} y2={volumeTop + VOLUME} />
           {slots.map((c, k) => <rect key={c.ts} className={k === i ? "on" : ""} x={x(k) - Math.max(0.5, Math.min(14, slot * 0.7) / 2)} width={Math.max(1, Math.min(14, slot * 0.7))} y={volumeTop + VOLUME - vh(c.v)} height={vh(c.v)} />)}</g>}
         {hasPe && <g><text className="label" x={L} y={peTop - 6}>P/E on the last four quarters (dashed: middle value in this view)</text>
-          <line className="mid" x1={L} x2={W - R} y1={py(mid)} y2={py(mid)} /><text x={W - R + 8} y={py(mid) + 4}>{num(mid, 1)}</text>
+          <line className="mid" x1={L} x2={W - R} y1={py(mid)} y2={py(mid)} /><text x={T} y={py(mid) + 4}>{num(mid, 1)}</text>
           <path className="line thin" d={line(pe, py)} /></g>}
         {hasOi && <g><text className="label" x={L} y={oiTop - 6}>Futures open interest, all months (not from zero)</text>
-          <text x={W - R + 8} y={oy(oiHi) + 6}>{compact(oiHi)}</text><text x={W - R + 8} y={oy(oiLo) + 2}>{compact(oiLo)}</text>
+          <text x={T} y={oy(oiHi) + 6}>{compact(oiHi)}</text><text x={T} y={oy(oiLo) + 2}>{compact(oiLo)}</text>
           <path className="line thin" d={line(oi, oy)} /></g>}
         {axis.map((k, n) => <text key={k} x={n === 0 ? L : n === axis.length - 1 ? W - R : x(k)} y={H - 6} textAnchor={n === 0 ? "start" : n === axis.length - 1 ? "end" : "middle"}>{intraday ? when(slots[k].ts) : day(slots[k].to)}</text>)}
         {s && i != null && <><line className="cross" x1={x(i)} x2={x(i)} y1={top} y2={bottom} />
@@ -164,17 +193,19 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
       </svg>
       {s && i != null && (
         <div className="tip" style={i > last / 2 ? { left: 12 } : { right: R + 8 }}>
-          <div><strong>{money ? "₹" : ""}{num(s.c)}</strong>{before != null && <span className={s.c >= before ? "gain" : "loss"}> {s.c >= before ? "▲" : "▼"} {num(Math.abs(s.c / before - 1) * 100)}%</span>}</div>
+          <div><strong>{money ? "₹" : ""}{num(s.c)}</strong>{before != null && <span className={s.c >= before ? "up" : "down"}> {s.c >= before ? "▲" : "▼"} {num(Math.abs(s.c / before - 1) * 100)}%</span>}</div>
           <div>{label(s)}</div>
-          <div>Open {num(s.o)} · High {num(s.h)} · Low {num(s.l)}</div>
+          <div>Open {num(s.o)}, high {num(s.h)}, low {num(s.l)}</div>
+          {lines.map((a) => a.values[i] != null && <div key={a.key}>{a.name} {num(a.values[i], 1)}</div>)}
           {s.v > 0 && <div>Volume {num(s.v, 0)}</div>}
           {pe[i] != null && <div>P/E {num(pe[i], 1)}</div>}
           {oi[i] != null && <div>Open interest {compact(oi[i]!)}{i > 0 && !!oi[i - 1] && ` (${signed((oi[i]! / oi[i - 1]! - 1) * 100)})`}</div>}
-          {here.slice(0, 5).map((e, k) => <div key={k} className="what"><i className={`key ${e.kind}`} />{e.text}{e.note && `, ${e.note}`}</div>)}
+          {here.slice(0, 5).map((e, k) => <div key={k} className="what"><i className={`mark ${e.kind}`} />{e.text}{e.note && `, ${e.note}`}</div>)}
           {here.length > 5 && <div>and {here.length - 5} more</div>}
         </div>
       )}
-      {unit && <p className="muted small">Each candle is one {unit}, because single days would be too thin at this range.</p>}
+      {lines.length > 0 && !named && <p className="mut s">Averages: 20-day dotted, 50-day dashed, 200-day solid.</p>}
+      {unit && <p className="mut s">Each candle is one {unit}, because single days would be too thin at this range.</p>}
     </div>
   );
 }

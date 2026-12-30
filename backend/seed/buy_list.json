@@ -1,0 +1,7262 @@
+{
+ "until": "2026-12-29",
+ "parts": {
+  "new": {
+   "companies": 396,
+   "all": {
+    "trades": 465,
+    "open": 42,
+    "won": 43.226,
+    "after": -1.574,
+    "before": -0.974,
+    "win": 9.365,
+    "loss": -9.902,
+    "lead": -1.39,
+    "t": -3.413,
+    "sessions": 27.92
+   },
+   "years": {
+    "2025": {
+     "trades": 227,
+     "open": 0,
+     "won": 41.85,
+     "after": -2.239,
+     "before": -1.631,
+     "win": 9.639,
+     "loss": -10.788,
+     "lead": -1.454,
+     "t": -2.193,
+     "sessions": 32.982
+    },
+    "2026": {
+     "trades": 238,
+     "open": 42,
+     "won": 44.538,
+     "after": -0.939,
+     "before": -0.347,
+     "win": 9.12,
+     "loss": -9.016,
+     "lead": -1.328,
+     "t": -2.799,
+     "sessions": 23.092
+    }
+   },
+   "steps": [
+    {
+     "key": "index",
+     "name": "With the sector index at support too",
+     "trades": 192,
+     "open": 19,
+     "won": 41.667,
+     "after": -1.74,
+     "before": -1.141,
+     "win": 9.555,
+     "loss": -9.808,
+     "lead": -1.23,
+     "t": -2.664,
+     "sessions": 26.917
+    },
+    {
+     "key": "no_quality",
+     "name": "Without the quality mark",
+     "trades": 823,
+     "open": 61,
+     "won": 44.957,
+     "after": -1.308,
+     "before": -0.708,
+     "win": 9.358,
+     "loss": -10.02,
+     "lead": -1.293,
+     "t": -4.079,
+     "sessions": 26.062
+    },
+    {
+     "key": "no_value",
+     "name": "Without the valuation mark",
+     "trades": 523,
+     "open": 44,
+     "won": 44.359,
+     "after": -1.383,
+     "before": -0.783,
+     "win": 9.367,
+     "loss": -9.954,
+     "lead": -1.266,
+     "t": -3.762,
+     "sessions": 27.126
+    },
+    {
+     "key": "support",
+     "name": "At support, whatever the scores",
+     "trades": 1377,
+     "open": 90,
+     "won": 45.969,
+     "after": -1.168,
+     "before": -0.567,
+     "win": 9.375,
+     "loss": -10.138,
+     "lead": -1.021,
+     "t": -4.016,
+     "sessions": 24.046
+    }
+   ],
+   "every": {
+    "trades": 59692,
+    "open": 2846,
+    "won": 48.055,
+    "after": -0.784,
+    "before": -0.183,
+    "win": 9.462,
+    "loss": -10.262,
+    "lead": -0.78,
+    "t": -7.875,
+    "sessions": 23.483
+   },
+   "upper": {
+    "trades": 232,
+    "open": 22,
+    "won": 43.966,
+    "after": -1.374,
+    "before": -0.775,
+    "win": 9.384,
+    "loss": -9.815,
+    "lead": -1.457,
+    "t": -2.631,
+    "sessions": 25.453
+   },
+   "lower": {
+    "trades": 233,
+    "open": 20,
+    "won": 42.489,
+    "after": -1.772,
+    "before": -1.171,
+    "win": 9.345,
+    "loss": -9.986,
+    "lead": -1.323,
+    "t": -3.24,
+    "sessions": 30.378
+   },
+   "account": {
+    "trades": 170,
+    "missed": 295,
+    "value": 835814.826,
+    "fall": -20.09,
+    "holding": 1089805.683,
+    "holding_fall": -20.508
+   },
+   "months": [
+    {
+     "month": "2025-01",
+     "trades": 37,
+     "won": 24.324,
+     "after": -5.797,
+     "lead": 1.857
+    },
+    {
+     "month": "2025-02",
+     "trades": 21,
+     "won": 38.095,
+     "after": -3.228,
+     "lead": -1.093
+    },
+    {
+     "month": "2025-03",
+     "trades": 17,
+     "won": 58.824,
+     "after": -0.222,
+     "lead": -2.189
+    },
+    {
+     "month": "2025-04",
+     "trades": 21,
+     "won": 61.905,
+     "after": 1.851,
+     "lead": -6.472
+    },
+    {
+     "month": "2025-05",
+     "trades": 13,
+     "won": 84.615,
+     "after": 6.398,
+     "lead": 0.218
+    },
+    {
+     "month": "2025-06",
+     "trades": 8,
+     "won": 62.5,
+     "after": 2.182,
+     "lead": 0.399
+    },
+    {
+     "month": "2025-07",
+     "trades": 13,
+     "won": 30.769,
+     "after": -4.144,
+     "lead": -1.905
+    },
+    {
+     "month": "2025-08",
+     "trades": 22,
+     "won": 59.091,
+     "after": 1.699,
+     "lead": -0.697
+    },
+    {
+     "month": "2025-09",
+     "trades": 20,
+     "won": 50.0,
+     "after": -0.469,
+     "lead": -0.94
+    },
+    {
+     "month": "2025-10",
+     "trades": 16,
+     "won": 25.0,
+     "after": -5.333,
+     "lead": -2.276
+    },
+    {
+     "month": "2025-11",
+     "trades": 18,
+     "won": 22.222,
+     "after": -6.146,
+     "lead": -2.165
+    },
+    {
+     "month": "2025-12",
+     "trades": 21,
+     "won": 19.048,
+     "after": -6.664,
+     "lead": -3.542
+    },
+    {
+     "month": "2026-01",
+     "trades": 22,
+     "won": 31.818,
+     "after": -3.645,
+     "lead": -1.512
+    },
+    {
+     "month": "2026-02",
+     "trades": 19,
+     "won": 21.053,
+     "after": -6.3,
+     "lead": -1.561
+    },
+    {
+     "month": "2026-03",
+     "trades": 27,
+     "won": 70.37,
+     "after": 3.622,
+     "lead": -3.829
+    },
+    {
+     "month": "2026-04",
+     "trades": 13,
+     "won": 61.538,
+     "after": 2.213,
+     "lead": -4.531
+    },
+    {
+     "month": "2026-05",
+     "trades": 23,
+     "won": 69.565,
+     "after": 3.733,
+     "lead": 0.778
+    },
+    {
+     "month": "2026-06",
+     "trades": 23,
+     "won": 56.522,
+     "after": 1.241,
+     "lead": -1.009
+    },
+    {
+     "month": "2026-07",
+     "trades": 15,
+     "won": 60.0,
+     "after": 1.727,
+     "lead": 1.537
+    },
+    {
+     "month": "2026-08",
+     "trades": 11,
+     "won": 27.273,
+     "after": -5.292,
+     "lead": -1.665
+    },
+    {
+     "month": "2026-09",
+     "trades": 19,
+     "won": 26.316,
+     "after": -4.807,
+     "lead": -0.497
+    },
+    {
+     "month": "2026-10",
+     "trades": 23,
+     "won": 43.478,
+     "after": -1.216,
+     "lead": -1.739
+    },
+    {
+     "month": "2026-11",
+     "trades": 10,
+     "won": 30.0,
+     "after": -3.391,
+     "lead": -2.56
+    },
+    {
+     "month": "2026-12",
+     "trades": 33,
+     "won": 27.273,
+     "after": -2.392,
+     "lead": -0.464
+    }
+   ],
+   "passes": false
+  },
+  "large": {
+   "companies": 100,
+   "all": {
+    "trades": 169,
+    "open": 12,
+    "won": 56.213,
+    "after": 1.461,
+    "before": 1.819,
+    "win": 9.774,
+    "loss": -9.211,
+    "lead": -0.037,
+    "t": -0.054,
+    "sessions": 35.462
+   },
+   "years": {
+    "2025": {
+     "trades": 92,
+     "open": 0,
+     "won": 53.261,
+     "after": 0.664,
+     "before": 1.025,
+     "win": 10.173,
+     "loss": -10.171,
+     "lead": -1.352,
+     "t": -2.486,
+     "sessions": 45.13
+    },
+    "2026": {
+     "trades": 77,
+     "open": 12,
+     "won": 59.74,
+     "after": 2.413,
+     "before": 2.769,
+     "win": 9.35,
+     "loss": -7.881,
+     "lead": 1.535,
+     "t": 1.67,
+     "sessions": 23.909
+    }
+   },
+   "steps": [
+    {
+     "key": "index",
+     "name": "With the sector index at support too",
+     "trades": 68,
+     "open": 4,
+     "won": 70.588,
+     "after": 4.765,
+     "before": 5.123,
+     "win": 10.18,
+     "loss": -8.232,
+     "lead": 2.619,
+     "t": 2.735,
+     "sessions": 34.353
+    },
+    {
+     "key": "no_quality",
+     "name": "Without the quality mark",
+     "trades": 218,
+     "open": 15,
+     "won": 54.587,
+     "after": 1.115,
+     "before": 1.473,
+     "win": 9.771,
+     "loss": -9.29,
+     "lead": -0.394,
+     "t": -0.65,
+     "sessions": 35.33
+    },
+    {
+     "key": "no_value",
+     "name": "Without the valuation mark",
+     "trades": 188,
+     "open": 13,
+     "won": 55.851,
+     "after": 1.409,
+     "before": 1.767,
+     "win": 9.808,
+     "loss": -9.216,
+     "lead": 0.068,
+     "t": 0.097,
+     "sessions": 37.447
+    },
+    {
+     "key": "support",
+     "name": "At support, whatever the scores",
+     "trades": 305,
+     "open": 20,
+     "won": 54.426,
+     "after": 0.93,
+     "before": 1.288,
+     "win": 9.676,
+     "loss": -9.515,
+     "lead": -0.281,
+     "t": -0.506,
+     "sessions": 36.397
+    }
+   ],
+   "every": {
+    "trades": 13413,
+    "open": 528,
+    "won": 52.501,
+    "after": 0.54,
+    "before": 0.9,
+    "win": 9.932,
+    "loss": -9.84,
+    "lead": -0.543,
+    "t": -3.92,
+    "sessions": 40.074
+   },
+   "upper": {
+    "trades": 84,
+    "open": 7,
+    "won": 61.905,
+    "after": 2.775,
+    "before": 3.133,
+    "win": 9.877,
+    "loss": -8.765,
+    "lead": 1.183,
+    "t": 1.484,
+    "sessions": 31.012
+   },
+   "lower": {
+    "trades": 85,
+    "open": 5,
+    "won": 50.588,
+    "after": 0.162,
+    "before": 0.521,
+    "win": 9.65,
+    "loss": -9.552,
+    "lead": -1.242,
+    "t": -1.558,
+    "sessions": 39.859
+   },
+   "account": {
+    "trades": 112,
+    "missed": 57,
+    "value": 1235964.44,
+    "fall": -11.007,
+    "holding": 1195273.012,
+    "holding_fall": -12.976
+   },
+   "months": [
+    {
+     "month": "2025-01",
+     "trades": 17,
+     "won": 41.176,
+     "after": -2.176,
+     "lead": 0.675
+    },
+    {
+     "month": "2025-02",
+     "trades": 14,
+     "won": 64.286,
+     "after": 2.567,
+     "lead": -1.036
+    },
+    {
+     "month": "2025-03",
+     "trades": 6,
+     "won": 33.333,
+     "after": -3.294,
+     "lead": -9.601
+    },
+    {
+     "month": "2025-04",
+     "trades": 10,
+     "won": 70.0,
+     "after": 3.444,
+     "lead": -0.529
+    },
+    {
+     "month": "2025-05",
+     "trades": 7,
+     "won": 85.714,
+     "after": 7.801,
+     "lead": 2.473
+    },
+    {
+     "month": "2025-06",
+     "trades": 8,
+     "won": 50.0,
+     "after": 1.701,
+     "lead": -3.442
+    },
+    {
+     "month": "2025-07",
+     "trades": 3,
+     "won": 33.333,
+     "after": -3.421,
+     "lead": -3.608
+    },
+    {
+     "month": "2025-08",
+     "trades": 7,
+     "won": 85.714,
+     "after": 7.603,
+     "lead": 3.563
+    },
+    {
+     "month": "2025-09",
+     "trades": 4,
+     "won": 50.0,
+     "after": -0.149,
+     "lead": -2.082
+    },
+    {
+     "month": "2025-10",
+     "trades": 6,
+     "won": 50.0,
+     "after": -0.064,
+     "lead": -2.734
+    },
+    {
+     "month": "2025-11",
+     "trades": 8,
+     "won": 25.0,
+     "after": -5.244,
+     "lead": -2.283
+    },
+    {
+     "month": "2025-12",
+     "trades": 2,
+     "won": 0.0,
+     "after": -10.362,
+     "lead": -9.685
+    },
+    {
+     "month": "2026-01",
+     "trades": 7,
+     "won": 85.714,
+     "after": 7.05,
+     "lead": 6.791
+    },
+    {
+     "month": "2026-02",
+     "trades": 13,
+     "won": 23.077,
+     "after": -5.757,
+     "lead": -2.551
+    },
+    {
+     "month": "2026-03",
+     "trades": 15,
+     "won": 73.333,
+     "after": 4.307,
+     "lead": 0.096
+    },
+    {
+     "month": "2026-04",
+     "trades": 10,
+     "won": 80.0,
+     "after": 5.939,
+     "lead": 0.972
+    },
+    {
+     "month": "2026-05",
+     "trades": 5,
+     "won": 80.0,
+     "after": 6.244,
+     "lead": 5.209
+    },
+    {
+     "month": "2026-06",
+     "trades": 8,
+     "won": 75.0,
+     "after": 5.058,
+     "lead": 3.283
+    },
+    {
+     "month": "2026-07",
+     "trades": 7,
+     "won": 71.429,
+     "after": 4.696,
+     "lead": 5.058
+    },
+    {
+     "month": "2026-12",
+     "trades": 12,
+     "won": 25.0,
+     "after": -1.441,
+     "lead": 0.412
+    }
+   ],
+   "passes": false
+  },
+  "all": {
+   "companies": 496,
+   "all": {
+    "trades": 634,
+    "open": 54,
+    "won": 46.688,
+    "after": -0.765,
+    "before": -0.229,
+    "win": 9.496,
+    "loss": -9.751,
+    "lead": -1.023,
+    "t": -2.541,
+    "sessions": 29.931
+   },
+   "years": {
+    "2025": {
+     "trades": 319,
+     "open": 0,
+     "won": 45.141,
+     "after": -1.402,
+     "before": -0.865,
+     "win": 9.82,
+     "loss": -10.636,
+     "lead": -1.254,
+     "t": -1.945,
+     "sessions": 36.486
+    },
+    "2026": {
+     "trades": 315,
+     "open": 54,
+     "won": 48.254,
+     "after": -0.119,
+     "before": 0.415,
+     "win": 9.189,
+     "loss": -8.8,
+     "lead": -0.789,
+     "t": -1.548,
+     "sessions": 23.292
+    }
+   },
+   "steps": [
+    {
+     "key": "index",
+     "name": "With the sector index at support too",
+     "trades": 260,
+     "open": 23,
+     "won": 49.231,
+     "after": -0.039,
+     "before": 0.498,
+     "win": 9.79,
+     "loss": -9.569,
+     "lead": -0.255,
+     "t": -0.528,
+     "sessions": 28.862
+    },
+    {
+     "key": "no_quality",
+     "name": "Without the quality mark",
+     "trades": 1041,
+     "open": 76,
+     "won": 46.974,
+     "after": -0.801,
+     "before": -0.251,
+     "win": 9.458,
+     "loss": -9.889,
+     "lead": -1.108,
+     "t": -3.307,
+     "sessions": 28.003
+    },
+    {
+     "key": "no_value",
+     "name": "Without the valuation mark",
+     "trades": 711,
+     "open": 57,
+     "won": 47.398,
+     "after": -0.645,
+     "before": -0.109,
+     "win": 9.505,
+     "loss": -9.79,
+     "lead": -0.927,
+     "t": -2.885,
+     "sessions": 29.855
+    },
+    {
+     "key": "support",
+     "name": "At support, whatever the scores",
+     "trades": 1682,
+     "open": 110,
+     "won": 47.503,
+     "after": -0.787,
+     "before": -0.231,
+     "win": 9.438,
+     "loss": -10.04,
+     "lead": -0.894,
+     "t": -3.391,
+     "sessions": 26.285
+    }
+   ],
+   "every": {
+    "trades": 73105,
+    "open": 3374,
+    "won": 48.871,
+    "after": -0.541,
+    "before": 0.016,
+    "win": 9.555,
+    "loss": -10.19,
+    "lead": -0.698,
+    "t": -6.461,
+    "sessions": 26.527
+   },
+   "upper": {
+    "trades": 317,
+    "open": 29,
+    "won": 49.211,
+    "after": -0.179,
+    "before": 0.357,
+    "win": 9.557,
+    "loss": -9.613,
+    "lead": -0.651,
+    "t": -1.157,
+    "sessions": 26.694
+   },
+   "lower": {
+    "trades": 317,
+    "open": 25,
+    "won": 44.164,
+    "after": -1.35,
+    "before": -0.815,
+    "win": 9.429,
+    "loss": -9.876,
+    "lead": -1.395,
+    "t": -3.793,
+    "sessions": 33.167
+   },
+   "account": {
+    "trades": 158,
+    "missed": 476,
+    "value": 956636.156,
+    "fall": -20.384,
+    "holding": 1111915.354,
+    "holding_fall": -18.719
+   },
+   "months": [
+    {
+     "month": "2025-01",
+     "trades": 54,
+     "won": 29.63,
+     "after": -4.657,
+     "lead": 2.054
+    },
+    {
+     "month": "2025-02",
+     "trades": 35,
+     "won": 48.571,
+     "after": -0.91,
+     "lead": -1.021
+    },
+    {
+     "month": "2025-03",
+     "trades": 23,
+     "won": 52.174,
+     "after": -1.023,
+     "lead": -3.944
+    },
+    {
+     "month": "2025-04",
+     "trades": 31,
+     "won": 64.516,
+     "after": 2.365,
+     "lead": -4.452
+    },
+    {
+     "month": "2025-05",
+     "trades": 20,
+     "won": 85.0,
+     "after": 6.889,
+     "lead": 0.417
+    },
+    {
+     "month": "2025-06",
+     "trades": 16,
+     "won": 56.25,
+     "after": 1.942,
+     "lead": -0.227
+    },
+    {
+     "month": "2025-07",
+     "trades": 16,
+     "won": 31.25,
+     "after": -4.008,
+     "lead": -2.717
+    },
+    {
+     "month": "2025-08",
+     "trades": 29,
+     "won": 65.517,
+     "after": 3.124,
+     "lead": 0.251
+    },
+    {
+     "month": "2025-09",
+     "trades": 24,
+     "won": 50.0,
+     "after": -0.416,
+     "lead": -0.945
+    },
+    {
+     "month": "2025-10",
+     "trades": 22,
+     "won": 31.818,
+     "after": -3.896,
+     "lead": -1.965
+    },
+    {
+     "month": "2025-11",
+     "trades": 26,
+     "won": 23.077,
+     "after": -5.869,
+     "lead": -1.85
+    },
+    {
+     "month": "2025-12",
+     "trades": 23,
+     "won": 17.391,
+     "after": -6.986,
+     "lead": -4.394
+    },
+    {
+     "month": "2026-01",
+     "trades": 29,
+     "won": 44.828,
+     "after": -1.063,
+     "lead": 0.721
+    },
+    {
+     "month": "2026-02",
+     "trades": 32,
+     "won": 21.875,
+     "after": -6.079,
+     "lead": -2.251
+    },
+    {
+     "month": "2026-03",
+     "trades": 42,
+     "won": 71.429,
+     "after": 3.867,
+     "lead": -2.726
+    },
+    {
+     "month": "2026-04",
+     "trades": 23,
+     "won": 69.565,
+     "after": 3.833,
+     "lead": -2.584
+    },
+    {
+     "month": "2026-05",
+     "trades": 28,
+     "won": 71.429,
+     "after": 4.181,
+     "lead": 1.688
+    },
+    {
+     "month": "2026-06",
+     "trades": 31,
+     "won": 61.29,
+     "after": 2.226,
+     "lead": -0.329
+    },
+    {
+     "month": "2026-07",
+     "trades": 22,
+     "won": 63.636,
+     "after": 2.672,
+     "lead": 2.989
+    },
+    {
+     "month": "2026-08",
+     "trades": 11,
+     "won": 27.273,
+     "after": -5.292,
+     "lead": -1.309
+    },
+    {
+     "month": "2026-09",
+     "trades": 19,
+     "won": 26.316,
+     "after": -4.807,
+     "lead": -0.948
+    },
+    {
+     "month": "2026-10",
+     "trades": 23,
+     "won": 43.478,
+     "after": -1.216,
+     "lead": -2.478
+    },
+    {
+     "month": "2026-11",
+     "trades": 10,
+     "won": 30.0,
+     "after": -3.391,
+     "lead": -2.6
+    },
+    {
+     "month": "2026-12",
+     "trades": 45,
+     "won": 26.667,
+     "after": -2.138,
+     "lead": -0.241
+    }
+   ],
+   "passes": false
+  }
+ },
+ "passes": false,
+ "list": [
+  {
+   "symbol": "BHARTIHEXA",
+   "at": "2026-12-28T15:15:00",
+   "entry": 1461.9,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1469.0,
+   "how": "open",
+   "pct": -0.053,
+   "order": 85.495
+  },
+  {
+   "symbol": "CANBK",
+   "at": "2026-12-28T15:15:00",
+   "entry": 123.34,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 121.0,
+   "how": "open",
+   "pct": -2.231,
+   "order": 67.395
+  },
+  {
+   "symbol": "HINDUNILVR",
+   "at": "2026-12-28T15:15:00",
+   "entry": 2140.7,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 2149.8,
+   "how": "open",
+   "pct": 0.086,
+   "order": 68.485
+  },
+  {
+   "symbol": "NAUKRI",
+   "at": "2026-12-28T15:15:00",
+   "entry": 1144.3,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1133.4,
+   "how": "open",
+   "pct": -1.486,
+   "order": 75.56
+  },
+  {
+   "symbol": "NESTLEIND",
+   "at": "2026-12-28T15:15:00",
+   "entry": 1286.9,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1288.9,
+   "how": "open",
+   "pct": -0.183,
+   "order": 74.495
+  },
+  {
+   "symbol": "GVT&D",
+   "at": "2026-12-24T15:15:00",
+   "entry": 4048.6,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 4115.0,
+   "how": "open",
+   "pct": 1.096,
+   "order": 79.795
+  },
+  {
+   "symbol": "SAGILITY",
+   "at": "2026-12-24T15:15:00",
+   "entry": 40.54,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 40.06,
+   "how": "open",
+   "pct": -1.716,
+   "order": 70.34
+  },
+  {
+   "symbol": "BRITANNIA",
+   "at": "2026-12-23T15:15:00",
+   "entry": 4727.0,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 4713.8,
+   "how": "open",
+   "pct": -0.616,
+   "order": 78.855
+  },
+  {
+   "symbol": "AIAENG",
+   "at": "2026-12-22T15:15:00",
+   "entry": 3107.9,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 3163.5,
+   "how": "open",
+   "pct": 1.245,
+   "order": 76.96
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "at": "2026-12-22T15:15:00",
+   "entry": 142.01,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 134.25,
+   "how": "open",
+   "pct": -5.979,
+   "order": 77.035
+  },
+  {
+   "symbol": "CAPLIPOINT",
+   "at": "2026-12-22T15:15:00",
+   "entry": 1980.6,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1949.9,
+   "how": "open",
+   "pct": -2.081,
+   "order": 64.935
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "at": "2026-12-22T15:15:00",
+   "entry": 1073.7,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1098.9,
+   "how": "open",
+   "pct": 1.8,
+   "order": 54.72
+  },
+  {
+   "symbol": "VBL",
+   "at": "2026-12-21T15:15:00",
+   "entry": 425.8,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 417.85,
+   "how": "open",
+   "pct": -2.201,
+   "order": 72.38
+  },
+  {
+   "symbol": "BERGEPAINT",
+   "at": "2026-12-17T15:15:00",
+   "entry": 439.3,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 420.9,
+   "how": "open",
+   "pct": -4.709,
+   "order": 62.87
+  },
+  {
+   "symbol": "BSOFT",
+   "at": "2026-12-17T15:15:00",
+   "entry": 270.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 262.0,
+   "how": "open",
+   "pct": -3.667,
+   "order": 72.96
+  },
+  {
+   "symbol": "CIEINDIA",
+   "at": "2026-12-17T15:15:00",
+   "entry": 393.75,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 382.85,
+   "how": "open",
+   "pct": -3.294,
+   "order": 65.045
+  },
+  {
+   "symbol": "CUB",
+   "at": "2026-12-17T15:15:00",
+   "entry": 194.6,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 193.3,
+   "how": "open",
+   "pct": -1.202,
+   "order": 57.24
+  },
+  {
+   "symbol": "KARURVYSYA",
+   "at": "2026-12-17T15:15:00",
+   "entry": 326.9,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 309.5,
+   "how": "open",
+   "pct": -5.838,
+   "order": 59.865
+  },
+  {
+   "symbol": "WIPRO",
+   "at": "2026-12-17T15:15:00",
+   "entry": 187.66,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 183.18,
+   "how": "open",
+   "pct": -2.72,
+   "order": 70.375
+  },
+  {
+   "symbol": "AFFLE",
+   "at": "2026-12-15T15:15:00",
+   "entry": 1505.0,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1591.0,
+   "how": "open",
+   "pct": 5.154,
+   "order": 59.3
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "at": "2026-12-15T15:15:00",
+   "entry": 5349.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 5261.0,
+   "how": "open",
+   "pct": -2.185,
+   "order": 73.715
+  },
+  {
+   "symbol": "NAM-INDIA",
+   "at": "2026-12-15T15:15:00",
+   "entry": 1040.3,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 968.0,
+   "how": "open",
+   "pct": -7.459,
+   "order": 64.03
+  },
+  {
+   "symbol": "TIMKEN",
+   "at": "2026-12-15T15:15:00",
+   "entry": 3040.1,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 3297.4,
+   "how": "open",
+   "pct": 7.892,
+   "order": 73.67
+  },
+  {
+   "symbol": "HINDCOPPER",
+   "at": "2026-12-11T15:15:00",
+   "entry": 396.95,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 371.15,
+   "how": "open",
+   "pct": -7.01,
+   "order": 72.08
+  },
+  {
+   "symbol": "PFC",
+   "at": "2026-12-11T15:15:00",
+   "entry": 317.8,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 307.5,
+   "how": "open",
+   "pct": -3.572,
+   "order": 63.05
+  },
+  {
+   "symbol": "POWERINDIA",
+   "at": "2026-12-11T15:15:00",
+   "entry": 30565.0,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 30600.0,
+   "how": "open",
+   "pct": -0.225,
+   "order": 73.99
+  },
+  {
+   "symbol": "AUBANK",
+   "at": "2026-12-10T15:15:00",
+   "entry": 950.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 960.4,
+   "how": "open",
+   "pct": 0.5,
+   "order": 55.62
+  },
+  {
+   "symbol": "TATAELXSI",
+   "at": "2026-12-10T15:15:00",
+   "entry": 4032.1,
+   "sold": "2026-12-18T09:30:00",
+   "exit": 3628.89,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 57.555
+  },
+  {
+   "symbol": "ZFCVINDIA",
+   "at": "2026-12-09T15:15:00",
+   "entry": 2073.7,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1992.9,
+   "how": "open",
+   "pct": -4.418,
+   "order": 61.115
+  },
+  {
+   "symbol": "AJANTPHARM",
+   "at": "2026-12-08T15:15:00",
+   "entry": 3262.0,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 3291.2,
+   "how": "open",
+   "pct": 0.354,
+   "order": 62.45
+  },
+  {
+   "symbol": "ASTRAL",
+   "at": "2026-12-08T15:15:00",
+   "entry": 1236.2,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1130.0,
+   "how": "open",
+   "pct": -9.093,
+   "order": 76.195
+  },
+  {
+   "symbol": "BEL",
+   "at": "2026-12-08T15:15:00",
+   "entry": 407.85,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 400.0,
+   "how": "open",
+   "pct": -2.258,
+   "order": 57.54
+  },
+  {
+   "symbol": "CAMS",
+   "at": "2026-12-08T15:15:00",
+   "entry": 722.85,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 704.5,
+   "how": "open",
+   "pct": -3.065,
+   "order": 71.335
+  },
+  {
+   "symbol": "HDFCAMC",
+   "at": "2026-12-08T15:15:00",
+   "entry": 2635.7,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 2671.0,
+   "how": "open",
+   "pct": 0.999,
+   "order": 66.545
+  },
+  {
+   "symbol": "TATACONSUM",
+   "at": "2026-12-08T15:15:00",
+   "entry": 1149.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1095.8,
+   "how": "open",
+   "pct": -5.0,
+   "order": 55.77
+  },
+  {
+   "symbol": "ALKEM",
+   "at": "2026-12-07T15:15:00",
+   "entry": 5097.0,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 5305.0,
+   "how": "open",
+   "pct": 3.527,
+   "order": 63.63
+  },
+  {
+   "symbol": "ATUL",
+   "at": "2026-12-07T15:15:00",
+   "entry": 5024.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 4754.5,
+   "how": "open",
+   "pct": -5.89,
+   "order": 80.605
+  },
+  {
+   "symbol": "JUBLFOOD",
+   "at": "2026-12-07T15:15:00",
+   "entry": 408.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 405.4,
+   "how": "open",
+   "pct": -1.293,
+   "order": 81.18
+  },
+  {
+   "symbol": "POWERGRID",
+   "at": "2026-12-07T15:15:00",
+   "entry": 264.15,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 266.7,
+   "how": "open",
+   "pct": 0.626,
+   "order": 60.62
+  },
+  {
+   "symbol": "RAINBOW",
+   "at": "2026-12-07T15:15:00",
+   "entry": 1332.2,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1304.1,
+   "how": "open",
+   "pct": -2.638,
+   "order": 63.46
+  },
+  {
+   "symbol": "SUPREMEIND",
+   "at": "2026-12-07T15:15:00",
+   "entry": 3141.0,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 2888.6,
+   "how": "open",
+   "pct": -8.541,
+   "order": 74.55
+  },
+  {
+   "symbol": "AAVAS",
+   "at": "2026-12-04T15:15:00",
+   "entry": 1068.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1092.8,
+   "how": "open",
+   "pct": 1.728,
+   "order": 68.05
+  },
+  {
+   "symbol": "SCHAEFFLER",
+   "at": "2026-12-02T15:15:00",
+   "entry": 3783.1,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 3708.9,
+   "how": "open",
+   "pct": -2.491,
+   "order": 63.61
+  },
+  {
+   "symbol": "HBLENGINE",
+   "at": "2026-12-01T15:15:00",
+   "entry": 752.6,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 740.25,
+   "how": "open",
+   "pct": -2.172,
+   "order": 68.425
+  },
+  {
+   "symbol": "HEXT",
+   "at": "2026-12-01T15:15:00",
+   "entry": 485.0,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 461.75,
+   "how": "open",
+   "pct": -5.312,
+   "order": 62.945
+  },
+  {
+   "symbol": "GILLETTE",
+   "at": "2026-11-26T15:15:00",
+   "entry": 7195.5,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 7353.0,
+   "how": "open",
+   "pct": 1.642,
+   "order": 67.845
+  },
+  {
+   "symbol": "CIEINDIA",
+   "at": "2026-11-20T15:15:00",
+   "entry": 368.75,
+   "sold": "2026-12-03T09:15:00",
+   "exit": 405.625,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.885
+  },
+  {
+   "symbol": "KAJARIACER",
+   "at": "2026-11-17T15:15:00",
+   "entry": 1169.9,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1121.9,
+   "how": "open",
+   "pct": -4.624,
+   "order": 73.835
+  },
+  {
+   "symbol": "NAVA",
+   "at": "2026-11-17T15:15:00",
+   "entry": 546.2,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 527.2,
+   "how": "open",
+   "pct": -4.002,
+   "order": 61.985
+  },
+  {
+   "symbol": "RAILTEL",
+   "at": "2026-11-17T15:15:00",
+   "entry": 246.4,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 231.03,
+   "how": "open",
+   "pct": -6.75,
+   "order": 64.34
+  },
+  {
+   "symbol": "RITES",
+   "at": "2026-11-16T15:15:00",
+   "entry": 191.95,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 179.25,
+   "how": "open",
+   "pct": -7.127,
+   "order": 54.825
+  },
+  {
+   "symbol": "USHAMART",
+   "at": "2026-11-16T15:15:00",
+   "entry": 471.4,
+   "sold": "2026-12-24T15:00:00",
+   "exit": 424.26,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 60.355
+  },
+  {
+   "symbol": "CARTRADE",
+   "at": "2026-11-12T15:15:00",
+   "entry": 2643.6,
+   "sold": "2026-12-24T09:45:00",
+   "exit": 2379.24,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 59.65
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2026-11-06T15:15:00",
+   "entry": 1092.1,
+   "sold": "2026-11-30T12:15:00",
+   "exit": 982.89,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 64.38
+  },
+  {
+   "symbol": "EXIDEIND",
+   "at": "2026-11-05T15:15:00",
+   "entry": 364.55,
+   "sold": "2026-11-19T09:15:00",
+   "exit": 401.005,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.785
+  },
+  {
+   "symbol": "IDBI",
+   "at": "2026-10-30T15:15:00",
+   "entry": 80.42,
+   "sold": "2026-12-22T09:15:00",
+   "exit": 72.378,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 77.315
+  },
+  {
+   "symbol": "LTTS",
+   "at": "2026-10-28T15:15:00",
+   "entry": 4090.5,
+   "sold": "2026-12-07T15:00:00",
+   "exit": 4499.55,
+   "how": "target",
+   "pct": 9.422,
+   "order": 62.92
+  },
+  {
+   "symbol": "SARDAEN",
+   "at": "2026-10-28T15:15:00",
+   "entry": 455.75,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 450.15,
+   "how": "open",
+   "pct": -1.761,
+   "order": 70.125
+  },
+  {
+   "symbol": "EXIDEIND",
+   "at": "2026-10-26T15:15:00",
+   "entry": 336.9,
+   "sold": "2026-11-04T13:15:00",
+   "exit": 370.59,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.93
+  },
+  {
+   "symbol": "TATACOMM",
+   "at": "2026-10-23T15:15:00",
+   "entry": 1655.8,
+   "sold": "2026-11-16T09:30:00",
+   "exit": 1821.38,
+   "how": "target",
+   "pct": 9.423,
+   "order": 69.635
+  },
+  {
+   "symbol": "CENTRALBK",
+   "at": "2026-10-22T15:15:00",
+   "entry": 30.01,
+   "sold": "2026-11-17T10:00:00",
+   "exit": 33.011,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.63
+  },
+  {
+   "symbol": "KPRMILL",
+   "at": "2026-10-22T15:15:00",
+   "entry": 1022.9,
+   "sold": "2026-10-30T09:15:00",
+   "exit": 1125.19,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.945
+  },
+  {
+   "symbol": "CLEAN",
+   "at": "2026-10-21T15:15:00",
+   "entry": 743.3,
+   "sold": "2026-11-02T09:15:00",
+   "exit": 668.97,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 62.775
+  },
+  {
+   "symbol": "HONAUT",
+   "at": "2026-10-21T15:15:00",
+   "entry": 31095.0,
+   "sold": "2026-12-23T09:15:00",
+   "exit": 27985.5,
+   "how": "stop",
+   "pct": -10.633,
+   "order": 66.14
+  },
+  {
+   "symbol": "LTFOODS",
+   "at": "2026-10-21T15:15:00",
+   "entry": 395.4,
+   "sold": "2026-11-12T09:30:00",
+   "exit": 434.94,
+   "how": "target",
+   "pct": 9.423,
+   "order": 68.06
+  },
+  {
+   "symbol": "NAVINFLUOR",
+   "at": "2026-10-19T15:15:00",
+   "entry": 8147.0,
+   "sold": "2026-11-06T14:45:00",
+   "exit": 8961.7,
+   "how": "target",
+   "pct": 9.52,
+   "order": 64.91
+  },
+  {
+   "symbol": "EXIDEIND",
+   "at": "2026-10-16T15:15:00",
+   "entry": 371.05,
+   "sold": "2026-10-23T09:15:00",
+   "exit": 333.945,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 71.4
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2026-10-15T15:15:00",
+   "entry": 1240.7,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 1204.0,
+   "how": "open",
+   "pct": -3.483,
+   "order": 69.16
+  },
+  {
+   "symbol": "TIMKEN",
+   "at": "2026-10-13T15:15:00",
+   "entry": 2929.5,
+   "sold": "2026-12-01T09:15:00",
+   "exit": 3222.45,
+   "how": "target",
+   "pct": 9.423,
+   "order": 63.125
+  },
+  {
+   "symbol": "ZFCVINDIA",
+   "at": "2026-10-13T15:15:00",
+   "entry": 2153.0,
+   "sold": "2026-11-12T09:15:00",
+   "exit": 2368.3,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.02
+  },
+  {
+   "symbol": "TATACOMM",
+   "at": "2026-10-12T15:15:00",
+   "entry": 1662.7,
+   "sold": "2026-10-15T14:15:00",
+   "exit": 1828.97,
+   "how": "target",
+   "pct": 9.423,
+   "order": 66.175
+  },
+  {
+   "symbol": "AIAENG",
+   "at": "2026-10-09T15:15:00",
+   "entry": 3735.0,
+   "sold": "2026-11-03T13:15:00",
+   "exit": 3361.5,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 67.255
+  },
+  {
+   "symbol": "RAILTEL",
+   "at": "2026-10-09T15:15:00",
+   "entry": 248.1,
+   "sold": "2026-10-26T09:15:00",
+   "exit": 223.29,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 69.43
+  },
+  {
+   "symbol": "ATUL",
+   "at": "2026-10-07T15:15:00",
+   "entry": 5999.5,
+   "sold": "2026-10-26T09:15:00",
+   "exit": 5399.55,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 76.455
+  },
+  {
+   "symbol": "AFFLE",
+   "at": "2026-10-06T15:15:00",
+   "entry": 1450.0,
+   "sold": "2026-10-23T12:45:00",
+   "exit": 1305.0,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 68.895
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2026-10-05T15:15:00",
+   "entry": 1095.5,
+   "sold": "2026-10-23T10:45:00",
+   "exit": 985.95,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 73.59
+  },
+  {
+   "symbol": "CREDITACC",
+   "at": "2026-10-01T15:15:00",
+   "entry": 1237.7,
+   "sold": "2026-10-22T09:15:00",
+   "exit": 1108.0,
+   "how": "stop",
+   "pct": -11.108,
+   "order": 68.815
+  },
+  {
+   "symbol": "CRISIL",
+   "at": "2026-10-01T15:15:00",
+   "entry": 4426.2,
+   "sold": "2026-11-26T09:15:00",
+   "exit": 3983.58,
+   "how": "stop",
+   "pct": -10.248,
+   "order": 80.375
+  },
+  {
+   "symbol": "ESCORTS",
+   "at": "2026-09-30T15:15:00",
+   "entry": 2717.0,
+   "sold": "2026-11-02T14:30:00",
+   "exit": 2445.3,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 75.48
+  },
+  {
+   "symbol": "RAINBOW",
+   "at": "2026-09-30T15:15:00",
+   "entry": 1315.0,
+   "sold": "2026-10-23T09:45:00",
+   "exit": 1183.5,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 64.015
+  },
+  {
+   "symbol": "SUNDARMFIN",
+   "at": "2026-09-29T15:15:00",
+   "entry": 4321.3,
+   "sold": "2026-10-26T09:15:00",
+   "exit": 3889.17,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 64.04
+  },
+  {
+   "symbol": "AADHARHFC",
+   "at": "2026-09-28T15:15:00",
+   "entry": 437.05,
+   "sold": "2026-12-21T09:15:00",
+   "exit": 393.345,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 76.635
+  },
+  {
+   "symbol": "AAVAS",
+   "at": "2026-09-24T15:15:00",
+   "entry": 1258.7,
+   "sold": "2026-10-23T09:15:00",
+   "exit": 1132.83,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 73.595
+  },
+  {
+   "symbol": "CESC",
+   "at": "2026-09-23T15:15:00",
+   "entry": 142.66,
+   "sold": "2026-10-08T15:00:00",
+   "exit": 128.394,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 69.905
+  },
+  {
+   "symbol": "EMAMILTD",
+   "at": "2026-09-23T15:15:00",
+   "entry": 391.65,
+   "sold": "2026-11-25T10:30:00",
+   "exit": 430.815,
+   "how": "target",
+   "pct": 10.697,
+   "order": 67.225
+  },
+  {
+   "symbol": "EIHOTEL",
+   "at": "2026-09-22T15:15:00",
+   "entry": 303.4,
+   "sold": "2026-11-20T14:00:00",
+   "exit": 333.74,
+   "how": "target",
+   "pct": 9.423,
+   "order": 75.945
+  },
+  {
+   "symbol": "ZFCVINDIA",
+   "at": "2026-09-21T15:15:00",
+   "entry": 2361.5,
+   "sold": "2026-10-08T13:30:00",
+   "exit": 2125.35,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 63.86
+  },
+  {
+   "symbol": "HBLENGINE",
+   "at": "2026-09-16T15:15:00",
+   "entry": 704.8,
+   "sold": "2026-09-22T10:00:00",
+   "exit": 775.28,
+   "how": "target",
+   "pct": 9.423,
+   "order": 81.69
+  },
+  {
+   "symbol": "SARDAEN",
+   "at": "2026-09-16T15:15:00",
+   "entry": 497.25,
+   "sold": "2026-10-23T10:00:00",
+   "exit": 447.525,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 73.155
+  },
+  {
+   "symbol": "SCHAEFFLER",
+   "at": "2026-09-16T15:15:00",
+   "entry": 3892.0,
+   "sold": "2026-10-22T10:00:00",
+   "exit": 3502.8,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 77.495
+  },
+  {
+   "symbol": "SUMICHEM",
+   "at": "2026-09-16T15:15:00",
+   "entry": 453.85,
+   "sold": "2026-10-01T14:00:00",
+   "exit": 408.465,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 76.085
+  },
+  {
+   "symbol": "IDBI",
+   "at": "2026-09-08T15:15:00",
+   "entry": 81.12,
+   "sold": "2026-10-14T09:15:00",
+   "exit": 89.232,
+   "how": "target",
+   "pct": 9.423,
+   "order": 66.585
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2026-09-04T15:15:00",
+   "entry": 1299.7,
+   "sold": "2026-10-12T14:15:00",
+   "exit": 1169.73,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 64.625
+  },
+  {
+   "symbol": "BAJAJHFL",
+   "at": "2026-09-02T15:15:00",
+   "entry": 82.82,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 78.52,
+   "how": "open",
+   "pct": -5.708,
+   "order": 72.03
+  },
+  {
+   "symbol": "JSL",
+   "at": "2026-09-02T15:15:00",
+   "entry": 737.05,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 693.35,
+   "how": "open",
+   "pct": -6.442,
+   "order": 65.25
+  },
+  {
+   "symbol": "INTELLECT",
+   "at": "2026-09-01T15:15:00",
+   "entry": 696.0,
+   "sold": "2026-09-28T09:30:00",
+   "exit": 626.4,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 62.735
+  },
+  {
+   "symbol": "SARDAEN",
+   "at": "2026-09-01T15:15:00",
+   "entry": 498.05,
+   "sold": "2026-09-09T12:45:00",
+   "exit": 547.855,
+   "how": "target",
+   "pct": 9.423,
+   "order": 70.61
+  },
+  {
+   "symbol": "CASTROLIND",
+   "at": "2026-08-31T15:15:00",
+   "entry": 184.58,
+   "sold": "2026-09-28T09:30:00",
+   "exit": 203.038,
+   "how": "target",
+   "pct": 9.423,
+   "order": 63.54
+  },
+  {
+   "symbol": "MSUMI",
+   "at": "2026-08-25T15:15:00",
+   "entry": 36.89,
+   "sold": "2026-10-01T13:30:00",
+   "exit": 33.201,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 55.455
+  },
+  {
+   "symbol": "CIEINDIA",
+   "at": "2026-08-21T15:15:00",
+   "entry": 400.95,
+   "sold": "2026-10-23T09:15:00",
+   "exit": 355.1,
+   "how": "stop",
+   "pct": -12.059,
+   "order": 67.105
+  },
+  {
+   "symbol": "APTUS",
+   "at": "2026-08-14T15:15:00",
+   "entry": 250.25,
+   "sold": "2026-10-01T12:45:00",
+   "exit": 225.225,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 83.23
+  },
+  {
+   "symbol": "GPIL",
+   "at": "2026-08-14T15:15:00",
+   "entry": 235.42,
+   "sold": "2026-10-01T13:30:00",
+   "exit": 211.878,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 56.91
+  },
+  {
+   "symbol": "HBLENGINE",
+   "at": "2026-08-13T15:15:00",
+   "entry": 693.25,
+   "sold": "2026-09-09T09:30:00",
+   "exit": 762.575,
+   "how": "target",
+   "pct": 9.423,
+   "order": 67.495
+  },
+  {
+   "symbol": "CANFINHOME",
+   "at": "2026-08-12T15:15:00",
+   "entry": 821.0,
+   "sold": "2026-09-25T09:30:00",
+   "exit": 738.9,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 79.625
+  },
+  {
+   "symbol": "HONAUT",
+   "at": "2026-08-10T15:15:00",
+   "entry": 38000.0,
+   "sold": "2026-09-09T15:00:00",
+   "exit": 34200.0,
+   "how": "stop",
+   "pct": -10.636,
+   "order": 55.175
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2026-08-10T15:15:00",
+   "entry": 1341.9,
+   "sold": "2026-09-01T11:00:00",
+   "exit": 1207.71,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 67.97
+  },
+  {
+   "symbol": "BERGEPAINT",
+   "at": "2026-08-07T15:15:00",
+   "entry": 530.45,
+   "sold": "2026-09-08T12:00:00",
+   "exit": 477.405,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 61.91
+  },
+  {
+   "symbol": "GESHIP",
+   "at": "2026-08-07T15:15:00",
+   "entry": 1342.8,
+   "sold": "2026-09-21T12:00:00",
+   "exit": 1477.08,
+   "how": "target",
+   "pct": 9.423,
+   "order": 60.95
+  },
+  {
+   "symbol": "CRISIL",
+   "at": "2026-07-31T15:15:00",
+   "entry": 4358.0,
+   "sold": "2026-08-28T09:30:00",
+   "exit": 4793.8,
+   "how": "target",
+   "pct": 9.422,
+   "order": 86.585
+  },
+  {
+   "symbol": "DABUR",
+   "at": "2026-07-30T15:15:00",
+   "entry": 425.3,
+   "sold": "2026-08-31T09:15:00",
+   "exit": 382.77,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 62.84
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "at": "2026-07-30T15:15:00",
+   "entry": 389.75,
+   "sold": "2026-09-01T11:15:00",
+   "exit": 428.725,
+   "how": "target",
+   "pct": 9.642,
+   "order": 77.835
+  },
+  {
+   "symbol": "ACE",
+   "at": "2026-07-29T15:15:00",
+   "entry": 1051.5,
+   "sold": "2026-08-18T09:45:00",
+   "exit": 1156.65,
+   "how": "target",
+   "pct": 9.422,
+   "order": 61.475
+  },
+  {
+   "symbol": "HDFCBANK",
+   "at": "2026-07-28T15:15:00",
+   "entry": 734.5,
+   "sold": "2026-11-11T09:15:00",
+   "exit": 810.1,
+   "how": "target",
+   "pct": 9.934,
+   "order": 66.44
+  },
+  {
+   "symbol": "AADHARHFC",
+   "at": "2026-07-27T15:15:00",
+   "entry": 502.15,
+   "sold": "2026-09-15T09:15:00",
+   "exit": 451.935,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 81.51
+  },
+  {
+   "symbol": "ICICIBANK",
+   "at": "2026-07-24T15:15:00",
+   "entry": 1431.4,
+   "sold": "2026-11-08T14:20:00",
+   "exit": 1574.54,
+   "how": "target",
+   "pct": 10.48,
+   "order": 59.9
+  },
+  {
+   "symbol": "AXISBANK",
+   "at": "2026-07-23T15:15:00",
+   "entry": 1222.7,
+   "sold": "2026-11-11T10:45:00",
+   "exit": 1344.97,
+   "how": "target",
+   "pct": 9.642,
+   "order": 58.805
+  },
+  {
+   "symbol": "SUNDARMFIN",
+   "at": "2026-07-23T15:15:00",
+   "entry": 4417.6,
+   "sold": "2026-08-03T15:15:00",
+   "exit": 4859.36,
+   "how": "target",
+   "pct": 9.422,
+   "order": 69.82
+  },
+  {
+   "symbol": "CAMS",
+   "at": "2026-07-17T15:15:00",
+   "entry": 751.1,
+   "sold": "2026-08-04T10:15:00",
+   "exit": 826.21,
+   "how": "target",
+   "pct": 9.423,
+   "order": 84.405
+  },
+  {
+   "symbol": "CLEAN",
+   "at": "2026-07-17T15:15:00",
+   "entry": 744.2,
+   "sold": "2026-08-10T13:00:00",
+   "exit": 818.62,
+   "how": "target",
+   "pct": 9.423,
+   "order": 69.685
+  },
+  {
+   "symbol": "JUBLFOOD",
+   "at": "2026-07-17T15:15:00",
+   "entry": 417.5,
+   "sold": "2026-08-03T10:15:00",
+   "exit": 459.25,
+   "how": "target",
+   "pct": 9.423,
+   "order": 75.315
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2026-07-15T15:15:00",
+   "entry": 5068.0,
+   "sold": "2026-07-29T09:45:00",
+   "exit": 5574.8,
+   "how": "target",
+   "pct": 9.777,
+   "order": 73.885
+  },
+  {
+   "symbol": "SUPREMEIND",
+   "at": "2026-07-15T15:15:00",
+   "entry": 3464.3,
+   "sold": "2026-11-06T09:30:00",
+   "exit": 3117.87,
+   "how": "stop",
+   "pct": -10.286,
+   "order": 53.915
+  },
+  {
+   "symbol": "BRITANNIA",
+   "at": "2026-07-13T15:15:00",
+   "entry": 5350.5,
+   "sold": "2026-09-29T09:45:00",
+   "exit": 4815.45,
+   "how": "stop",
+   "pct": -8.672,
+   "order": 71.91
+  },
+  {
+   "symbol": "ZFCVINDIA",
+   "at": "2026-07-13T15:15:00",
+   "entry": 2317.5,
+   "sold": "2026-08-04T14:45:00",
+   "exit": 2549.25,
+   "how": "target",
+   "pct": 9.423,
+   "order": 59.37
+  },
+  {
+   "symbol": "COALINDIA",
+   "at": "2026-07-09T15:15:00",
+   "entry": 418.6,
+   "sold": "2026-10-30T09:15:00",
+   "exit": 376.74,
+   "how": "stop",
+   "pct": -7.795,
+   "order": 61.41
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2026-07-08T15:15:00",
+   "entry": 4767.3,
+   "sold": "2026-07-14T09:15:00",
+   "exit": 5244.03,
+   "how": "target",
+   "pct": 9.422,
+   "order": 70.4
+  },
+  {
+   "symbol": "CESC",
+   "at": "2026-07-07T15:15:00",
+   "entry": 160.81,
+   "sold": "2026-09-01T09:15:00",
+   "exit": 144.729,
+   "how": "stop",
+   "pct": -6.906,
+   "order": 65.295
+  },
+  {
+   "symbol": "UNIONBANK",
+   "at": "2026-07-07T15:15:00",
+   "entry": 161.0,
+   "sold": "2026-07-15T12:15:00",
+   "exit": 177.1,
+   "how": "target",
+   "pct": 9.642,
+   "order": 62.95
+  },
+  {
+   "symbol": "ATUL",
+   "at": "2026-07-06T15:15:00",
+   "entry": 6457.0,
+   "sold": "2026-10-01T12:45:00",
+   "exit": 5811.3,
+   "how": "stop",
+   "pct": -10.168,
+   "order": 66.335
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2026-07-02T15:15:00",
+   "entry": 1199.3,
+   "sold": "2026-09-29T09:15:00",
+   "exit": 1079.37,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 63.855
+  },
+  {
+   "symbol": "MPHASIS",
+   "at": "2026-06-30T15:15:00",
+   "entry": 2103.6,
+   "sold": "2026-07-07T12:00:00",
+   "exit": 2313.96,
+   "how": "target",
+   "pct": 9.422,
+   "order": 61.94
+  },
+  {
+   "symbol": "ASTRAL",
+   "at": "2026-06-29T15:15:00",
+   "entry": 1367.9,
+   "sold": "2026-08-13T09:15:00",
+   "exit": 1504.69,
+   "how": "target",
+   "pct": 9.422,
+   "order": 63.28
+  },
+  {
+   "symbol": "INDHOTEL",
+   "at": "2026-06-29T15:15:00",
+   "entry": 707.5,
+   "sold": "2026-10-22T10:00:00",
+   "exit": 778.25,
+   "how": "target",
+   "pct": 9.423,
+   "order": 61.71
+  },
+  {
+   "symbol": "INDIAMART",
+   "at": "2026-06-29T15:15:00",
+   "entry": 1938.2,
+   "sold": "2026-07-28T13:15:00",
+   "exit": 1744.38,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 66.33
+  },
+  {
+   "symbol": "PAGEIND",
+   "at": "2026-06-29T15:15:00",
+   "entry": 40285.0,
+   "sold": "2026-08-19T09:15:00",
+   "exit": 36256.5,
+   "how": "stop",
+   "pct": -10.139,
+   "order": 63.465
+  },
+  {
+   "symbol": "PNB",
+   "at": "2026-06-29T15:15:00",
+   "entry": 106.96,
+   "sold": "2026-08-12T09:30:00",
+   "exit": 117.656,
+   "how": "target",
+   "pct": 9.642,
+   "order": 68.625
+  },
+  {
+   "symbol": "INDUSTOWER",
+   "at": "2026-06-25T15:15:00",
+   "entry": 380.2,
+   "sold": "2026-12-29T15:15:00",
+   "exit": 359.2,
+   "how": "open",
+   "pct": -2.361,
+   "order": 59.815
+  },
+  {
+   "symbol": "LTFOODS",
+   "at": "2026-06-25T15:15:00",
+   "entry": 385.0,
+   "sold": "2026-08-04T09:15:00",
+   "exit": 423.5,
+   "how": "target",
+   "pct": 9.423,
+   "order": 67.505
+  },
+  {
+   "symbol": "PETRONET",
+   "at": "2026-06-24T15:15:00",
+   "entry": 281.4,
+   "sold": "2026-11-05T09:15:00",
+   "exit": 312.9,
+   "how": "target",
+   "pct": 10.612,
+   "order": 68.67
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2026-06-23T15:15:00",
+   "entry": 4838.5,
+   "sold": "2026-06-29T11:15:00",
+   "exit": 4354.65,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 70.505
+  },
+  {
+   "symbol": "TECHM",
+   "at": "2026-06-23T15:15:00",
+   "entry": 688.8,
+   "sold": "2026-07-13T12:30:00",
+   "exit": 757.68,
+   "how": "target",
+   "pct": 12.254,
+   "order": 68.69
+  },
+  {
+   "symbol": "EXIDEIND",
+   "at": "2026-06-19T15:15:00",
+   "entry": 380.95,
+   "sold": "2026-07-02T10:30:00",
+   "exit": 419.045,
+   "how": "target",
+   "pct": 9.423,
+   "order": 69.405
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "at": "2026-06-19T15:15:00",
+   "entry": 4979.6,
+   "sold": "2026-08-04T09:15:00",
+   "exit": 5477.56,
+   "how": "target",
+   "pct": 10.926,
+   "order": 89.8
+  },
+  {
+   "symbol": "UCOBANK",
+   "at": "2026-06-18T15:15:00",
+   "entry": 28.04,
+   "sold": "2026-08-31T10:00:00",
+   "exit": 25.236,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 58.695
+  },
+  {
+   "symbol": "COLPAL",
+   "at": "2026-06-17T15:15:00",
+   "entry": 2032.8,
+   "sold": "2026-08-28T11:45:00",
+   "exit": 1829.52,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 64.48
+  },
+  {
+   "symbol": "HDFCAMC",
+   "at": "2026-06-17T15:15:00",
+   "entry": 2710.0,
+   "sold": "2026-09-08T09:15:00",
+   "exit": 2439.0,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 68.355
+  },
+  {
+   "symbol": "AFFLE",
+   "at": "2026-06-12T15:15:00",
+   "entry": 1447.1,
+   "sold": "2026-07-28T10:15:00",
+   "exit": 1591.81,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.23
+  },
+  {
+   "symbol": "DOMS",
+   "at": "2026-06-12T15:15:00",
+   "entry": 2290.7,
+   "sold": "2026-09-16T09:45:00",
+   "exit": 2061.63,
+   "how": "stop",
+   "pct": -10.473,
+   "order": 67.55
+  },
+  {
+   "symbol": "BHARTIHEXA",
+   "at": "2026-06-08T15:15:00",
+   "entry": 1460.3,
+   "sold": "2026-07-10T15:15:00",
+   "exit": 1606.33,
+   "how": "target",
+   "pct": 9.423,
+   "order": 85.29
+  },
+  {
+   "symbol": "GILLETTE",
+   "at": "2026-06-08T15:15:00",
+   "entry": 7625.0,
+   "sold": "2026-10-01T12:45:00",
+   "exit": 6862.5,
+   "how": "stop",
+   "pct": -9.846,
+   "order": 77.575
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "at": "2026-06-08T15:15:00",
+   "entry": 1547.7,
+   "sold": "2026-06-16T09:15:00",
+   "exit": 1702.47,
+   "how": "target",
+   "pct": 9.423,
+   "order": 61.575
+  },
+  {
+   "symbol": "ECLERX",
+   "at": "2026-06-05T15:15:00",
+   "entry": 1380.3,
+   "sold": "2026-07-06T11:15:00",
+   "exit": 1518.33,
+   "how": "target",
+   "pct": 9.423,
+   "order": 85.155
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2026-06-04T15:15:00",
+   "entry": 5117.5,
+   "sold": "2026-06-19T09:15:00",
+   "exit": 4605.75,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 66.77
+  },
+  {
+   "symbol": "CAMS",
+   "at": "2026-06-03T15:15:00",
+   "entry": 752.65,
+   "sold": "2026-06-18T10:15:00",
+   "exit": 827.915,
+   "how": "target",
+   "pct": 9.423,
+   "order": 73.83
+  },
+  {
+   "symbol": "TATACONSUM",
+   "at": "2026-06-03T15:15:00",
+   "entry": 1143.8,
+   "sold": "2026-08-31T09:30:00",
+   "exit": 1029.42,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 60.715
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "at": "2026-06-02T15:15:00",
+   "entry": 1484.7,
+   "sold": "2026-06-15T09:15:00",
+   "exit": 1633.17,
+   "how": "target",
+   "pct": 9.642,
+   "order": 61.17
+  },
+  {
+   "symbol": "BAJFINANCE",
+   "at": "2026-06-01T15:15:00",
+   "entry": 889.7,
+   "sold": "2026-06-24T11:00:00",
+   "exit": 978.67,
+   "how": "target",
+   "pct": 9.642,
+   "order": 67.49
+  },
+  {
+   "symbol": "DIVISLAB",
+   "at": "2026-06-01T15:15:00",
+   "entry": 6556.5,
+   "sold": "2026-07-15T09:15:00",
+   "exit": 7260.0,
+   "how": "target",
+   "pct": 10.37,
+   "order": 51.08
+  },
+  {
+   "symbol": "HAL",
+   "at": "2026-06-01T15:15:00",
+   "entry": 4263.1,
+   "sold": "2026-08-03T12:45:00",
+   "exit": 4689.41,
+   "how": "target",
+   "pct": 9.642,
+   "order": 76.17
+  },
+  {
+   "symbol": "IPCALAB",
+   "at": "2026-06-01T15:15:00",
+   "entry": 1494.2,
+   "sold": "2026-06-05T09:15:00",
+   "exit": 1643.62,
+   "how": "target",
+   "pct": 9.422,
+   "order": 56.785
+  },
+  {
+   "symbol": "SUMICHEM",
+   "at": "2026-06-01T15:15:00",
+   "entry": 482.05,
+   "sold": "2026-06-23T11:45:00",
+   "exit": 433.65,
+   "how": "stop",
+   "pct": -10.672,
+   "order": 64.845
+  },
+  {
+   "symbol": "SUNDARMFIN",
+   "at": "2026-05-27T15:15:00",
+   "entry": 4353.1,
+   "sold": "2026-07-07T15:00:00",
+   "exit": 4788.41,
+   "how": "target",
+   "pct": 9.972,
+   "order": 62.145
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2026-05-26T15:15:00",
+   "entry": 1085.1,
+   "sold": "2026-06-25T12:30:00",
+   "exit": 1193.61,
+   "how": "target",
+   "pct": 9.901,
+   "order": 81.79
+  },
+  {
+   "symbol": "MANKIND",
+   "at": "2026-05-26T15:15:00",
+   "entry": 2423.6,
+   "sold": "2026-11-09T09:15:00",
+   "exit": 2665.96,
+   "how": "target",
+   "pct": 9.423,
+   "order": 54.465
+  },
+  {
+   "symbol": "HUDCO",
+   "at": "2026-05-22T15:15:00",
+   "entry": 205.43,
+   "sold": "2026-08-20T15:15:00",
+   "exit": 184.887,
+   "how": "stop",
+   "pct": -9.295,
+   "order": 75.73
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "at": "2026-05-21T15:15:00",
+   "entry": 1765.0,
+   "sold": "2026-06-12T09:15:00",
+   "exit": 1941.5,
+   "how": "target",
+   "pct": 9.642,
+   "order": 76.295
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "at": "2026-05-21T15:15:00",
+   "entry": 3381.8,
+   "sold": "2026-07-06T11:00:00",
+   "exit": 3719.98,
+   "how": "target",
+   "pct": 9.642,
+   "order": 76.715
+  },
+  {
+   "symbol": "PNB",
+   "at": "2026-05-20T15:15:00",
+   "entry": 99.39,
+   "sold": "2026-06-15T09:15:00",
+   "exit": 109.329,
+   "how": "target",
+   "pct": 12.659,
+   "order": 73.935
+  },
+  {
+   "symbol": "OBEROIRLTY",
+   "at": "2026-05-19T15:15:00",
+   "entry": 1622.8,
+   "sold": "2026-07-01T09:15:00",
+   "exit": 1785.08,
+   "how": "target",
+   "pct": 9.423,
+   "order": 74.315
+  },
+  {
+   "symbol": "CAPLIPOINT",
+   "at": "2026-05-18T15:15:00",
+   "entry": 1989.5,
+   "sold": "2026-06-09T10:30:00",
+   "exit": 2188.45,
+   "how": "target",
+   "pct": 9.623,
+   "order": 62.59
+  },
+  {
+   "symbol": "SUPREMEIND",
+   "at": "2026-05-18T15:15:00",
+   "entry": 3499.0,
+   "sold": "2026-06-30T09:45:00",
+   "exit": 3149.1,
+   "how": "stop",
+   "pct": -9.918,
+   "order": 68.355
+  },
+  {
+   "symbol": "YESBANK",
+   "at": "2026-05-18T15:15:00",
+   "entry": 21.83,
+   "sold": "2026-06-16T09:30:00",
+   "exit": 24.013,
+   "how": "target",
+   "pct": 9.423,
+   "order": 70.28
+  },
+  {
+   "symbol": "RITES",
+   "at": "2026-05-14T15:15:00",
+   "entry": 213.27,
+   "sold": "2026-07-01T11:45:00",
+   "exit": 234.597,
+   "how": "target",
+   "pct": 9.423,
+   "order": 76.05
+  },
+  {
+   "symbol": "DABUR",
+   "at": "2026-05-13T15:15:00",
+   "entry": 463.6,
+   "sold": "2026-06-03T11:30:00",
+   "exit": 417.24,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 62.875
+  },
+  {
+   "symbol": "APTUS",
+   "at": "2026-05-12T15:15:00",
+   "entry": 272.8,
+   "sold": "2026-07-16T14:15:00",
+   "exit": 300.08,
+   "how": "target",
+   "pct": 10.338,
+   "order": 77.615
+  },
+  {
+   "symbol": "CGCL",
+   "at": "2026-05-12T15:15:00",
+   "entry": 186.39,
+   "sold": "2026-06-04T09:15:00",
+   "exit": 205.029,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.205
+  },
+  {
+   "symbol": "CONCOR",
+   "at": "2026-05-12T15:15:00",
+   "entry": 515.65,
+   "sold": "2026-05-29T15:00:00",
+   "exit": 464.085,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 60.015
+  },
+  {
+   "symbol": "IOB",
+   "at": "2026-05-12T15:15:00",
+   "entry": 33.68,
+   "sold": "2026-10-01T12:45:00",
+   "exit": 30.312,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 70.43
+  },
+  {
+   "symbol": "AADHARHFC",
+   "at": "2026-05-11T15:15:00",
+   "entry": 498.2,
+   "sold": "2026-07-03T10:45:00",
+   "exit": 548.02,
+   "how": "target",
+   "pct": 9.423,
+   "order": 81.265
+  },
+  {
+   "symbol": "ACE",
+   "at": "2026-05-11T15:15:00",
+   "entry": 920.8,
+   "sold": "2026-06-22T12:30:00",
+   "exit": 1012.88,
+   "how": "target",
+   "pct": 9.423,
+   "order": 77.35
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2026-05-11T15:15:00",
+   "entry": 1171.8,
+   "sold": "2026-05-18T09:15:00",
+   "exit": 1054.62,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 79.03
+  },
+  {
+   "symbol": "IEX",
+   "at": "2026-05-11T15:15:00",
+   "entry": 130.49,
+   "sold": "2026-06-11T09:15:00",
+   "exit": 117.441,
+   "how": "stop",
+   "pct": -9.101,
+   "order": 85.465
+  },
+  {
+   "symbol": "PIDILITIND",
+   "at": "2026-05-11T15:15:00",
+   "entry": 1436.8,
+   "sold": "2026-06-15T11:45:00",
+   "exit": 1580.48,
+   "how": "target",
+   "pct": 9.642,
+   "order": 89.605
+  },
+  {
+   "symbol": "RAINBOW",
+   "at": "2026-05-11T15:15:00",
+   "entry": 1296.1,
+   "sold": "2026-06-16T09:15:00",
+   "exit": 1430.0,
+   "how": "target",
+   "pct": 9.752,
+   "order": 58.15
+  },
+  {
+   "symbol": "EXIDEIND",
+   "at": "2026-05-08T15:15:00",
+   "entry": 362.7,
+   "sold": "2026-06-02T12:45:00",
+   "exit": 398.97,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.665
+  },
+  {
+   "symbol": "UNITDSPR",
+   "at": "2026-05-06T15:15:00",
+   "entry": 1290.5,
+   "sold": "2026-07-06T10:15:00",
+   "exit": 1419.55,
+   "how": "target",
+   "pct": 9.423,
+   "order": 68.065
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "at": "2026-05-04T15:15:00",
+   "entry": 1868.7,
+   "sold": "2026-08-13T11:45:00",
+   "exit": 2055.57,
+   "how": "target",
+   "pct": 9.423,
+   "order": 56.96
+  },
+  {
+   "symbol": "BANKINDIA",
+   "at": "2026-05-04T15:15:00",
+   "entry": 134.26,
+   "sold": "2026-06-09T15:00:00",
+   "exit": 147.686,
+   "how": "target",
+   "pct": 12.881,
+   "order": 62.745
+  },
+  {
+   "symbol": "HINDUNILVR",
+   "at": "2026-05-04T15:15:00",
+   "entry": 2311.9,
+   "sold": "2026-06-01T15:00:00",
+   "exit": 2080.71,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 64.61
+  },
+  {
+   "symbol": "HONAUT",
+   "at": "2026-04-29T15:15:00",
+   "entry": 31570.0,
+   "sold": "2026-05-12T15:15:00",
+   "exit": 28413.0,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 55.665
+  },
+  {
+   "symbol": "CGCL",
+   "at": "2026-04-28T15:15:00",
+   "entry": 185.29,
+   "sold": "2026-05-06T10:00:00",
+   "exit": 203.819,
+   "how": "target",
+   "pct": 9.423,
+   "order": 78.705
+  },
+  {
+   "symbol": "TECHM",
+   "at": "2026-04-28T15:15:00",
+   "entry": 686.1,
+   "sold": "2026-06-01T11:30:00",
+   "exit": 754.71,
+   "how": "target",
+   "pct": 9.642,
+   "order": 69.18
+  },
+  {
+   "symbol": "HAL",
+   "at": "2026-04-24T15:15:00",
+   "entry": 4265.1,
+   "sold": "2026-05-07T09:45:00",
+   "exit": 4691.61,
+   "how": "target",
+   "pct": 9.642,
+   "order": 62.905
+  },
+  {
+   "symbol": "HDFCAMC",
+   "at": "2026-04-24T15:15:00",
+   "entry": 2675.1,
+   "sold": "2026-06-11T11:00:00",
+   "exit": 2407.59,
+   "how": "stop",
+   "pct": -8.345,
+   "order": 68.74
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "at": "2026-04-24T15:15:00",
+   "entry": 927.1,
+   "sold": "2026-05-19T14:00:00",
+   "exit": 1019.81,
+   "how": "target",
+   "pct": 9.642,
+   "order": 64.305
+  },
+  {
+   "symbol": "ESCORTS",
+   "at": "2026-04-23T15:15:00",
+   "entry": 3303.8,
+   "sold": "2026-05-11T10:30:00",
+   "exit": 2973.42,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 61.96
+  },
+  {
+   "symbol": "INDUSTOWER",
+   "at": "2026-04-23T15:15:00",
+   "entry": 390.2,
+   "sold": "2026-05-29T11:45:00",
+   "exit": 429.22,
+   "how": "target",
+   "pct": 9.423,
+   "order": 57.51
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2026-04-22T15:15:00",
+   "entry": 5073.2,
+   "sold": "2026-06-02T10:30:00",
+   "exit": 5580.52,
+   "how": "target",
+   "pct": 9.422,
+   "order": 63.2
+  },
+  {
+   "symbol": "TATACOMM",
+   "at": "2026-04-20T15:15:00",
+   "entry": 1515.4,
+   "sold": "2026-05-14T15:15:00",
+   "exit": 1666.94,
+   "how": "target",
+   "pct": 9.422,
+   "order": 57.66
+  },
+  {
+   "symbol": "PETRONET",
+   "at": "2026-04-13T15:15:00",
+   "entry": 258.7,
+   "sold": "2026-06-16T13:15:00",
+   "exit": 284.57,
+   "how": "target",
+   "pct": 10.581,
+   "order": 74.64
+  },
+  {
+   "symbol": "SUNDARMFIN",
+   "at": "2026-04-10T15:15:00",
+   "entry": 4945.0,
+   "sold": "2026-05-20T10:30:00",
+   "exit": 4450.5,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 64.905
+  },
+  {
+   "symbol": "EIHOTEL",
+   "at": "2026-04-09T15:15:00",
+   "entry": 309.0,
+   "sold": "2026-04-21T12:15:00",
+   "exit": 339.9,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.665
+  },
+  {
+   "symbol": "PNB",
+   "at": "2026-04-09T15:15:00",
+   "entry": 106.45,
+   "sold": "2026-05-18T10:30:00",
+   "exit": 95.805,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 66.105
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "at": "2026-04-09T15:15:00",
+   "entry": 863.75,
+   "sold": "2026-04-21T09:15:00",
+   "exit": 950.125,
+   "how": "target",
+   "pct": 9.423,
+   "order": 77.49
+  },
+  {
+   "symbol": "DIVISLAB",
+   "at": "2026-04-08T15:15:00",
+   "entry": 5883.5,
+   "sold": "2026-04-27T09:45:00",
+   "exit": 6471.85,
+   "how": "target",
+   "pct": 9.641,
+   "order": 68.225
+  },
+  {
+   "symbol": "DRREDDY",
+   "at": "2026-04-07T15:15:00",
+   "entry": 1195.4,
+   "sold": "2026-04-23T12:45:00",
+   "exit": 1314.94,
+   "how": "target",
+   "pct": 9.642,
+   "order": 72.75
+  },
+  {
+   "symbol": "BSOFT",
+   "at": "2026-04-06T15:15:00",
+   "entry": 364.7,
+   "sold": "2026-05-13T09:15:00",
+   "exit": 328.23,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 67.05
+  },
+  {
+   "symbol": "CENTRALBK",
+   "at": "2026-04-06T15:15:00",
+   "entry": 34.02,
+   "sold": "2026-05-27T09:30:00",
+   "exit": 30.618,
+   "how": "stop",
+   "pct": -8.87,
+   "order": 67.715
+  },
+  {
+   "symbol": "SOLARINDS",
+   "at": "2026-04-06T15:15:00",
+   "entry": 13330.0,
+   "sold": "2026-04-15T09:15:00",
+   "exit": 14792.0,
+   "how": "target",
+   "pct": 10.607,
+   "order": 70.685
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "at": "2026-04-06T15:15:00",
+   "entry": 866.5,
+   "sold": "2026-04-23T10:00:00",
+   "exit": 953.15,
+   "how": "target",
+   "pct": 9.642,
+   "order": 82.835
+  },
+  {
+   "symbol": "CASTROLIND",
+   "at": "2026-04-02T15:15:00",
+   "entry": 172.2,
+   "sold": "2026-08-12T12:00:00",
+   "exit": 189.42,
+   "how": "target",
+   "pct": 13.047,
+   "order": 77.805
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "at": "2026-04-02T15:15:00",
+   "entry": 1698.9,
+   "sold": "2026-05-11T10:00:00",
+   "exit": 1868.79,
+   "how": "target",
+   "pct": 9.642,
+   "order": 80.42
+  },
+  {
+   "symbol": "BANKINDIA",
+   "at": "2026-03-30T15:15:00",
+   "entry": 132.68,
+   "sold": "2026-04-16T09:15:00",
+   "exit": 145.948,
+   "how": "target",
+   "pct": 9.423,
+   "order": 60.365
+  },
+  {
+   "symbol": "SCHAEFFLER",
+   "at": "2026-03-30T15:15:00",
+   "entry": 3849.5,
+   "sold": "2026-04-22T09:15:00",
+   "exit": 4234.45,
+   "how": "target",
+   "pct": 9.422,
+   "order": 76.585
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "at": "2026-03-30T15:15:00",
+   "entry": 3369.2,
+   "sold": "2026-04-08T09:45:00",
+   "exit": 3706.12,
+   "how": "target",
+   "pct": 9.642,
+   "order": 63.9
+  },
+  {
+   "symbol": "USHAMART",
+   "at": "2026-03-30T15:15:00",
+   "entry": 392.3,
+   "sold": "2026-04-09T09:15:00",
+   "exit": 431.53,
+   "how": "target",
+   "pct": 9.423,
+   "order": 59.49
+  },
+  {
+   "symbol": "DOMS",
+   "at": "2026-03-25T15:15:00",
+   "entry": 2334.3,
+   "sold": "2026-06-05T13:00:00",
+   "exit": 2100.87,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 59.28
+  },
+  {
+   "symbol": "ZENSARTECH",
+   "at": "2026-03-24T15:15:00",
+   "entry": 532.25,
+   "sold": "2026-04-17T11:45:00",
+   "exit": 585.475,
+   "how": "target",
+   "pct": 9.423,
+   "order": 73.73
+  },
+  {
+   "symbol": "MARUTI",
+   "at": "2026-03-23T15:15:00",
+   "entry": 12349.0,
+   "sold": "2026-04-08T09:45:00",
+   "exit": 13583.9,
+   "how": "target",
+   "pct": 9.642,
+   "order": 62.075
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "at": "2026-03-23T15:15:00",
+   "entry": 749.6,
+   "sold": "2026-04-08T09:15:00",
+   "exit": 834.9,
+   "how": "target",
+   "pct": 10.796,
+   "order": 73.38
+  },
+  {
+   "symbol": "TECHM",
+   "at": "2026-03-23T15:15:00",
+   "entry": 674.8,
+   "sold": "2026-04-20T11:15:00",
+   "exit": 742.28,
+   "how": "target",
+   "pct": 9.642,
+   "order": 65.365
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2026-03-23T15:15:00",
+   "entry": 1361.5,
+   "sold": "2026-04-15T09:15:00",
+   "exit": 1497.65,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.985
+  },
+  {
+   "symbol": "CAPLIPOINT",
+   "at": "2026-03-19T15:15:00",
+   "entry": 1620.1,
+   "sold": "2026-04-17T10:00:00",
+   "exit": 1782.11,
+   "how": "target",
+   "pct": 9.422,
+   "order": 72.65
+  },
+  {
+   "symbol": "MEDANTA",
+   "at": "2026-03-19T15:15:00",
+   "entry": 1014.1,
+   "sold": "2026-04-23T09:15:00",
+   "exit": 1115.51,
+   "how": "target",
+   "pct": 9.423,
+   "order": 62.6
+  },
+  {
+   "symbol": "UNITDSPR",
+   "at": "2026-03-19T15:15:00",
+   "entry": 1285.2,
+   "sold": "2026-04-27T11:00:00",
+   "exit": 1413.72,
+   "how": "target",
+   "pct": 9.423,
+   "order": 74.83
+  },
+  {
+   "symbol": "SOLARINDS",
+   "at": "2026-03-18T15:15:00",
+   "entry": 13710.0,
+   "sold": "2026-03-23T11:00:00",
+   "exit": 12339.0,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 67.33
+  },
+  {
+   "symbol": "SUNDARMFIN",
+   "at": "2026-03-18T15:15:00",
+   "entry": 4998.5,
+   "sold": "2026-03-30T09:15:00",
+   "exit": 4498.65,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 71.6
+  },
+  {
+   "symbol": "AXISBANK",
+   "at": "2026-03-17T15:15:00",
+   "entry": 1231.7,
+   "sold": "2026-04-10T10:15:00",
+   "exit": 1354.87,
+   "how": "target",
+   "pct": 9.642,
+   "order": 69.26
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "at": "2026-03-17T15:15:00",
+   "entry": 5351.5,
+   "sold": "2026-06-01T11:45:00",
+   "exit": 4816.35,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 75.715
+  },
+  {
+   "symbol": "PETRONET",
+   "at": "2026-03-17T15:15:00",
+   "entry": 281.55,
+   "sold": "2026-03-20T12:15:00",
+   "exit": 253.395,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 68.245
+  },
+  {
+   "symbol": "TRITURBINE",
+   "at": "2026-03-17T15:15:00",
+   "entry": 465.75,
+   "sold": "2026-04-17T13:15:00",
+   "exit": 512.325,
+   "how": "target",
+   "pct": 9.423,
+   "order": 74.96
+  },
+  {
+   "symbol": "ELGIEQUIP",
+   "at": "2026-03-16T15:15:00",
+   "entry": 469.2,
+   "sold": "2026-04-10T10:00:00",
+   "exit": 516.12,
+   "how": "target",
+   "pct": 9.423,
+   "order": 70.93
+  },
+  {
+   "symbol": "BAJFINANCE",
+   "at": "2026-03-13T15:15:00",
+   "entry": 855.05,
+   "sold": "2026-04-21T12:15:00",
+   "exit": 940.555,
+   "how": "target",
+   "pct": 9.642,
+   "order": 61.065
+  },
+  {
+   "symbol": "BRITANNIA",
+   "at": "2026-03-13T15:15:00",
+   "entry": 5810.5,
+   "sold": "2026-05-29T15:00:00",
+   "exit": 5229.45,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 66.065
+  },
+  {
+   "symbol": "CGPOWER",
+   "at": "2026-03-13T15:15:00",
+   "entry": 710.4,
+   "sold": "2026-04-20T10:00:00",
+   "exit": 781.44,
+   "how": "target",
+   "pct": 9.642,
+   "order": 60.225
+  },
+  {
+   "symbol": "CHAMBLFERT",
+   "at": "2026-03-13T15:15:00",
+   "entry": 415.3,
+   "sold": "2026-04-06T09:15:00",
+   "exit": 457.0,
+   "how": "target",
+   "pct": 9.463,
+   "order": 66.105
+  },
+  {
+   "symbol": "GLAXO",
+   "at": "2026-03-13T15:15:00",
+   "entry": 2376.5,
+   "sold": "2026-06-11T11:00:00",
+   "exit": 2138.85,
+   "how": "stop",
+   "pct": -8.237,
+   "order": 65.185
+  },
+  {
+   "symbol": "SCHAEFFLER",
+   "at": "2026-03-13T15:15:00",
+   "entry": 3833.1,
+   "sold": "2026-03-20T15:15:00",
+   "exit": 4216.41,
+   "how": "target",
+   "pct": 9.423,
+   "order": 76.935
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "at": "2026-03-12T15:15:00",
+   "entry": 1392.8,
+   "sold": "2026-04-16T09:45:00",
+   "exit": 1532.08,
+   "how": "target",
+   "pct": 9.642,
+   "order": 69.51
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "at": "2026-03-12T15:15:00",
+   "entry": 1565.0,
+   "sold": "2026-04-08T09:15:00",
+   "exit": 1721.5,
+   "how": "target",
+   "pct": 9.642,
+   "order": 70.655
+  },
+  {
+   "symbol": "HINDUNILVR",
+   "at": "2026-03-12T15:15:00",
+   "entry": 2140.1,
+   "sold": "2026-04-22T10:00:00",
+   "exit": 2354.11,
+   "how": "target",
+   "pct": 9.642,
+   "order": 68.66
+  },
+  {
+   "symbol": "JSL",
+   "at": "2026-03-12T15:15:00",
+   "entry": 747.35,
+   "sold": "2026-06-02T10:15:00",
+   "exit": 672.615,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 68.78
+  },
+  {
+   "symbol": "TATACONSUM",
+   "at": "2026-03-12T15:15:00",
+   "entry": 1057.9,
+   "sold": "2026-04-22T09:45:00",
+   "exit": 1163.69,
+   "how": "target",
+   "pct": 9.642,
+   "order": 61.125
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "at": "2026-03-11T15:15:00",
+   "entry": 9326.0,
+   "sold": "2026-05-04T09:15:00",
+   "exit": 10258.6,
+   "how": "target",
+   "pct": 9.641,
+   "order": 69.535
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "at": "2026-03-10T15:15:00",
+   "entry": 392.0,
+   "sold": "2026-03-30T09:15:00",
+   "exit": 352.8,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 66.135
+  },
+  {
+   "symbol": "PNB",
+   "at": "2026-03-10T15:15:00",
+   "entry": 114.04,
+   "sold": "2026-03-23T14:30:00",
+   "exit": 102.636,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 65.125
+  },
+  {
+   "symbol": "CENTRALBK",
+   "at": "2026-03-09T15:15:00",
+   "entry": 35.79,
+   "sold": "2026-03-30T09:15:00",
+   "exit": 32.211,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 72.565
+  },
+  {
+   "symbol": "CESC",
+   "at": "2026-03-06T15:15:00",
+   "entry": 148.04,
+   "sold": "2026-04-16T14:30:00",
+   "exit": 162.844,
+   "how": "target",
+   "pct": 9.423,
+   "order": 76.605
+  },
+  {
+   "symbol": "NAM-INDIA",
+   "at": "2026-03-05T15:15:00",
+   "entry": 857.6,
+   "sold": "2026-04-10T12:15:00",
+   "exit": 943.36,
+   "how": "target",
+   "pct": 9.423,
+   "order": 76.15
+  },
+  {
+   "symbol": "CDSL",
+   "at": "2026-03-04T15:15:00",
+   "entry": 1209.0,
+   "sold": "2026-04-15T09:15:00",
+   "exit": 1329.9,
+   "how": "target",
+   "pct": 9.423,
+   "order": 74.2
+  },
+  {
+   "symbol": "CGCL",
+   "at": "2026-03-04T15:15:00",
+   "entry": 152.41,
+   "sold": "2026-03-10T10:15:00",
+   "exit": 167.651,
+   "how": "target",
+   "pct": 9.423,
+   "order": 81.19
+  },
+  {
+   "symbol": "TATACOMM",
+   "at": "2026-03-04T15:15:00",
+   "entry": 1479.7,
+   "sold": "2026-04-02T09:30:00",
+   "exit": 1331.73,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 65.335
+  },
+  {
+   "symbol": "KPRMILL",
+   "at": "2026-03-02T15:15:00",
+   "entry": 866.9,
+   "sold": "2026-05-04T09:15:00",
+   "exit": 953.59,
+   "how": "target",
+   "pct": 9.423,
+   "order": 70.28
+  },
+  {
+   "symbol": "OFSS",
+   "at": "2026-03-02T15:15:00",
+   "entry": 6654.0,
+   "sold": "2026-04-15T12:30:00",
+   "exit": 7319.4,
+   "how": "target",
+   "pct": 9.423,
+   "order": 68.135
+  },
+  {
+   "symbol": "BHARTIARTL",
+   "at": "2026-02-27T15:15:00",
+   "entry": 1880.2,
+   "sold": "2026-11-03T13:15:00",
+   "exit": 2068.22,
+   "how": "target",
+   "pct": 10.918,
+   "order": 82.485
+  },
+  {
+   "symbol": "JSWINFRA",
+   "at": "2026-02-27T15:15:00",
+   "entry": 255.05,
+   "sold": "2026-04-21T09:45:00",
+   "exit": 280.555,
+   "how": "target",
+   "pct": 9.423,
+   "order": 68.6
+  },
+  {
+   "symbol": "RITES",
+   "at": "2026-02-27T15:15:00",
+   "entry": 213.82,
+   "sold": "2026-03-16T09:15:00",
+   "exit": 192.438,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 74.165
+  },
+  {
+   "symbol": "WHIRLPOOL",
+   "at": "2026-02-26T15:15:00",
+   "entry": 903.3,
+   "sold": "2026-03-16T10:30:00",
+   "exit": 812.8,
+   "how": "stop",
+   "pct": -10.65,
+   "order": 73.465
+  },
+  {
+   "symbol": "MEDANTA",
+   "at": "2026-02-25T15:15:00",
+   "entry": 1151.3,
+   "sold": "2026-03-16T15:15:00",
+   "exit": 1036.17,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 55.165
+  },
+  {
+   "symbol": "BSOFT",
+   "at": "2026-02-24T15:15:00",
+   "entry": 365.0,
+   "sold": "2026-03-30T09:15:00",
+   "exit": 328.5,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 67.26
+  },
+  {
+   "symbol": "CIPLA",
+   "at": "2026-02-24T15:15:00",
+   "entry": 1325.1,
+   "sold": "2026-04-02T09:15:00",
+   "exit": 1190.0,
+   "how": "stop",
+   "pct": -10.557,
+   "order": 60.315
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "at": "2026-02-20T15:15:00",
+   "entry": 1760.0,
+   "sold": "2026-03-09T13:45:00",
+   "exit": 1584.0,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 62.595
+  },
+  {
+   "symbol": "HDFCAMC",
+   "at": "2026-02-20T15:15:00",
+   "entry": 2661.2,
+   "sold": "2026-03-09T09:15:00",
+   "exit": 2395.08,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 74.665
+  },
+  {
+   "symbol": "LTM",
+   "at": "2026-02-18T15:15:00",
+   "entry": 5053.0,
+   "sold": "2026-02-24T12:00:00",
+   "exit": 4547.7,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 68.83
+  },
+  {
+   "symbol": "JSL",
+   "at": "2026-02-17T15:15:00",
+   "entry": 740.05,
+   "sold": "2026-02-24T09:15:00",
+   "exit": 814.055,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.835
+  },
+  {
+   "symbol": "BHARTIHEXA",
+   "at": "2026-02-16T15:15:00",
+   "entry": 1683.6,
+   "sold": "2026-03-12T09:15:00",
+   "exit": 1513.2,
+   "how": "stop",
+   "pct": -10.752,
+   "order": 82.67
+  },
+  {
+   "symbol": "HONAUT",
+   "at": "2026-02-16T15:15:00",
+   "entry": 31190.0,
+   "sold": "2026-03-23T09:15:00",
+   "exit": 28071.0,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 70.56
+  },
+  {
+   "symbol": "PFC",
+   "at": "2026-02-13T15:15:00",
+   "entry": 400.3,
+   "sold": "2026-04-15T09:15:00",
+   "exit": 440.33,
+   "how": "target",
+   "pct": 11.452,
+   "order": 60.985
+  },
+  {
+   "symbol": "VBL",
+   "at": "2026-02-13T15:15:00",
+   "entry": 449.05,
+   "sold": "2026-03-13T13:15:00",
+   "exit": 404.145,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 66.56
+  },
+  {
+   "symbol": "HAVELLS",
+   "at": "2026-02-12T15:15:00",
+   "entry": 1398.9,
+   "sold": "2026-03-23T09:15:00",
+   "exit": 1259.01,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 58.84
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2026-02-12T15:15:00",
+   "entry": 1186.4,
+   "sold": "2026-03-02T09:15:00",
+   "exit": 1031.0,
+   "how": "stop",
+   "pct": -13.713,
+   "order": 63.54
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2026-02-12T15:15:00",
+   "entry": 5455.0,
+   "sold": "2026-02-24T09:15:00",
+   "exit": 4875.0,
+   "how": "stop",
+   "pct": -11.261,
+   "order": 62.465
+  },
+  {
+   "symbol": "TECHM",
+   "at": "2026-02-12T15:15:00",
+   "entry": 746.8,
+   "sold": "2026-02-24T11:00:00",
+   "exit": 672.12,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 61.76
+  },
+  {
+   "symbol": "RAINBOW",
+   "at": "2026-02-11T15:15:00",
+   "entry": 1220.0,
+   "sold": "2026-03-19T15:15:00",
+   "exit": 1098.0,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 59.375
+  },
+  {
+   "symbol": "TRITURBINE",
+   "at": "2026-02-10T15:15:00",
+   "entry": 499.95,
+   "sold": "2026-03-16T09:15:00",
+   "exit": 449.955,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 56.4
+  },
+  {
+   "symbol": "LTM",
+   "at": "2026-02-06T15:15:00",
+   "entry": 5564.5,
+   "sold": "2026-02-13T09:15:00",
+   "exit": 5004.0,
+   "how": "stop",
+   "pct": -10.436,
+   "order": 66.485
+  },
+  {
+   "symbol": "LODHA",
+   "at": "2026-02-05T15:15:00",
+   "entry": 1050.05,
+   "sold": "2026-03-04T09:15:00",
+   "exit": 945.045,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 74.65
+  },
+  {
+   "symbol": "WIPRO",
+   "at": "2026-02-05T15:15:00",
+   "entry": 233.34,
+   "sold": "2026-02-13T09:15:00",
+   "exit": 210.006,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 79.52
+  },
+  {
+   "symbol": "ADANIENSOL",
+   "at": "2026-02-04T15:15:00",
+   "entry": 988.0,
+   "sold": "2026-04-10T09:15:00",
+   "exit": 1086.8,
+   "how": "target",
+   "pct": 9.642,
+   "order": 51.57
+  },
+  {
+   "symbol": "CAMS",
+   "at": "2026-02-04T15:15:00",
+   "entry": 735.65,
+   "sold": "2026-03-02T09:15:00",
+   "exit": 653.6,
+   "how": "stop",
+   "pct": -11.779,
+   "order": 68.98
+  },
+  {
+   "symbol": "CONCOR",
+   "at": "2026-02-04T15:15:00",
+   "entry": 527.45,
+   "sold": "2026-03-04T09:15:00",
+   "exit": 472.0,
+   "how": "stop",
+   "pct": -10.498,
+   "order": 72.3
+  },
+  {
+   "symbol": "ESCORTS",
+   "at": "2026-02-04T15:15:00",
+   "entry": 3602.8,
+   "sold": "2026-03-04T12:30:00",
+   "exit": 3242.52,
+   "how": "stop",
+   "pct": -10.133,
+   "order": 73.28
+  },
+  {
+   "symbol": "HAL",
+   "at": "2026-02-04T15:15:00",
+   "entry": 4221.1,
+   "sold": "2026-03-19T15:00:00",
+   "exit": 3798.99,
+   "how": "stop",
+   "pct": -9.534,
+   "order": 59.265
+  },
+  {
+   "symbol": "TCS",
+   "at": "2026-02-04T15:15:00",
+   "entry": 2998.9,
+   "sold": "2026-02-13T09:15:00",
+   "exit": 2585.0,
+   "how": "stop",
+   "pct": -14.154,
+   "order": 71.285
+  },
+  {
+   "symbol": "NAM-INDIA",
+   "at": "2026-02-01T15:15:00",
+   "entry": 866.25,
+   "sold": "2026-02-03T09:15:00",
+   "exit": 1009.0,
+   "how": "target",
+   "pct": 15.876,
+   "order": 59.085
+  },
+  {
+   "symbol": "TRITURBINE",
+   "at": "2026-02-01T15:15:00",
+   "entry": 500.0,
+   "sold": "2026-02-03T09:15:00",
+   "exit": 550.0,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.68
+  },
+  {
+   "symbol": "APTUS",
+   "at": "2026-01-30T15:15:00",
+   "entry": 275.0,
+   "sold": "2026-02-13T09:15:00",
+   "exit": 247.5,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 71.725
+  },
+  {
+   "symbol": "KPRMILL",
+   "at": "2026-01-30T15:15:00",
+   "entry": 870.05,
+   "sold": "2026-02-03T09:15:00",
+   "exit": 1030.8,
+   "how": "target",
+   "pct": 17.864,
+   "order": 70.245
+  },
+  {
+   "symbol": "PFC",
+   "at": "2026-01-30T15:15:00",
+   "entry": 379.45,
+   "sold": "2026-02-05T09:15:00",
+   "exit": 417.395,
+   "how": "target",
+   "pct": 9.642,
+   "order": 61.37
+  },
+  {
+   "symbol": "TIMKEN",
+   "at": "2026-01-30T15:15:00",
+   "entry": 2934.7,
+   "sold": "2026-02-03T09:15:00",
+   "exit": 3228.17,
+   "how": "target",
+   "pct": 9.423,
+   "order": 67.165
+  },
+  {
+   "symbol": "LEMONTREE",
+   "at": "2026-01-29T15:15:00",
+   "entry": 124.55,
+   "sold": "2026-03-02T09:15:00",
+   "exit": 109.25,
+   "how": "stop",
+   "pct": -12.903,
+   "order": 74.865
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "at": "2026-01-28T15:15:00",
+   "entry": 1381.4,
+   "sold": "2026-02-03T09:15:00",
+   "exit": 1519.54,
+   "how": "target",
+   "pct": 9.642,
+   "order": 72.45
+  },
+  {
+   "symbol": "NAUKRI",
+   "at": "2026-01-28T15:15:00",
+   "entry": 1298.2,
+   "sold": "2026-02-04T11:15:00",
+   "exit": 1168.38,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 73.885
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "at": "2026-01-23T15:15:00",
+   "entry": 1630.6,
+   "sold": "2026-03-05T14:45:00",
+   "exit": 1793.66,
+   "how": "target",
+   "pct": 10.316,
+   "order": 83.25
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "at": "2026-01-22T15:15:00",
+   "entry": 861.5,
+   "sold": "2026-03-04T15:15:00",
+   "exit": 775.35,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 62.035
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "at": "2026-01-20T15:15:00",
+   "entry": 1374.5,
+   "sold": "2026-05-04T10:15:00",
+   "exit": 1511.95,
+   "how": "target",
+   "pct": 9.677,
+   "order": 76.67
+  },
+  {
+   "symbol": "VIJAYA",
+   "at": "2026-01-20T15:15:00",
+   "entry": 963.2,
+   "sold": "2026-03-27T13:00:00",
+   "exit": 866.88,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 66.56
+  },
+  {
+   "symbol": "IEX",
+   "at": "2026-01-19T15:15:00",
+   "entry": 137.0,
+   "sold": "2026-02-01T12:30:00",
+   "exit": 123.3,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 71.19
+  },
+  {
+   "symbol": "IOB",
+   "at": "2026-01-16T15:15:00",
+   "entry": 36.06,
+   "sold": "2026-03-16T09:15:00",
+   "exit": 32.454,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 59.195
+  },
+  {
+   "symbol": "CESC",
+   "at": "2026-01-14T15:15:00",
+   "entry": 151.23,
+   "sold": "2026-01-23T13:30:00",
+   "exit": 136.107,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 76.57
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2026-01-14T15:15:00",
+   "entry": 1083.0,
+   "sold": "2026-01-27T10:00:00",
+   "exit": 1191.3,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.635
+  },
+  {
+   "symbol": "KPRMILL",
+   "at": "2026-01-14T15:15:00",
+   "entry": 858.2,
+   "sold": "2026-01-28T09:15:00",
+   "exit": 944.02,
+   "how": "target",
+   "pct": 9.423,
+   "order": 70.595
+  },
+  {
+   "symbol": "LODHA",
+   "at": "2026-01-14T15:15:00",
+   "entry": 1059.8,
+   "sold": "2026-01-22T13:15:00",
+   "exit": 953.82,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 74.615
+  },
+  {
+   "symbol": "POWERGRID",
+   "at": "2026-01-13T15:15:00",
+   "entry": 258.85,
+   "sold": "2026-02-04T09:15:00",
+   "exit": 288.8,
+   "how": "target",
+   "pct": 11.209,
+   "order": 72.975
+  },
+  {
+   "symbol": "INTELLECT",
+   "at": "2026-01-12T15:15:00",
+   "entry": 911.05,
+   "sold": "2026-02-01T09:15:00",
+   "exit": 819.945,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 62.905
+  },
+  {
+   "symbol": "LTTS",
+   "at": "2026-01-12T15:15:00",
+   "entry": 4318.8,
+   "sold": "2026-01-19T09:15:00",
+   "exit": 3886.92,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 58.25
+  },
+  {
+   "symbol": "GLAXO",
+   "at": "2026-01-09T15:15:00",
+   "entry": 2319.1,
+   "sold": "2026-02-10T09:15:00",
+   "exit": 2551.01,
+   "how": "target",
+   "pct": 9.423,
+   "order": 66.585
+  },
+  {
+   "symbol": "PIIND",
+   "at": "2026-01-09T15:15:00",
+   "entry": 3202.5,
+   "sold": "2026-03-13T10:15:00",
+   "exit": 2882.25,
+   "how": "stop",
+   "pct": -10.476,
+   "order": 68.6
+  },
+  {
+   "symbol": "RECLTD",
+   "at": "2026-01-09T15:15:00",
+   "entry": 363.8,
+   "sold": "2026-03-04T09:45:00",
+   "exit": 327.42,
+   "how": "stop",
+   "pct": -9.369,
+   "order": 65.42
+  },
+  {
+   "symbol": "SOLARINDS",
+   "at": "2026-01-09T15:15:00",
+   "entry": 13189.0,
+   "sold": "2026-03-04T13:15:00",
+   "exit": 14507.9,
+   "how": "target",
+   "pct": 9.641,
+   "order": 67.85
+  },
+  {
+   "symbol": "BLS",
+   "at": "2026-01-08T15:15:00",
+   "entry": 306.9,
+   "sold": "2026-01-23T15:00:00",
+   "exit": 276.21,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 89.48
+  },
+  {
+   "symbol": "DRREDDY",
+   "at": "2026-01-08T15:15:00",
+   "entry": 1206.6,
+   "sold": "2026-03-10T12:45:00",
+   "exit": 1327.26,
+   "how": "target",
+   "pct": 9.642,
+   "order": 57.9
+  },
+  {
+   "symbol": "HDFCBANK",
+   "at": "2026-01-08T15:15:00",
+   "entry": 946.2,
+   "sold": "2026-03-04T09:15:00",
+   "exit": 848.0,
+   "how": "stop",
+   "pct": -10.74,
+   "order": 59.47
+  },
+  {
+   "symbol": "SONACOMS",
+   "at": "2026-01-06T15:15:00",
+   "entry": 477.05,
+   "sold": "2026-02-03T09:15:00",
+   "exit": 549.45,
+   "how": "target",
+   "pct": 14.913,
+   "order": 58.49
+  },
+  {
+   "symbol": "DIXON",
+   "at": "2026-01-02T15:15:00",
+   "entry": 12160.0,
+   "sold": "2026-01-16T11:45:00",
+   "exit": 10944.0,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 66.765
+  },
+  {
+   "symbol": "BERGEPAINT",
+   "at": "2025-12-31T15:15:00",
+   "entry": 536.05,
+   "sold": "2026-01-28T14:30:00",
+   "exit": 482.445,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 76.55
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "at": "2025-12-30T15:15:00",
+   "entry": 1461.7,
+   "sold": "2026-01-23T14:00:00",
+   "exit": 1315.53,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 56.815
+  },
+  {
+   "symbol": "ELECON",
+   "at": "2025-12-30T15:15:00",
+   "entry": 469.05,
+   "sold": "2026-01-02T11:15:00",
+   "exit": 515.955,
+   "how": "target",
+   "pct": 9.423,
+   "order": 68.965
+  },
+  {
+   "symbol": "WHIRLPOOL",
+   "at": "2025-12-29T15:15:00",
+   "entry": 911.4,
+   "sold": "2026-01-13T10:15:00",
+   "exit": 820.26,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 75.285
+  },
+  {
+   "symbol": "IEX",
+   "at": "2025-12-26T15:15:00",
+   "entry": 135.33,
+   "sold": "2026-01-06T15:00:00",
+   "exit": 148.863,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.54
+  },
+  {
+   "symbol": "CONCORDBIO",
+   "at": "2025-12-24T15:15:00",
+   "entry": 674.0,
+   "sold": "2026-01-27T09:15:00",
+   "exit": 606.6,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 54.475
+  },
+  {
+   "symbol": "RITES",
+   "at": "2025-12-24T15:15:00",
+   "entry": 242.83,
+   "sold": "2026-01-21T09:15:00",
+   "exit": 218.547,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 57.55
+  },
+  {
+   "symbol": "EIHOTEL",
+   "at": "2025-12-18T15:15:00",
+   "entry": 361.25,
+   "sold": "2026-01-21T09:15:00",
+   "exit": 325.125,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 76.405
+  },
+  {
+   "symbol": "ELGIEQUIP",
+   "at": "2025-12-18T15:15:00",
+   "entry": 467.9,
+   "sold": "2026-01-20T09:15:00",
+   "exit": 421.11,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 61.545
+  },
+  {
+   "symbol": "ESCORTS",
+   "at": "2025-12-18T15:15:00",
+   "entry": 3637.4,
+   "sold": "2026-01-30T09:15:00",
+   "exit": 3273.66,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 54.65
+  },
+  {
+   "symbol": "IOB",
+   "at": "2025-12-18T15:15:00",
+   "entry": 34.04,
+   "sold": "2026-01-05T09:15:00",
+   "exit": 37.58,
+   "how": "target",
+   "pct": 9.821,
+   "order": 55.525
+  },
+  {
+   "symbol": "SUMICHEM",
+   "at": "2025-12-18T15:15:00",
+   "entry": 447.3,
+   "sold": "2026-01-27T14:45:00",
+   "exit": 402.57,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 76.33
+  },
+  {
+   "symbol": "CGPOWER",
+   "at": "2025-12-11T15:15:00",
+   "entry": 667.4,
+   "sold": "2026-01-08T15:00:00",
+   "exit": 600.66,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 56.535
+  },
+  {
+   "symbol": "TRITURBINE",
+   "at": "2025-12-11T15:15:00",
+   "entry": 524.35,
+   "sold": "2026-01-20T09:15:00",
+   "exit": 471.915,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 57.195
+  },
+  {
+   "symbol": "CENTRALBK",
+   "at": "2025-12-10T15:15:00",
+   "entry": 36.26,
+   "sold": "2026-02-24T11:00:00",
+   "exit": 39.886,
+   "how": "target",
+   "pct": 9.973,
+   "order": 69.635
+  },
+  {
+   "symbol": "ACE",
+   "at": "2025-12-09T15:15:00",
+   "entry": 940.1,
+   "sold": "2026-01-16T14:15:00",
+   "exit": 846.09,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 64.8
+  },
+  {
+   "symbol": "CAMS",
+   "at": "2025-12-09T15:15:00",
+   "entry": 750.7,
+   "sold": "2026-01-23T15:15:00",
+   "exit": 675.63,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 69.125
+  },
+  {
+   "symbol": "CGCL",
+   "at": "2025-12-05T15:15:00",
+   "entry": 188.51,
+   "sold": "2026-01-21T09:45:00",
+   "exit": 169.659,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 65.805
+  },
+  {
+   "symbol": "MEDANTA",
+   "at": "2025-12-05T15:15:00",
+   "entry": 1160.0,
+   "sold": "2026-01-21T10:30:00",
+   "exit": 1044.0,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 56.605
+  },
+  {
+   "symbol": "UCOBANK",
+   "at": "2025-12-05T15:15:00",
+   "entry": 29.42,
+   "sold": "2026-03-09T09:15:00",
+   "exit": 26.478,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 55.66
+  },
+  {
+   "symbol": "GILLETTE",
+   "at": "2025-12-04T15:15:00",
+   "entry": 8373.5,
+   "sold": "2026-03-27T09:30:00",
+   "exit": 7536.15,
+   "how": "stop",
+   "pct": -8.486,
+   "order": 81.76
+  },
+  {
+   "symbol": "IOB",
+   "at": "2025-12-03T15:15:00",
+   "entry": 38.21,
+   "sold": "2025-12-17T14:45:00",
+   "exit": 34.389,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 58.35
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "at": "2025-12-01T15:15:00",
+   "entry": 1525.2,
+   "sold": "2025-12-19T09:15:00",
+   "exit": 1372.68,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 66.23
+  },
+  {
+   "symbol": "KFINTECH",
+   "at": "2025-11-28T15:15:00",
+   "entry": 1056.0,
+   "sold": "2026-03-02T09:15:00",
+   "exit": 934.0,
+   "how": "stop",
+   "pct": -12.176,
+   "order": 65.185
+  },
+  {
+   "symbol": "SCHAEFFLER",
+   "at": "2025-11-27T15:15:00",
+   "entry": 3848.1,
+   "sold": "2026-02-25T09:15:00",
+   "exit": 4275.0,
+   "how": "target",
+   "pct": 10.511,
+   "order": 62.44
+  },
+  {
+   "symbol": "TATAELXSI",
+   "at": "2025-11-26T15:15:00",
+   "entry": 5227.0,
+   "sold": "2026-01-07T12:00:00",
+   "exit": 5749.7,
+   "how": "target",
+   "pct": 9.423,
+   "order": 54.085
+  },
+  {
+   "symbol": "CAPLIPOINT",
+   "at": "2025-11-24T15:15:00",
+   "entry": 1929.3,
+   "sold": "2026-01-21T10:30:00",
+   "exit": 1736.37,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 63.43
+  },
+  {
+   "symbol": "DOMS",
+   "at": "2025-11-24T15:15:00",
+   "entry": 2516.0,
+   "sold": "2026-03-02T09:15:00",
+   "exit": 2264.4,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 71.425
+  },
+  {
+   "symbol": "TATATECH",
+   "at": "2025-11-24T15:15:00",
+   "entry": 677.05,
+   "sold": "2026-02-13T09:15:00",
+   "exit": 603.5,
+   "how": "stop",
+   "pct": -11.49,
+   "order": 54.33
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2025-11-21T15:15:00",
+   "entry": 1170.2,
+   "sold": "2026-01-07T12:15:00",
+   "exit": 1053.18,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 61.825
+  },
+  {
+   "symbol": "CHAMBLFERT",
+   "at": "2025-11-20T15:15:00",
+   "entry": 457.45,
+   "sold": "2025-12-09T09:30:00",
+   "exit": 411.705,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 58.64
+  },
+  {
+   "symbol": "INOXINDIA",
+   "at": "2025-11-20T15:15:00",
+   "entry": 1155.5,
+   "sold": "2026-04-10T09:30:00",
+   "exit": 1271.05,
+   "how": "target",
+   "pct": 9.423,
+   "order": 59.815
+  },
+  {
+   "symbol": "CGPOWER",
+   "at": "2025-11-19T15:15:00",
+   "entry": 724.05,
+   "sold": "2025-12-08T12:15:00",
+   "exit": 651.4,
+   "how": "stop",
+   "pct": -10.396,
+   "order": 53.46
+  },
+  {
+   "symbol": "DIVISLAB",
+   "at": "2025-11-18T15:15:00",
+   "entry": 6473.0,
+   "sold": "2026-04-02T09:15:00",
+   "exit": 5825.7,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 53.355
+  },
+  {
+   "symbol": "RAILTEL",
+   "at": "2025-11-17T15:15:00",
+   "entry": 365.25,
+   "sold": "2025-12-08T12:00:00",
+   "exit": 328.725,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 60.665
+  },
+  {
+   "symbol": "ABB",
+   "at": "2025-11-13T15:15:00",
+   "entry": 4907.5,
+   "sold": "2026-01-29T11:30:00",
+   "exit": 5398.25,
+   "how": "target",
+   "pct": 9.642,
+   "order": 59.235
+  },
+  {
+   "symbol": "INDHOTEL",
+   "at": "2025-11-13T15:15:00",
+   "entry": 717.65,
+   "sold": "2026-01-20T15:00:00",
+   "exit": 645.885,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 63.045
+  },
+  {
+   "symbol": "KALYANKJIL",
+   "at": "2025-11-11T15:15:00",
+   "entry": 509.1,
+   "sold": "2026-01-19T11:00:00",
+   "exit": 458.19,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 66.655
+  },
+  {
+   "symbol": "PFC",
+   "at": "2025-11-11T15:15:00",
+   "entry": 374.85,
+   "sold": "2025-12-09T09:45:00",
+   "exit": 337.365,
+   "how": "stop",
+   "pct": -9.389,
+   "order": 62.875
+  },
+  {
+   "symbol": "ZENSARTECH",
+   "at": "2025-11-11T15:15:00",
+   "entry": 711.25,
+   "sold": "2026-01-30T12:30:00",
+   "exit": 640.125,
+   "how": "stop",
+   "pct": -10.295,
+   "order": 58.005
+  },
+  {
+   "symbol": "AADHARHFC",
+   "at": "2025-11-10T15:15:00",
+   "entry": 499.35,
+   "sold": "2026-02-24T12:30:00",
+   "exit": 449.415,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 62.94
+  },
+  {
+   "symbol": "RITES",
+   "at": "2025-11-10T15:15:00",
+   "entry": 242.65,
+   "sold": "2025-12-09T09:15:00",
+   "exit": 218.385,
+   "how": "stop",
+   "pct": -9.808,
+   "order": 55.42
+  },
+  {
+   "symbol": "APTUS",
+   "at": "2025-11-07T15:15:00",
+   "entry": 293.1,
+   "sold": "2026-01-20T13:45:00",
+   "exit": 263.79,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 71.06
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "at": "2025-11-07T15:15:00",
+   "entry": 942.85,
+   "sold": "2026-04-02T09:15:00",
+   "exit": 848.565,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 65.99
+  },
+  {
+   "symbol": "TECHM",
+   "at": "2025-11-06T15:15:00",
+   "entry": 688.5,
+   "sold": "2025-12-04T09:30:00",
+   "exit": 757.35,
+   "how": "target",
+   "pct": 9.642,
+   "order": 59.235
+  },
+  {
+   "symbol": "SOLARINDS",
+   "at": "2025-11-04T15:15:00",
+   "entry": 13620.0,
+   "sold": "2025-12-09T09:15:00",
+   "exit": 12258.0,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 56.33
+  },
+  {
+   "symbol": "BSOFT",
+   "at": "2025-11-03T15:15:00",
+   "entry": 372.05,
+   "sold": "2025-12-03T09:15:00",
+   "exit": 409.255,
+   "how": "target",
+   "pct": 10.094,
+   "order": 56.12
+  },
+  {
+   "symbol": "CIPLA",
+   "at": "2025-11-03T15:15:00",
+   "entry": 1511.2,
+   "sold": "2026-01-23T13:15:00",
+   "exit": 1360.08,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 68.495
+  },
+  {
+   "symbol": "OFSS",
+   "at": "2025-11-03T15:15:00",
+   "entry": 8169.5,
+   "sold": "2025-12-11T09:15:00",
+   "exit": 7352.55,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 56.675
+  },
+  {
+   "symbol": "CASTROLIND",
+   "at": "2025-10-31T15:15:00",
+   "entry": 183.55,
+   "sold": "2026-03-24T10:30:00",
+   "exit": 165.195,
+   "how": "stop",
+   "pct": -7.775,
+   "order": 65.175
+  },
+  {
+   "symbol": "SUMICHEM",
+   "at": "2025-10-31T15:15:00",
+   "entry": 501.1,
+   "sold": "2025-11-21T11:00:00",
+   "exit": 450.99,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 60.56
+  },
+  {
+   "symbol": "AIAENG",
+   "at": "2025-10-30T15:15:00",
+   "entry": 3298.9,
+   "sold": "2025-11-12T10:00:00",
+   "exit": 3628.79,
+   "how": "target",
+   "pct": 9.423,
+   "order": 62.135
+  },
+  {
+   "symbol": "KPITTECH",
+   "at": "2025-10-28T15:15:00",
+   "entry": 1191.2,
+   "sold": "2026-01-29T12:30:00",
+   "exit": 1072.08,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 65.78
+  },
+  {
+   "symbol": "GILLETTE",
+   "at": "2025-10-27T15:15:00",
+   "entry": 8949.5,
+   "sold": "2025-12-03T10:30:00",
+   "exit": 8054.55,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 64.205
+  },
+  {
+   "symbol": "DABUR",
+   "at": "2025-10-17T15:15:00",
+   "entry": 508.5,
+   "sold": "2026-03-12T12:45:00",
+   "exit": 457.65,
+   "how": "stop",
+   "pct": -10.091,
+   "order": 64.595
+  },
+  {
+   "symbol": "ELECON",
+   "at": "2025-10-14T15:15:00",
+   "entry": 531.45,
+   "sold": "2025-12-03T09:30:00",
+   "exit": 478.305,
+   "how": "stop",
+   "pct": -10.538,
+   "order": 75.275
+  },
+  {
+   "symbol": "HINDUNILVR",
+   "at": "2025-10-14T15:15:00",
+   "entry": 2461.411,
+   "sold": "2026-03-09T09:15:00",
+   "exit": 2199.0,
+   "how": "stop",
+   "pct": -10.248,
+   "order": 72.795
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "at": "2025-10-14T15:15:00",
+   "entry": 843.65,
+   "sold": "2025-10-27T10:00:00",
+   "exit": 928.015,
+   "how": "target",
+   "pct": 9.423,
+   "order": 62.525
+  },
+  {
+   "symbol": "ELGIEQUIP",
+   "at": "2025-10-13T15:15:00",
+   "entry": 471.4,
+   "sold": "2025-11-17T10:30:00",
+   "exit": 518.54,
+   "how": "target",
+   "pct": 9.423,
+   "order": 61.575
+  },
+  {
+   "symbol": "SUNTV",
+   "at": "2025-10-13T15:15:00",
+   "entry": 581.45,
+   "sold": "2026-01-23T09:15:00",
+   "exit": 523.305,
+   "how": "stop",
+   "pct": -9.988,
+   "order": 53.145
+  },
+  {
+   "symbol": "JSWINFRA",
+   "at": "2025-10-09T15:15:00",
+   "entry": 306.85,
+   "sold": "2025-11-18T13:15:00",
+   "exit": 276.165,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 54.995
+  },
+  {
+   "symbol": "PIIND",
+   "at": "2025-10-09T15:15:00",
+   "entry": 3533.6,
+   "sold": "2025-12-18T09:30:00",
+   "exit": 3180.24,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 57.1
+  },
+  {
+   "symbol": "RAINBOW",
+   "at": "2025-10-09T15:15:00",
+   "entry": 1322.9,
+   "sold": "2026-01-22T09:15:00",
+   "exit": 1190.61,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 70.16
+  },
+  {
+   "symbol": "HDFCAMC",
+   "at": "2025-10-08T15:15:00",
+   "entry": 2675.0,
+   "sold": "2026-01-13T14:15:00",
+   "exit": 2407.5,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 65.09
+  },
+  {
+   "symbol": "DLF",
+   "at": "2025-10-07T15:15:00",
+   "entry": 736.7,
+   "sold": "2026-01-12T09:15:00",
+   "exit": 663.03,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 65.96
+  },
+  {
+   "symbol": "BATAINDIA",
+   "at": "2025-10-03T15:15:00",
+   "entry": 1171.95,
+   "sold": "2025-10-28T09:15:00",
+   "exit": 1054.755,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 63.505
+  },
+  {
+   "symbol": "HONAUT",
+   "at": "2025-10-03T15:15:00",
+   "entry": 35645.0,
+   "sold": "2026-01-23T10:15:00",
+   "exit": 32080.5,
+   "how": "stop",
+   "pct": -10.638,
+   "order": 68.98
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "at": "2025-10-01T15:15:00",
+   "entry": 8601.0,
+   "sold": "2026-01-01T13:45:00",
+   "exit": 9461.1,
+   "how": "target",
+   "pct": 9.641,
+   "order": 60.735
+  },
+  {
+   "symbol": "BHARTIARTL",
+   "at": "2025-10-01T15:15:00",
+   "entry": 1866.9,
+   "sold": "2025-10-20T12:15:00",
+   "exit": 2053.59,
+   "how": "target",
+   "pct": 9.642,
+   "order": 77.315
+  },
+  {
+   "symbol": "INFY",
+   "at": "2025-10-01T15:15:00",
+   "entry": 1383.2,
+   "sold": "2025-12-04T09:15:00",
+   "exit": 1521.52,
+   "how": "target",
+   "pct": 11.304,
+   "order": 75.8
+  },
+  {
+   "symbol": "LTTS",
+   "at": "2025-10-01T15:15:00",
+   "entry": 4190.2,
+   "sold": "2025-12-04T09:45:00",
+   "exit": 4609.22,
+   "how": "target",
+   "pct": 9.851,
+   "order": 67.05
+  },
+  {
+   "symbol": "AXISBANK",
+   "at": "2025-09-29T15:15:00",
+   "entry": 1133.9,
+   "sold": "2025-10-23T09:15:00",
+   "exit": 1247.29,
+   "how": "target",
+   "pct": 9.642,
+   "order": 67.525
+  },
+  {
+   "symbol": "EMAMILTD",
+   "at": "2025-09-29T15:15:00",
+   "entry": 551.95,
+   "sold": "2026-01-20T09:30:00",
+   "exit": 496.755,
+   "how": "stop",
+   "pct": -9.908,
+   "order": 86.61
+  },
+  {
+   "symbol": "PAGEIND",
+   "at": "2025-09-29T15:15:00",
+   "entry": 41200.0,
+   "sold": "2025-12-03T11:15:00",
+   "exit": 37080.0,
+   "how": "stop",
+   "pct": -10.332,
+   "order": 78.295
+  },
+  {
+   "symbol": "ALKEM",
+   "at": "2025-09-26T15:15:00",
+   "entry": 5435.0,
+   "sold": "2026-10-21T14:45:00",
+   "exit": 4891.5,
+   "how": "stop",
+   "pct": -9.658,
+   "order": 74.365
+  },
+  {
+   "symbol": "FEDERALBNK",
+   "at": "2025-09-26T15:15:00",
+   "entry": 191.76,
+   "sold": "2025-10-13T10:30:00",
+   "exit": 210.936,
+   "how": "target",
+   "pct": 9.423,
+   "order": 63.095
+  },
+  {
+   "symbol": "CONCOR",
+   "at": "2025-09-25T15:15:00",
+   "entry": 530.0,
+   "sold": "2026-01-27T09:15:00",
+   "exit": 477.0,
+   "how": "stop",
+   "pct": -10.142,
+   "order": 59.475
+  },
+  {
+   "symbol": "IPCALAB",
+   "at": "2025-09-25T15:15:00",
+   "entry": 1350.5,
+   "sold": "2025-11-14T15:15:00",
+   "exit": 1485.55,
+   "how": "target",
+   "pct": 9.422,
+   "order": 73.26
+  },
+  {
+   "symbol": "MPHASIS",
+   "at": "2025-09-25T15:15:00",
+   "entry": 2642.5,
+   "sold": "2026-02-13T09:15:00",
+   "exit": 2325.3,
+   "how": "stop",
+   "pct": -12.624,
+   "order": 62.815
+  },
+  {
+   "symbol": "GODREJCP",
+   "at": "2025-09-24T15:15:00",
+   "entry": 1185.3,
+   "sold": "2026-03-12T09:15:00",
+   "exit": 1066.77,
+   "how": "stop",
+   "pct": -9.519,
+   "order": 76.55
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2025-09-24T15:15:00",
+   "entry": 5183.0,
+   "sold": "2025-10-15T09:30:00",
+   "exit": 5701.3,
+   "how": "target",
+   "pct": 9.422,
+   "order": 63.235
+  },
+  {
+   "symbol": "BLS",
+   "at": "2025-09-23T15:15:00",
+   "entry": 359.05,
+   "sold": "2025-09-30T12:00:00",
+   "exit": 323.145,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 70.435
+  },
+  {
+   "symbol": "TATACOMM",
+   "at": "2025-09-23T15:15:00",
+   "entry": 1654.9,
+   "sold": "2025-10-10T10:30:00",
+   "exit": 1820.39,
+   "how": "target",
+   "pct": 9.423,
+   "order": 54.05
+  },
+  {
+   "symbol": "JUBLFOOD",
+   "at": "2025-09-18T15:15:00",
+   "entry": 626.3,
+   "sold": "2025-12-16T12:30:00",
+   "exit": 563.67,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 57.16
+  },
+  {
+   "symbol": "KPITTECH",
+   "at": "2025-09-15T15:15:00",
+   "entry": 1251.0,
+   "sold": "2025-09-30T13:45:00",
+   "exit": 1125.9,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 73.695
+  },
+  {
+   "symbol": "COLPAL",
+   "at": "2025-09-09T15:15:00",
+   "entry": 2398.1,
+   "sold": "2025-11-07T09:15:00",
+   "exit": 2158.29,
+   "how": "stop",
+   "pct": -9.632,
+   "order": 66.535
+  },
+  {
+   "symbol": "SHRIRAMFIN",
+   "at": "2025-09-08T15:15:00",
+   "entry": 596.1,
+   "sold": "2025-10-06T09:15:00",
+   "exit": 655.71,
+   "how": "target",
+   "pct": 9.642,
+   "order": 57.06
+  },
+  {
+   "symbol": "TRITURBINE",
+   "at": "2025-09-08T15:15:00",
+   "entry": 508.0,
+   "sold": "2025-11-11T09:30:00",
+   "exit": 558.8,
+   "how": "target",
+   "pct": 9.423,
+   "order": 75.11
+  },
+  {
+   "symbol": "PERSISTENT",
+   "at": "2025-09-05T15:15:00",
+   "entry": 5125.0,
+   "sold": "2025-09-17T09:15:00",
+   "exit": 5637.5,
+   "how": "target",
+   "pct": 9.422,
+   "order": 64.315
+  },
+  {
+   "symbol": "IPCALAB",
+   "at": "2025-09-04T15:15:00",
+   "entry": 1339.8,
+   "sold": "2025-09-19T15:00:00",
+   "exit": 1473.78,
+   "how": "target",
+   "pct": 9.423,
+   "order": 73.47
+  },
+  {
+   "symbol": "IRCTC",
+   "at": "2025-09-02T15:15:00",
+   "entry": 712.65,
+   "sold": "2026-01-09T13:30:00",
+   "exit": 641.385,
+   "how": "stop",
+   "pct": -9.931,
+   "order": 79.8
+  },
+  {
+   "symbol": "SUNDARMFIN",
+   "at": "2025-09-02T15:15:00",
+   "entry": 4314.3,
+   "sold": "2025-11-04T09:15:00",
+   "exit": 4745.73,
+   "how": "target",
+   "pct": 9.423,
+   "order": 63.265
+  },
+  {
+   "symbol": "AIAENG",
+   "at": "2025-09-01T15:15:00",
+   "entry": 3091.0,
+   "sold": "2025-10-28T10:15:00",
+   "exit": 3400.1,
+   "how": "target",
+   "pct": 9.939,
+   "order": 80.285
+  },
+  {
+   "symbol": "ICICIBANK",
+   "at": "2025-09-01T15:15:00",
+   "entry": 1411.9,
+   "sold": "2026-03-09T09:15:00",
+   "exit": 1270.71,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 66.245
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "at": "2025-09-01T15:15:00",
+   "entry": 761.0,
+   "sold": "2025-09-15T09:15:00",
+   "exit": 837.1,
+   "how": "target",
+   "pct": 9.423,
+   "order": 72.265
+  },
+  {
+   "symbol": "AJANTPHARM",
+   "at": "2025-08-29T15:15:00",
+   "entry": 2469.7,
+   "sold": "2025-12-23T09:15:00",
+   "exit": 2724.8,
+   "how": "target",
+   "pct": 10.882,
+   "order": 71.25
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "at": "2025-08-29T15:15:00",
+   "entry": 8626.5,
+   "sold": "2025-09-08T15:15:00",
+   "exit": 9489.15,
+   "how": "target",
+   "pct": 9.641,
+   "order": 58.255
+  },
+  {
+   "symbol": "LODHA",
+   "at": "2025-08-29T15:15:00",
+   "entry": 1192.0,
+   "sold": "2025-12-08T13:30:00",
+   "exit": 1072.8,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 63.97
+  },
+  {
+   "symbol": "NLCINDIA",
+   "at": "2025-08-29T15:15:00",
+   "entry": 225.14,
+   "sold": "2025-09-10T09:30:00",
+   "exit": 247.654,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.96
+  },
+  {
+   "symbol": "SYNGENE",
+   "at": "2025-08-29T15:15:00",
+   "entry": 624.9,
+   "sold": "2026-01-23T09:15:00",
+   "exit": 562.41,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 68.485
+  },
+  {
+   "symbol": "CANBK",
+   "at": "2025-08-28T15:15:00",
+   "entry": 101.32,
+   "sold": "2025-09-17T10:15:00",
+   "exit": 111.452,
+   "how": "target",
+   "pct": 9.642,
+   "order": 69.225
+  },
+  {
+   "symbol": "CGCL",
+   "at": "2025-08-28T15:15:00",
+   "entry": 186.85,
+   "sold": "2025-10-24T09:15:00",
+   "exit": 205.535,
+   "how": "target",
+   "pct": 9.53,
+   "order": 68.025
+  },
+  {
+   "symbol": "COALINDIA",
+   "at": "2025-08-28T15:15:00",
+   "entry": 355.3,
+   "sold": "2025-12-23T15:15:00",
+   "exit": 390.83,
+   "how": "target",
+   "pct": 12.525,
+   "order": 66.415
+  },
+  {
+   "symbol": "UNITDSPR",
+   "at": "2025-08-28T15:15:00",
+   "entry": 1281.1,
+   "sold": "2025-10-31T09:15:00",
+   "exit": 1455.0,
+   "how": "target",
+   "pct": 12.982,
+   "order": 73.255
+  },
+  {
+   "symbol": "BANKBARODA",
+   "at": "2025-08-26T15:15:00",
+   "entry": 227.65,
+   "sold": "2025-09-30T09:30:00",
+   "exit": 250.415,
+   "how": "target",
+   "pct": 9.642,
+   "order": 64.7
+  },
+  {
+   "symbol": "MGL",
+   "at": "2025-08-26T15:15:00",
+   "entry": 1282.8,
+   "sold": "2025-12-08T09:30:00",
+   "exit": 1154.52,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 58.58
+  },
+  {
+   "symbol": "AAVAS",
+   "at": "2025-08-22T15:15:00",
+   "entry": 1649.0,
+   "sold": "2025-12-03T09:45:00",
+   "exit": 1484.1,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 73.035
+  },
+  {
+   "symbol": "POWERGRID",
+   "at": "2025-08-22T15:15:00",
+   "entry": 283.5,
+   "sold": "2026-01-12T09:15:00",
+   "exit": 255.15,
+   "how": "stop",
+   "pct": -8.776,
+   "order": 67.005
+  },
+  {
+   "symbol": "UCOBANK",
+   "at": "2025-08-20T15:15:00",
+   "entry": 29.28,
+   "sold": "2025-10-10T10:30:00",
+   "exit": 32.208,
+   "how": "target",
+   "pct": 9.423,
+   "order": 54.65
+  },
+  {
+   "symbol": "GLAXO",
+   "at": "2025-08-18T15:15:00",
+   "entry": 2710.6,
+   "sold": "2025-11-07T10:15:00",
+   "exit": 2439.54,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 67.105
+  },
+  {
+   "symbol": "BERGEPAINT",
+   "at": "2025-08-13T15:15:00",
+   "entry": 538.75,
+   "sold": "2025-11-21T09:15:00",
+   "exit": 592.625,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.175
+  },
+  {
+   "symbol": "CROMPTON",
+   "at": "2025-08-13T15:15:00",
+   "entry": 318.35,
+   "sold": "2025-09-30T13:45:00",
+   "exit": 286.515,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 72.09
+  },
+  {
+   "symbol": "DABUR",
+   "at": "2025-08-11T15:15:00",
+   "entry": 509.75,
+   "sold": "2025-09-04T09:15:00",
+   "exit": 565.0,
+   "how": "target",
+   "pct": 10.258,
+   "order": 75.685
+  },
+  {
+   "symbol": "ELECON",
+   "at": "2025-08-11T15:15:00",
+   "entry": 540.05,
+   "sold": "2025-09-10T10:15:00",
+   "exit": 594.055,
+   "how": "target",
+   "pct": 9.423,
+   "order": 84.24
+  },
+  {
+   "symbol": "NESTLEIND",
+   "at": "2025-08-11T15:15:00",
+   "entry": 1105.5,
+   "sold": "2025-09-04T09:15:00",
+   "exit": 1230.0,
+   "how": "target",
+   "pct": 10.901,
+   "order": 75.815
+  },
+  {
+   "symbol": "PETRONET",
+   "at": "2025-08-11T15:15:00",
+   "entry": 260.5,
+   "sold": "2026-01-06T11:45:00",
+   "exit": 286.55,
+   "how": "target",
+   "pct": 12.106,
+   "order": 63.935
+  },
+  {
+   "symbol": "SCHAEFFLER",
+   "at": "2025-08-11T15:15:00",
+   "entry": 3868.6,
+   "sold": "2025-09-29T15:15:00",
+   "exit": 4255.46,
+   "how": "target",
+   "pct": 9.422,
+   "order": 57.655
+  },
+  {
+   "symbol": "CANFINHOME",
+   "at": "2025-08-08T15:15:00",
+   "entry": 744.2,
+   "sold": "2025-10-20T09:15:00",
+   "exit": 819.05,
+   "how": "target",
+   "pct": 9.48,
+   "order": 59.935
+  },
+  {
+   "symbol": "RECLTD",
+   "at": "2025-08-07T15:15:00",
+   "entry": 384.7,
+   "sold": "2025-12-08T09:45:00",
+   "exit": 346.23,
+   "how": "stop",
+   "pct": -8.763,
+   "order": 64.34
+  },
+  {
+   "symbol": "ELGIEQUIP",
+   "at": "2025-08-06T15:15:00",
+   "entry": 546.8,
+   "sold": "2025-08-14T09:45:00",
+   "exit": 492.12,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 70.42
+  },
+  {
+   "symbol": "HINDZINC",
+   "at": "2025-08-04T15:15:00",
+   "entry": 421.35,
+   "sold": "2025-09-12T14:30:00",
+   "exit": 463.485,
+   "how": "target",
+   "pct": 9.642,
+   "order": 62.56
+  },
+  {
+   "symbol": "INDHOTEL",
+   "at": "2025-08-04T15:15:00",
+   "entry": 748.4,
+   "sold": "2025-11-07T09:30:00",
+   "exit": 673.56,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 73.815
+  },
+  {
+   "symbol": "MPHASIS",
+   "at": "2025-08-04T15:15:00",
+   "entry": 2673.9,
+   "sold": "2025-09-18T09:15:00",
+   "exit": 2941.29,
+   "how": "target",
+   "pct": 9.422,
+   "order": 63.895
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2025-08-01T15:15:00",
+   "entry": 1286.7,
+   "sold": "2026-02-05T13:00:00",
+   "exit": 1415.37,
+   "how": "target",
+   "pct": 9.423,
+   "order": 75.945
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "at": "2025-07-31T15:15:00",
+   "entry": 4255.7,
+   "sold": "2025-08-08T09:15:00",
+   "exit": 4681.27,
+   "how": "target",
+   "pct": 9.422,
+   "order": 67.24
+  },
+  {
+   "symbol": "J&KBANK",
+   "at": "2025-07-31T15:15:00",
+   "entry": 104.05,
+   "sold": "2026-02-24T10:00:00",
+   "exit": 114.455,
+   "how": "target",
+   "pct": 11.486,
+   "order": 58.78
+  },
+  {
+   "symbol": "CGPOWER",
+   "at": "2025-07-30T15:15:00",
+   "entry": 660.9,
+   "sold": "2025-09-02T09:15:00",
+   "exit": 726.99,
+   "how": "target",
+   "pct": 9.642,
+   "order": 68.28
+  },
+  {
+   "symbol": "CRISIL",
+   "at": "2025-07-30T15:15:00",
+   "entry": 5226.0,
+   "sold": "2025-09-25T09:15:00",
+   "exit": 4703.4,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 57.38
+  },
+  {
+   "symbol": "JSWINFRA",
+   "at": "2025-07-29T15:15:00",
+   "entry": 311.3,
+   "sold": "2025-09-23T09:15:00",
+   "exit": 342.43,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.95
+  },
+  {
+   "symbol": "HAVELLS",
+   "at": "2025-07-28T15:15:00",
+   "entry": 1506.0,
+   "sold": "2026-01-20T13:15:00",
+   "exit": 1355.4,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 55.205
+  },
+  {
+   "symbol": "SONACOMS",
+   "at": "2025-07-28T15:15:00",
+   "entry": 465.6,
+   "sold": "2025-09-24T09:15:00",
+   "exit": 419.04,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 60.285
+  },
+  {
+   "symbol": "BATAINDIA",
+   "at": "2025-07-25T15:15:00",
+   "entry": 1166.85,
+   "sold": "2025-08-14T09:30:00",
+   "exit": 1050.165,
+   "how": "stop",
+   "pct": -9.861,
+   "order": 56.11
+  },
+  {
+   "symbol": "BLUESTARCO",
+   "at": "2025-07-23T15:15:00",
+   "entry": 1745.0,
+   "sold": "2025-08-18T09:15:00",
+   "exit": 1919.5,
+   "how": "target",
+   "pct": 9.423,
+   "order": 56.155
+  },
+  {
+   "symbol": "TATACOMM",
+   "at": "2025-07-23T15:15:00",
+   "entry": 1742.4,
+   "sold": "2025-08-26T09:30:00",
+   "exit": 1568.16,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 55.44
+  },
+  {
+   "symbol": "AJANTPHARM",
+   "at": "2025-07-18T15:15:00",
+   "entry": 2773.9,
+   "sold": "2025-08-28T13:45:00",
+   "exit": 2496.51,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 59.265
+  },
+  {
+   "symbol": "NAUKRI",
+   "at": "2025-07-15T15:15:00",
+   "entry": 1404.9,
+   "sold": "2026-01-27T13:30:00",
+   "exit": 1264.41,
+   "how": "stop",
+   "pct": -10.205,
+   "order": 55.455
+  },
+  {
+   "symbol": "DLF",
+   "at": "2025-07-11T15:15:00",
+   "entry": 815.55,
+   "sold": "2025-09-24T14:45:00",
+   "exit": 733.995,
+   "how": "stop",
+   "pct": -9.627,
+   "order": 65.535
+  },
+  {
+   "symbol": "SUNTV",
+   "at": "2025-07-07T15:15:00",
+   "entry": 579.8,
+   "sold": "2025-09-26T14:00:00",
+   "exit": 521.82,
+   "how": "stop",
+   "pct": -9.77,
+   "order": 56.885
+  },
+  {
+   "symbol": "CIEINDIA",
+   "at": "2025-07-03T15:15:00",
+   "entry": 449.85,
+   "sold": "2025-07-28T12:45:00",
+   "exit": 404.865,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 54.965
+  },
+  {
+   "symbol": "AXISBANK",
+   "at": "2025-07-01T15:15:00",
+   "entry": 1173.2,
+   "sold": "2025-07-29T12:00:00",
+   "exit": 1055.88,
+   "how": "stop",
+   "pct": -10.277,
+   "order": 57.45
+  },
+  {
+   "symbol": "COLPAL",
+   "at": "2025-06-30T15:15:00",
+   "entry": 2408.0,
+   "sold": "2025-08-13T12:00:00",
+   "exit": 2167.2,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 74.29
+  },
+  {
+   "symbol": "GODREJCP",
+   "at": "2025-06-23T15:15:00",
+   "entry": 1170.1,
+   "sold": "2025-07-09T09:15:00",
+   "exit": 1287.11,
+   "how": "target",
+   "pct": 9.642,
+   "order": 60.89
+  },
+  {
+   "symbol": "TCS",
+   "at": "2025-06-23T15:15:00",
+   "entry": 3392.9,
+   "sold": "2025-07-29T09:30:00",
+   "exit": 3053.61,
+   "how": "stop",
+   "pct": -10.038,
+   "order": 67.42
+  },
+  {
+   "symbol": "MEDANTA",
+   "at": "2025-06-19T15:15:00",
+   "entry": 1165.9,
+   "sold": "2025-07-09T11:00:00",
+   "exit": 1282.49,
+   "how": "target",
+   "pct": 9.423,
+   "order": 55.97
+  },
+  {
+   "symbol": "NMDC",
+   "at": "2025-06-18T15:15:00",
+   "entry": 66.47,
+   "sold": "2025-09-08T09:15:00",
+   "exit": 73.117,
+   "how": "target",
+   "pct": 10.925,
+   "order": 66.785
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "at": "2025-06-17T15:15:00",
+   "entry": 1651.3,
+   "sold": "2025-11-28T09:45:00",
+   "exit": 1816.43,
+   "how": "target",
+   "pct": 9.975,
+   "order": 64.03
+  },
+  {
+   "symbol": "TATAPOWER",
+   "at": "2025-06-16T15:15:00",
+   "entry": 399.8,
+   "sold": "2026-01-20T09:30:00",
+   "exit": 359.82,
+   "how": "stop",
+   "pct": -9.8,
+   "order": 52.58
+  },
+  {
+   "symbol": "ESCORTS",
+   "at": "2025-06-13T15:15:00",
+   "entry": 3131.5,
+   "sold": "2025-07-18T09:15:00",
+   "exit": 3444.65,
+   "how": "target",
+   "pct": 9.996,
+   "order": 58.915
+  },
+  {
+   "symbol": "LTM",
+   "at": "2025-06-13T15:15:00",
+   "entry": 5429.0,
+   "sold": "2025-11-19T11:45:00",
+   "exit": 5971.9,
+   "how": "target",
+   "pct": 10.047,
+   "order": 56.885
+  },
+  {
+   "symbol": "WIPRO",
+   "at": "2025-06-13T15:15:00",
+   "entry": 253.85,
+   "sold": "2026-02-04T09:15:00",
+   "exit": 228.465,
+   "how": "stop",
+   "pct": -6.031,
+   "order": 63.68
+  },
+  {
+   "symbol": "ACE",
+   "at": "2025-06-12T15:15:00",
+   "entry": 1231.9,
+   "sold": "2025-07-25T09:45:00",
+   "exit": 1108.71,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 64.62
+  },
+  {
+   "symbol": "ITC",
+   "at": "2025-06-10T15:15:00",
+   "entry": 406.75,
+   "sold": "2026-01-01T09:45:00",
+   "exit": 366.075,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 73.495
+  },
+  {
+   "symbol": "NAUKRI",
+   "at": "2025-06-06T15:15:00",
+   "entry": 1505.3,
+   "sold": "2025-07-14T11:30:00",
+   "exit": 1354.77,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 54.125
+  },
+  {
+   "symbol": "ALKEM",
+   "at": "2025-06-04T15:15:00",
+   "entry": 4866.0,
+   "sold": "2025-08-13T09:15:00",
+   "exit": 5352.6,
+   "how": "target",
+   "pct": 9.586,
+   "order": 61.4
+  },
+  {
+   "symbol": "CGCL",
+   "at": "2025-06-02T15:15:00",
+   "entry": 151.41,
+   "sold": "2025-06-09T09:15:00",
+   "exit": 166.551,
+   "how": "target",
+   "pct": 9.423,
+   "order": 61.685
+  },
+  {
+   "symbol": "VEDL",
+   "at": "2025-06-02T15:15:00",
+   "entry": 156.011,
+   "sold": "2025-09-15T09:15:00",
+   "exit": 171.612,
+   "how": "target",
+   "pct": 20.177,
+   "order": 59.375
+  },
+  {
+   "symbol": "KPITTECH",
+   "at": "2025-05-30T15:15:00",
+   "entry": 1336.6,
+   "sold": "2025-07-28T10:00:00",
+   "exit": 1202.94,
+   "how": "stop",
+   "pct": -10.183,
+   "order": 68.96
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "at": "2025-05-29T15:15:00",
+   "entry": 940.6,
+   "sold": "2025-06-12T09:15:00",
+   "exit": 1034.66,
+   "how": "target",
+   "pct": 9.423,
+   "order": 67.765
+  },
+  {
+   "symbol": "GESHIP",
+   "at": "2025-05-28T15:15:00",
+   "entry": 939.9,
+   "sold": "2025-06-13T10:45:00",
+   "exit": 1033.89,
+   "how": "target",
+   "pct": 9.423,
+   "order": 54.3
+  },
+  {
+   "symbol": "BLUESTARCO",
+   "at": "2025-05-26T15:15:00",
+   "entry": 1550.3,
+   "sold": "2025-07-01T14:45:00",
+   "exit": 1705.33,
+   "how": "target",
+   "pct": 9.423,
+   "order": 60.595
+  },
+  {
+   "symbol": "TORNTPHARM",
+   "at": "2025-05-26T15:15:00",
+   "entry": 3190.9,
+   "sold": "2025-07-17T09:30:00",
+   "exit": 3509.99,
+   "how": "target",
+   "pct": 9.83,
+   "order": 58.46
+  },
+  {
+   "symbol": "TECHM",
+   "at": "2025-05-20T15:15:00",
+   "entry": 754.0,
+   "sold": "2025-09-29T12:00:00",
+   "exit": 678.6,
+   "how": "stop",
+   "pct": -8.374,
+   "order": 61.13
+  },
+  {
+   "symbol": "J&KBANK",
+   "at": "2025-05-19T15:15:00",
+   "entry": 103.48,
+   "sold": "2025-06-30T09:15:00",
+   "exit": 113.828,
+   "how": "target",
+   "pct": 9.423,
+   "order": 57.975
+  },
+  {
+   "symbol": "BANKBARODA",
+   "at": "2025-05-14T15:15:00",
+   "entry": 218.8,
+   "sold": "2025-06-03T09:15:00",
+   "exit": 240.68,
+   "how": "target",
+   "pct": 9.642,
+   "order": 82.575
+  },
+  {
+   "symbol": "IDBI",
+   "at": "2025-05-09T15:15:00",
+   "entry": 76.08,
+   "sold": "2025-05-14T09:15:00",
+   "exit": 83.688,
+   "how": "target",
+   "pct": 9.423,
+   "order": 69.725
+  },
+  {
+   "symbol": "J&KBANK",
+   "at": "2025-05-09T15:15:00",
+   "entry": 89.82,
+   "sold": "2025-05-13T09:30:00",
+   "exit": 98.802,
+   "how": "target",
+   "pct": 9.423,
+   "order": 61.755
+  },
+  {
+   "symbol": "MARUTI",
+   "at": "2025-05-09T15:15:00",
+   "entry": 12259.0,
+   "sold": "2025-08-18T09:15:00",
+   "exit": 13703.0,
+   "how": "target",
+   "pct": 12.518,
+   "order": 72.09
+  },
+  {
+   "symbol": "CANFINHOME",
+   "at": "2025-05-08T15:15:00",
+   "entry": 714.9,
+   "sold": "2025-05-30T09:15:00",
+   "exit": 786.39,
+   "how": "target",
+   "pct": 9.423,
+   "order": 59.725
+  },
+  {
+   "symbol": "SBIN",
+   "at": "2025-05-08T15:15:00",
+   "entry": 770.2,
+   "sold": "2025-09-17T13:15:00",
+   "exit": 847.22,
+   "how": "target",
+   "pct": 11.705,
+   "order": 70.755
+  },
+  {
+   "symbol": "FIVESTAR",
+   "at": "2025-05-07T15:15:00",
+   "entry": 683.6,
+   "sold": "2025-06-09T09:30:00",
+   "exit": 751.96,
+   "how": "target",
+   "pct": 9.423,
+   "order": 66.725
+  },
+  {
+   "symbol": "LTM",
+   "at": "2025-05-07T15:15:00",
+   "entry": 4561.4,
+   "sold": "2025-05-13T09:15:00",
+   "exit": 5017.54,
+   "how": "target",
+   "pct": 9.641,
+   "order": 66.735
+  },
+  {
+   "symbol": "MINDACORP",
+   "at": "2025-05-07T15:15:00",
+   "entry": 483.15,
+   "sold": "2025-05-27T09:15:00",
+   "exit": 531.465,
+   "how": "target",
+   "pct": 9.423,
+   "order": 57.96
+  },
+  {
+   "symbol": "VEDL",
+   "at": "2025-05-07T15:15:00",
+   "entry": 150.112,
+   "sold": "2025-05-29T13:00:00",
+   "exit": 165.124,
+   "how": "target",
+   "pct": 9.642,
+   "order": 76.295
+  },
+  {
+   "symbol": "BLS",
+   "at": "2025-05-06T15:15:00",
+   "entry": 339.45,
+   "sold": "2025-05-13T10:45:00",
+   "exit": 373.395,
+   "how": "target",
+   "pct": 9.423,
+   "order": 67.805
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2025-05-05T15:15:00",
+   "entry": 1477.6,
+   "sold": "2025-07-25T11:45:00",
+   "exit": 1329.84,
+   "how": "stop",
+   "pct": -10.294,
+   "order": 55.0
+  },
+  {
+   "symbol": "GPIL",
+   "at": "2025-05-02T15:15:00",
+   "entry": 181.09,
+   "sold": "2025-05-13T10:45:00",
+   "exit": 199.199,
+   "how": "target",
+   "pct": 9.423,
+   "order": 54.295
+  },
+  {
+   "symbol": "SUMICHEM",
+   "at": "2025-04-29T15:15:00",
+   "entry": 504.1,
+   "sold": "2025-07-07T13:00:00",
+   "exit": 554.51,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.97
+  },
+  {
+   "symbol": "COLPAL",
+   "at": "2025-04-28T15:15:00",
+   "entry": 2693.3,
+   "sold": "2025-06-12T09:30:00",
+   "exit": 2423.97,
+   "how": "stop",
+   "pct": -9.63,
+   "order": 80.84
+  },
+  {
+   "symbol": "INDIAMART",
+   "at": "2025-04-25T15:15:00",
+   "entry": 2244.2,
+   "sold": "2025-06-09T15:00:00",
+   "exit": 2468.62,
+   "how": "target",
+   "pct": 11.647,
+   "order": 69.595
+  },
+  {
+   "symbol": "LUPIN",
+   "at": "2025-04-23T15:15:00",
+   "entry": 2089.7,
+   "sold": "2025-07-11T10:15:00",
+   "exit": 1880.73,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 62.91
+  },
+  {
+   "symbol": "UNIONBANK",
+   "at": "2025-04-23T15:15:00",
+   "entry": 121.64,
+   "sold": "2025-05-08T13:00:00",
+   "exit": 109.476,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 54.685
+  },
+  {
+   "symbol": "DRREDDY",
+   "at": "2025-04-22T15:15:00",
+   "entry": 1175.0,
+   "sold": "2025-06-05T09:15:00",
+   "exit": 1292.5,
+   "how": "target",
+   "pct": 9.642,
+   "order": 63.42
+  },
+  {
+   "symbol": "LTTS",
+   "at": "2025-04-22T15:15:00",
+   "entry": 4400.0,
+   "sold": "2025-09-29T15:15:00",
+   "exit": 3960.0,
+   "how": "stop",
+   "pct": -9.77,
+   "order": 69.22
+  },
+  {
+   "symbol": "NMDC",
+   "at": "2025-04-22T15:15:00",
+   "entry": 65.98,
+   "sold": "2025-06-10T09:15:00",
+   "exit": 72.578,
+   "how": "target",
+   "pct": 9.423,
+   "order": 84.545
+  },
+  {
+   "symbol": "ARE&M",
+   "at": "2025-04-16T15:15:00",
+   "entry": 995.0,
+   "sold": "2025-12-30T11:30:00",
+   "exit": 895.5,
+   "how": "stop",
+   "pct": -9.568,
+   "order": 63.06
+  },
+  {
+   "symbol": "BALKRISIND",
+   "at": "2025-04-16T15:15:00",
+   "entry": 2491.0,
+   "sold": "2025-05-06T10:30:00",
+   "exit": 2740.1,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.975
+  },
+  {
+   "symbol": "HBLENGINE",
+   "at": "2025-04-16T15:15:00",
+   "entry": 515.75,
+   "sold": "2025-05-07T09:15:00",
+   "exit": 464.175,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 63.715
+  },
+  {
+   "symbol": "M&M",
+   "at": "2025-04-16T15:15:00",
+   "entry": 2630.5,
+   "sold": "2025-04-23T09:15:00",
+   "exit": 2893.55,
+   "how": "target",
+   "pct": 9.642,
+   "order": 66.21
+  },
+  {
+   "symbol": "ACE",
+   "at": "2025-04-09T15:15:00",
+   "entry": 1196.85,
+   "sold": "2025-05-22T09:30:00",
+   "exit": 1316.535,
+   "how": "target",
+   "pct": 9.423,
+   "order": 74.29
+  },
+  {
+   "symbol": "DIVISLAB",
+   "at": "2025-04-09T15:15:00",
+   "entry": 5382.8,
+   "sold": "2025-04-22T09:30:00",
+   "exit": 5921.08,
+   "how": "target",
+   "pct": 9.641,
+   "order": 66.345
+  },
+  {
+   "symbol": "FIVESTAR",
+   "at": "2025-04-09T15:15:00",
+   "entry": 698.5,
+   "sold": "2025-04-16T13:00:00",
+   "exit": 768.35,
+   "how": "target",
+   "pct": 9.423,
+   "order": 63.99
+  },
+  {
+   "symbol": "MINDACORP",
+   "at": "2025-04-09T15:15:00",
+   "entry": 475.15,
+   "sold": "2025-04-21T14:30:00",
+   "exit": 522.665,
+   "how": "target",
+   "pct": 9.423,
+   "order": 61.865
+  },
+  {
+   "symbol": "BANKBARODA",
+   "at": "2025-04-08T15:15:00",
+   "entry": 220.8,
+   "sold": "2025-04-29T09:15:00",
+   "exit": 242.88,
+   "how": "target",
+   "pct": 9.642,
+   "order": 79.215
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2025-04-08T15:15:00",
+   "entry": 984.5,
+   "sold": "2025-04-15T09:15:00",
+   "exit": 1084.9,
+   "how": "target",
+   "pct": 9.62,
+   "order": 65.52
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "at": "2025-04-07T15:15:00",
+   "entry": 857.8,
+   "sold": "2025-05-23T15:15:00",
+   "exit": 943.58,
+   "how": "target",
+   "pct": 9.83,
+   "order": 78.63
+  },
+  {
+   "symbol": "BEL",
+   "at": "2025-04-07T15:15:00",
+   "entry": 272.6,
+   "sold": "2025-04-21T09:45:00",
+   "exit": 299.86,
+   "how": "target",
+   "pct": 9.642,
+   "order": 77.07
+  },
+  {
+   "symbol": "HAL",
+   "at": "2025-04-07T15:15:00",
+   "entry": 4009.2,
+   "sold": "2025-04-28T10:45:00",
+   "exit": 4410.12,
+   "how": "target",
+   "pct": 9.641,
+   "order": 77.56
+  },
+  {
+   "symbol": "SCHNEIDER",
+   "at": "2025-04-07T15:15:00",
+   "entry": 593.85,
+   "sold": "2025-05-16T12:00:00",
+   "exit": 653.235,
+   "how": "target",
+   "pct": 9.423,
+   "order": 70.245
+  },
+  {
+   "symbol": "SHRIPISTON",
+   "at": "2025-04-07T15:15:00",
+   "entry": 1719.7,
+   "sold": "2025-04-21T09:45:00",
+   "exit": 1891.67,
+   "how": "target",
+   "pct": 9.423,
+   "order": 71.285
+  },
+  {
+   "symbol": "UNIONBANK",
+   "at": "2025-04-07T15:15:00",
+   "entry": 110.58,
+   "sold": "2025-04-21T09:30:00",
+   "exit": 121.638,
+   "how": "target",
+   "pct": 9.642,
+   "order": 65.12
+  },
+  {
+   "symbol": "AIAENG",
+   "at": "2025-04-03T15:15:00",
+   "entry": 3348.3,
+   "sold": "2025-08-28T09:15:00",
+   "exit": 3013.47,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 56.89
+  },
+  {
+   "symbol": "WIPRO",
+   "at": "2025-04-03T15:15:00",
+   "entry": 250.1,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 225.09,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 69.045
+  },
+  {
+   "symbol": "HBLENGINE",
+   "at": "2025-04-02T15:15:00",
+   "entry": 514.0,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 440.2,
+   "how": "stop",
+   "pct": -14.965,
+   "order": 64.31
+  },
+  {
+   "symbol": "HCLTECH",
+   "at": "2025-04-02T15:15:00",
+   "entry": 1527.9,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 1345.0,
+   "how": "stop",
+   "pct": -12.328,
+   "order": 74.54
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2025-04-01T15:15:00",
+   "entry": 990.0,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 891.0,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 65.17
+  },
+  {
+   "symbol": "INDIANB",
+   "at": "2025-04-01T15:15:00",
+   "entry": 507.3,
+   "sold": "2025-04-21T09:30:00",
+   "exit": 558.03,
+   "how": "target",
+   "pct": 9.423,
+   "order": 73.045
+  },
+  {
+   "symbol": "LODHA",
+   "at": "2025-04-01T15:15:00",
+   "entry": 1161.75,
+   "sold": "2025-04-21T12:00:00",
+   "exit": 1277.925,
+   "how": "target",
+   "pct": 9.422,
+   "order": 65.37
+  },
+  {
+   "symbol": "ARE&M",
+   "at": "2025-03-27T15:15:00",
+   "entry": 1022.0,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 832.3,
+   "how": "stop",
+   "pct": -19.146,
+   "order": 61.59
+  },
+  {
+   "symbol": "PIDILITIND",
+   "at": "2025-03-27T15:15:00",
+   "entry": 1432.8,
+   "sold": "2026-03-30T10:15:00",
+   "exit": 1289.52,
+   "how": "stop",
+   "pct": -9.316,
+   "order": 64.765
+  },
+  {
+   "symbol": "NTPC",
+   "at": "2025-03-26T15:15:00",
+   "entry": 354.85,
+   "sold": "2025-12-08T13:30:00",
+   "exit": 319.365,
+   "how": "stop",
+   "pct": -8.644,
+   "order": 60.01
+  },
+  {
+   "symbol": "CRISIL",
+   "at": "2025-03-25T15:15:00",
+   "entry": 4175.95,
+   "sold": "2025-04-21T09:15:00",
+   "exit": 4593.545,
+   "how": "target",
+   "pct": 10.044,
+   "order": 68.995
+  },
+  {
+   "symbol": "LUPIN",
+   "at": "2025-03-25T15:15:00",
+   "entry": 2066.1,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 1795.2,
+   "how": "stop",
+   "pct": -13.726,
+   "order": 69.92
+  },
+  {
+   "symbol": "NMDC",
+   "at": "2025-03-25T15:15:00",
+   "entry": 66.17,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 58.22,
+   "how": "stop",
+   "pct": -12.635,
+   "order": 69.44
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "at": "2025-03-18T15:15:00",
+   "entry": 853.8,
+   "sold": "2025-03-27T14:45:00",
+   "exit": 939.18,
+   "how": "target",
+   "pct": 9.423,
+   "order": 73.47
+  },
+  {
+   "symbol": "LODHA",
+   "at": "2025-03-17T15:15:00",
+   "entry": 1062.85,
+   "sold": "2025-03-19T13:15:00",
+   "exit": 1169.135,
+   "how": "target",
+   "pct": 9.422,
+   "order": 67.155
+  },
+  {
+   "symbol": "BERGEPAINT",
+   "at": "2025-03-13T15:15:00",
+   "entry": 488.2,
+   "sold": "2025-04-08T13:15:00",
+   "exit": 537.02,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.565
+  },
+  {
+   "symbol": "LTM",
+   "at": "2025-03-11T15:15:00",
+   "entry": 4647.6,
+   "sold": "2025-04-04T11:45:00",
+   "exit": 4182.84,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 67.785
+  },
+  {
+   "symbol": "GRSE",
+   "at": "2025-03-10T15:15:00",
+   "entry": 1360.5,
+   "sold": "2025-03-19T11:15:00",
+   "exit": 1496.55,
+   "how": "target",
+   "pct": 9.423,
+   "order": 69.195
+  },
+  {
+   "symbol": "IEX",
+   "at": "2025-03-10T15:15:00",
+   "entry": 159.61,
+   "sold": "2025-03-24T09:15:00",
+   "exit": 175.571,
+   "how": "target",
+   "pct": 9.423,
+   "order": 86.33
+  },
+  {
+   "symbol": "M&M",
+   "at": "2025-03-10T15:15:00",
+   "entry": 2705.35,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 2425.0,
+   "how": "stop",
+   "pct": -10.725,
+   "order": 65.895
+  },
+  {
+   "symbol": "FIVESTAR",
+   "at": "2025-03-07T15:15:00",
+   "entry": 689.0,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 613.8,
+   "how": "stop",
+   "pct": -11.541,
+   "order": 79.865
+  },
+  {
+   "symbol": "GPIL",
+   "at": "2025-03-07T15:15:00",
+   "entry": 179.0,
+   "sold": "2025-04-02T11:15:00",
+   "exit": 196.9,
+   "how": "target",
+   "pct": 9.423,
+   "order": 69.015
+  },
+  {
+   "symbol": "KPITTECH",
+   "at": "2025-03-07T15:15:00",
+   "entry": 1307.6,
+   "sold": "2025-04-04T09:15:00",
+   "exit": 1176.84,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 74.955
+  },
+  {
+   "symbol": "SBIN",
+   "at": "2025-03-07T15:15:00",
+   "entry": 733.1,
+   "sold": "2025-04-21T09:15:00",
+   "exit": 806.41,
+   "how": "target",
+   "pct": 9.642,
+   "order": 63.335
+  },
+  {
+   "symbol": "UNIONBANK",
+   "at": "2025-03-07T15:15:00",
+   "entry": 110.69,
+   "sold": "2025-04-03T12:00:00",
+   "exit": 121.759,
+   "how": "target",
+   "pct": 9.642,
+   "order": 65.155
+  },
+  {
+   "symbol": "AFFLE",
+   "at": "2025-03-05T15:15:00",
+   "entry": 1435.0,
+   "sold": "2025-03-24T09:15:00",
+   "exit": 1578.5,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.14
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "at": "2025-03-05T15:15:00",
+   "entry": 945.8,
+   "sold": "2025-03-12T11:45:00",
+   "exit": 851.22,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 82.835
+  },
+  {
+   "symbol": "ECLERX",
+   "at": "2025-03-05T15:15:00",
+   "entry": 1350.4,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 1084.0,
+   "how": "stop",
+   "pct": -20.305,
+   "order": 71.505
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2025-03-04T15:15:00",
+   "entry": 998.0,
+   "sold": "2025-03-21T15:00:00",
+   "exit": 1097.8,
+   "how": "target",
+   "pct": 9.423,
+   "order": 80.555
+  },
+  {
+   "symbol": "MGL",
+   "at": "2025-03-04T15:15:00",
+   "entry": 1213.7,
+   "sold": "2025-03-06T14:30:00",
+   "exit": 1335.07,
+   "how": "target",
+   "pct": 9.423,
+   "order": 65.46
+  },
+  {
+   "symbol": "BHARTIARTL",
+   "at": "2025-02-28T15:15:00",
+   "entry": 1569.9,
+   "sold": "2025-03-21T14:30:00",
+   "exit": 1726.89,
+   "how": "target",
+   "pct": 9.642,
+   "order": 67.565
+  },
+  {
+   "symbol": "HDFCAMC",
+   "at": "2025-02-28T15:15:00",
+   "entry": 1739.0,
+   "sold": "2025-03-19T14:15:00",
+   "exit": 1912.9,
+   "how": "target",
+   "pct": 9.642,
+   "order": 80.17
+  },
+  {
+   "symbol": "HAVELLS",
+   "at": "2025-02-27T15:15:00",
+   "entry": 1452.35,
+   "sold": "2025-04-16T10:00:00",
+   "exit": 1597.585,
+   "how": "target",
+   "pct": 9.422,
+   "order": 67.015
+  },
+  {
+   "symbol": "TECHM",
+   "at": "2025-02-27T15:15:00",
+   "entry": 760.6,
+   "sold": "2025-03-12T11:15:00",
+   "exit": 684.54,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 63.44
+  },
+  {
+   "symbol": "LTTS",
+   "at": "2025-02-25T15:15:00",
+   "entry": 4728.0,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 4000.0,
+   "how": "stop",
+   "pct": -15.999,
+   "order": 66.73
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2025-02-25T15:15:00",
+   "entry": 1325.15,
+   "sold": "2025-03-20T13:30:00",
+   "exit": 1457.665,
+   "how": "target",
+   "pct": 9.423,
+   "order": 69.94
+  },
+  {
+   "symbol": "ACE",
+   "at": "2025-02-24T15:15:00",
+   "entry": 1195.0,
+   "sold": "2025-02-28T09:15:00",
+   "exit": 1075.5,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 80.64
+  },
+  {
+   "symbol": "BRITANNIA",
+   "at": "2025-02-24T15:15:00",
+   "entry": 4800.95,
+   "sold": "2025-04-09T10:45:00",
+   "exit": 5281.045,
+   "how": "target",
+   "pct": 9.641,
+   "order": 70.785
+  },
+  {
+   "symbol": "KEI",
+   "at": "2025-02-24T15:15:00",
+   "entry": 3748.25,
+   "sold": "2025-02-27T09:30:00",
+   "exit": 3373.425,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 72.19
+  },
+  {
+   "symbol": "MARUTI",
+   "at": "2025-02-24T15:15:00",
+   "entry": 12336.75,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 11103.075,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 69.555
+  },
+  {
+   "symbol": "CUB",
+   "at": "2025-02-21T15:15:00",
+   "entry": 113.2,
+   "sold": "2025-04-08T09:15:00",
+   "exit": 124.52,
+   "how": "target",
+   "pct": 9.423,
+   "order": 62.395
+  },
+  {
+   "symbol": "LTM",
+   "at": "2025-02-21T15:15:00",
+   "entry": 5299.35,
+   "sold": "2025-02-28T09:30:00",
+   "exit": 4769.415,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 65.925
+  },
+  {
+   "symbol": "DMART",
+   "at": "2025-02-20T15:15:00",
+   "entry": 3626.0,
+   "sold": "2025-03-25T12:00:00",
+   "exit": 3988.6,
+   "how": "target",
+   "pct": 9.642,
+   "order": 60.505
+  },
+  {
+   "symbol": "ITC",
+   "at": "2025-02-20T15:15:00",
+   "entry": 383.5,
+   "sold": "2025-05-26T14:45:00",
+   "exit": 421.85,
+   "how": "target",
+   "pct": 9.642,
+   "order": 65.015
+  },
+  {
+   "symbol": "ALKEM",
+   "at": "2025-02-19T15:15:00",
+   "entry": 4746.45,
+   "sold": "2025-04-23T12:45:00",
+   "exit": 5221.095,
+   "how": "target",
+   "pct": 9.423,
+   "order": 74.26
+  },
+  {
+   "symbol": "SUPREMEIND",
+   "at": "2025-02-17T15:15:00",
+   "entry": 3629.45,
+   "sold": "2025-04-04T13:45:00",
+   "exit": 3266.505,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 73.71
+  },
+  {
+   "symbol": "EICHERMOT",
+   "at": "2025-02-14T15:15:00",
+   "entry": 4703.0,
+   "sold": "2025-03-20T09:15:00",
+   "exit": 5173.3,
+   "how": "target",
+   "pct": 9.642,
+   "order": 68.445
+  },
+  {
+   "symbol": "GRSE",
+   "at": "2025-02-14T15:15:00",
+   "entry": 1357.0,
+   "sold": "2025-02-18T12:00:00",
+   "exit": 1221.3,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 69.335
+  },
+  {
+   "symbol": "NLCINDIA",
+   "at": "2025-02-14T15:15:00",
+   "entry": 194.51,
+   "sold": "2025-02-17T15:15:00",
+   "exit": 213.961,
+   "how": "target",
+   "pct": 9.423,
+   "order": 67.33
+  },
+  {
+   "symbol": "SHRIPISTON",
+   "at": "2025-02-14T15:15:00",
+   "entry": 1939.25,
+   "sold": "2025-03-03T15:15:00",
+   "exit": 1745.325,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 69.74
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "at": "2025-02-14T15:15:00",
+   "entry": 2405.05,
+   "sold": "2025-04-17T10:30:00",
+   "exit": 2645.555,
+   "how": "target",
+   "pct": 10.057,
+   "order": 67.46
+  },
+  {
+   "symbol": "SUNTV",
+   "at": "2025-02-13T15:15:00",
+   "entry": 598.25,
+   "sold": "2025-03-25T09:30:00",
+   "exit": 658.075,
+   "how": "target",
+   "pct": 9.84,
+   "order": 66.905
+  },
+  {
+   "symbol": "KPITTECH",
+   "at": "2025-02-12T15:15:00",
+   "entry": 1347.0,
+   "sold": "2025-02-28T09:15:00",
+   "exit": 1212.3,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 75.06
+  },
+  {
+   "symbol": "BEL",
+   "at": "2025-02-11T15:15:00",
+   "entry": 265.25,
+   "sold": "2025-03-19T12:45:00",
+   "exit": 291.775,
+   "how": "target",
+   "pct": 10.207,
+   "order": 78.89
+  },
+  {
+   "symbol": "FIVESTAR",
+   "at": "2025-02-11T15:15:00",
+   "entry": 700.5,
+   "sold": "2025-02-28T15:00:00",
+   "exit": 770.55,
+   "how": "target",
+   "pct": 9.423,
+   "order": 79.13
+  },
+  {
+   "symbol": "LODHA",
+   "at": "2025-02-11T15:15:00",
+   "entry": 1172.55,
+   "sold": "2025-03-13T15:00:00",
+   "exit": 1055.295,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 66.63
+  },
+  {
+   "symbol": "MARICO",
+   "at": "2025-02-11T15:15:00",
+   "entry": 635.0,
+   "sold": "2025-04-11T09:45:00",
+   "exit": 698.5,
+   "how": "target",
+   "pct": 9.423,
+   "order": 62.99
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "at": "2025-02-11T15:15:00",
+   "entry": 831.0,
+   "sold": "2025-02-28T13:00:00",
+   "exit": 747.9,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 74.69
+  },
+  {
+   "symbol": "ZYDUSLIFE",
+   "at": "2025-02-11T15:15:00",
+   "entry": 943.2,
+   "sold": "2025-04-04T10:00:00",
+   "exit": 848.88,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 72.61
+  },
+  {
+   "symbol": "IPCALAB",
+   "at": "2025-02-05T15:15:00",
+   "entry": 1492.55,
+   "sold": "2025-02-28T12:00:00",
+   "exit": 1343.295,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 63.97
+  },
+  {
+   "symbol": "RAILTEL",
+   "at": "2025-02-03T15:15:00",
+   "entry": 357.2,
+   "sold": "2025-02-12T09:15:00",
+   "exit": 321.48,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 75.13
+  },
+  {
+   "symbol": "BOSCHLTD",
+   "at": "2025-02-01T15:15:00",
+   "entry": 1435.0,
+   "sold": "2025-05-14T09:15:00",
+   "exit": 1578.5,
+   "how": "target",
+   "pct": 9.642,
+   "order": 56.505
+  },
+  {
+   "symbol": "ELECON",
+   "at": "2025-02-01T15:15:00",
+   "entry": 534.15,
+   "sold": "2025-02-03T14:45:00",
+   "exit": 480.735,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 83.435
+  },
+  {
+   "symbol": "INDIANB",
+   "at": "2025-02-01T15:15:00",
+   "entry": 511.4,
+   "sold": "2025-03-13T09:15:00",
+   "exit": 460.26,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 73.955
+  },
+  {
+   "symbol": "SOLARINDS",
+   "at": "2025-02-01T15:15:00",
+   "entry": 10128.65,
+   "sold": "2025-02-06T12:00:00",
+   "exit": 9115.785,
+   "how": "stop",
+   "pct": -10.364,
+   "order": 59.945
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "at": "2025-01-29T15:15:00",
+   "entry": 874.3,
+   "sold": "2025-02-20T09:15:00",
+   "exit": 961.73,
+   "how": "target",
+   "pct": 9.423,
+   "order": 88.085
+  },
+  {
+   "symbol": "DRREDDY",
+   "at": "2025-01-29T15:15:00",
+   "entry": 1180.75,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 1020.0,
+   "how": "stop",
+   "pct": -13.967,
+   "order": 68.27
+  },
+  {
+   "symbol": "ACE",
+   "at": "2025-01-28T15:15:00",
+   "entry": 1241.0,
+   "sold": "2025-02-18T11:30:00",
+   "exit": 1116.9,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 74.675
+  },
+  {
+   "symbol": "RECLTD",
+   "at": "2025-01-28T15:15:00",
+   "entry": 419.7,
+   "sold": "2025-02-17T09:15:00",
+   "exit": 377.73,
+   "how": "stop",
+   "pct": -9.608,
+   "order": 67.575
+  },
+  {
+   "symbol": "TORNTPOWER",
+   "at": "2025-01-28T15:15:00",
+   "entry": 1473.7,
+   "sold": "2025-02-03T10:15:00",
+   "exit": 1326.33,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 60.365
+  },
+  {
+   "symbol": "AIAENG",
+   "at": "2025-01-27T15:15:00",
+   "entry": 3649.95,
+   "sold": "2025-02-24T14:30:00",
+   "exit": 3284.955,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 63.365
+  },
+  {
+   "symbol": "ARE&M",
+   "at": "2025-01-27T15:15:00",
+   "entry": 1008.0,
+   "sold": "2025-03-26T09:15:00",
+   "exit": 1108.8,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.74
+  },
+  {
+   "symbol": "ICICIBANK",
+   "at": "2025-01-27T15:15:00",
+   "entry": 1229.55,
+   "sold": "2025-03-24T09:15:00",
+   "exit": 1355.95,
+   "how": "target",
+   "pct": 9.922,
+   "order": 73.15
+  },
+  {
+   "symbol": "LUPIN",
+   "at": "2025-01-27T15:15:00",
+   "entry": 2079.75,
+   "sold": "2025-02-28T09:15:00",
+   "exit": 1871.775,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 68.485
+  },
+  {
+   "symbol": "INFY",
+   "at": "2025-01-23T15:15:00",
+   "entry": 1784.9,
+   "sold": "2025-03-04T09:15:00",
+   "exit": 1606.41,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 67.745
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "at": "2025-01-22T15:15:00",
+   "entry": 957.8,
+   "sold": "2025-01-27T10:15:00",
+   "exit": 862.02,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 78.66
+  },
+  {
+   "symbol": "GPIL",
+   "at": "2025-01-22T15:15:00",
+   "entry": 182.93,
+   "sold": "2025-01-28T10:15:00",
+   "exit": 164.637,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 74.02
+  },
+  {
+   "symbol": "HOMEFIRST",
+   "at": "2025-01-22T15:15:00",
+   "entry": 995.0,
+   "sold": "2025-02-25T14:00:00",
+   "exit": 895.5,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 72.425
+  },
+  {
+   "symbol": "IDBI",
+   "at": "2025-01-21T15:15:00",
+   "entry": 83.0,
+   "sold": "2025-01-27T10:00:00",
+   "exit": 74.7,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 75.595
+  },
+  {
+   "symbol": "LODHA",
+   "at": "2025-01-21T15:15:00",
+   "entry": 1146.15,
+   "sold": "2025-02-01T12:30:00",
+   "exit": 1260.765,
+   "how": "target",
+   "pct": 9.423,
+   "order": 64.635
+  },
+  {
+   "symbol": "BEL",
+   "at": "2025-01-15T15:15:00",
+   "entry": 268.0,
+   "sold": "2025-02-01T09:15:00",
+   "exit": 295.95,
+   "how": "target",
+   "pct": 10.07,
+   "order": 70.655
+  },
+  {
+   "symbol": "PIIND",
+   "at": "2025-01-15T15:15:00",
+   "entry": 3459.7,
+   "sold": "2025-02-17T11:00:00",
+   "exit": 3113.73,
+   "how": "stop",
+   "pct": -10.459,
+   "order": 77.13
+  },
+  {
+   "symbol": "AJANTPHARM",
+   "at": "2025-01-14T15:15:00",
+   "entry": 2811.45,
+   "sold": "2025-02-11T12:15:00",
+   "exit": 2530.305,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 68.235
+  },
+  {
+   "symbol": "CLEAN",
+   "at": "2025-01-14T15:15:00",
+   "entry": 1367.85,
+   "sold": "2025-02-27T15:00:00",
+   "exit": 1231.065,
+   "how": "stop",
+   "pct": -10.486,
+   "order": 58.65
+  },
+  {
+   "symbol": "KPITTECH",
+   "at": "2025-01-14T15:15:00",
+   "entry": 1323.45,
+   "sold": "2025-01-30T09:15:00",
+   "exit": 1455.795,
+   "how": "target",
+   "pct": 9.423,
+   "order": 76.98
+  },
+  {
+   "symbol": "AAVAS",
+   "at": "2025-01-13T15:15:00",
+   "entry": 1634.95,
+   "sold": "2025-03-10T09:30:00",
+   "exit": 1798.445,
+   "how": "target",
+   "pct": 9.423,
+   "order": 70.02
+  },
+  {
+   "symbol": "AXISBANK",
+   "at": "2025-01-13T15:15:00",
+   "entry": 1048.95,
+   "sold": "2025-01-27T09:15:00",
+   "exit": 943.1,
+   "how": "stop",
+   "pct": -10.453,
+   "order": 78.465
+  },
+  {
+   "symbol": "PETRONET",
+   "at": "2025-01-13T15:15:00",
+   "entry": 300.35,
+   "sold": "2025-02-14T13:30:00",
+   "exit": 270.315,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 68.375
+  },
+  {
+   "symbol": "ALKEM",
+   "at": "2025-01-10T15:15:00",
+   "entry": 5378.5,
+   "sold": "2025-02-10T09:30:00",
+   "exit": 4840.65,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 75.895
+  },
+  {
+   "symbol": "CIPLA",
+   "at": "2025-01-10T15:15:00",
+   "entry": 1468.05,
+   "sold": "2025-10-20T13:00:00",
+   "exit": 1614.855,
+   "how": "target",
+   "pct": 10.731,
+   "order": 71.67
+  },
+  {
+   "symbol": "GESHIP",
+   "at": "2025-01-10T15:15:00",
+   "entry": 937.5,
+   "sold": "2025-02-27T12:15:00",
+   "exit": 843.75,
+   "how": "stop",
+   "pct": -9.769,
+   "order": 81.79
+  },
+  {
+   "symbol": "HINDCOPPER",
+   "at": "2025-01-10T15:15:00",
+   "entry": 233.91,
+   "sold": "2025-02-17T09:15:00",
+   "exit": 210.519,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 65.125
+  },
+  {
+   "symbol": "JSL",
+   "at": "2025-01-10T15:15:00",
+   "entry": 625.65,
+   "sold": "2025-04-04T10:00:00",
+   "exit": 563.085,
+   "how": "stop",
+   "pct": -10.472,
+   "order": 62.74
+  },
+  {
+   "symbol": "SONACOMS",
+   "at": "2025-01-10T15:15:00",
+   "entry": 569.25,
+   "sold": "2025-01-24T09:15:00",
+   "exit": 510.0,
+   "how": "stop",
+   "pct": -11.038,
+   "order": 68.165
+  },
+  {
+   "symbol": "BALKRISIND",
+   "at": "2025-01-09T15:15:00",
+   "entry": 2780.0,
+   "sold": "2025-03-04T09:30:00",
+   "exit": 2502.0,
+   "how": "stop",
+   "pct": -10.488,
+   "order": 71.2
+  },
+  {
+   "symbol": "ANANDRATHI",
+   "at": "2025-01-08T15:15:00",
+   "entry": 957.4,
+   "sold": "2025-01-10T12:15:00",
+   "exit": 1053.14,
+   "how": "target",
+   "pct": 9.423,
+   "order": 83.68
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "at": "2025-01-08T15:15:00",
+   "entry": 353.8,
+   "sold": "2025-02-07T15:15:00",
+   "exit": 389.18,
+   "how": "target",
+   "pct": 9.642,
+   "order": 77.94
+  },
+  {
+   "symbol": "SBIN",
+   "at": "2025-01-08T15:15:00",
+   "entry": 771.45,
+   "sold": "2025-02-28T09:15:00",
+   "exit": 694.305,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 64.515
+  },
+  {
+   "symbol": "CIEINDIA",
+   "at": "2025-01-06T15:15:00",
+   "entry": 471.45,
+   "sold": "2025-02-13T14:15:00",
+   "exit": 424.305,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 69.385
+  },
+  {
+   "symbol": "DABUR",
+   "at": "2025-01-06T15:15:00",
+   "entry": 504.2,
+   "sold": "2025-04-07T09:15:00",
+   "exit": 435.0,
+   "how": "stop",
+   "pct": -14.336,
+   "order": 69.69
+  },
+  {
+   "symbol": "INDIANB",
+   "at": "2025-01-06T15:15:00",
+   "entry": 486.1,
+   "sold": "2025-01-30T09:15:00",
+   "exit": 534.71,
+   "how": "target",
+   "pct": 9.423,
+   "order": 73.78
+  },
+  {
+   "symbol": "MEDANTA",
+   "at": "2025-01-06T15:15:00",
+   "entry": 1067.3,
+   "sold": "2025-02-07T15:15:00",
+   "exit": 1174.03,
+   "how": "target",
+   "pct": 9.423,
+   "order": 61.22
+  },
+  {
+   "symbol": "BANKBARODA",
+   "at": "2025-01-03T15:15:00",
+   "entry": 226.35,
+   "sold": "2025-01-13T14:30:00",
+   "exit": 203.715,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 74.895
+  },
+  {
+   "symbol": "HAVELLS",
+   "at": "2025-01-03T15:15:00",
+   "entry": 1702.2,
+   "sold": "2025-01-13T13:15:00",
+   "exit": 1531.98,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 60.035
+  },
+  {
+   "symbol": "KAJARIACER",
+   "at": "2025-01-03T15:15:00",
+   "entry": 1138.75,
+   "sold": "2025-01-13T14:30:00",
+   "exit": 1024.875,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 61.36
+  },
+  {
+   "symbol": "PIDILITIND",
+   "at": "2025-01-03T15:15:00",
+   "entry": 1468.4,
+   "sold": "2025-02-28T12:00:00",
+   "exit": 1321.56,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 73.455
+  },
+  {
+   "symbol": "AUBANK",
+   "at": "2025-01-02T15:15:00",
+   "entry": 571.15,
+   "sold": "2025-02-18T09:15:00",
+   "exit": 514.035,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 68.145
+  },
+  {
+   "symbol": "BSOFT",
+   "at": "2025-01-02T15:15:00",
+   "entry": 563.9,
+   "sold": "2025-02-11T12:00:00",
+   "exit": 507.51,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 68.4
+  },
+  {
+   "symbol": "CANFINHOME",
+   "at": "2025-01-02T15:15:00",
+   "entry": 729.05,
+   "sold": "2025-01-13T13:30:00",
+   "exit": 656.145,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 62.245
+  },
+  {
+   "symbol": "HDFCAMC",
+   "at": "2025-01-02T15:15:00",
+   "entry": 2055.5,
+   "sold": "2025-01-10T14:00:00",
+   "exit": 1849.95,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 68.715
+  },
+  {
+   "symbol": "HINDUNILVR",
+   "at": "2025-01-02T15:15:00",
+   "entry": 2330.944,
+   "sold": "2025-08-01T09:15:00",
+   "exit": 2564.039,
+   "how": "target",
+   "pct": 10.674,
+   "order": 74.145
+  },
+  {
+   "symbol": "IDBI",
+   "at": "2025-01-02T15:15:00",
+   "entry": 76.66,
+   "sold": "2025-01-10T14:00:00",
+   "exit": 68.994,
+   "how": "stop",
+   "pct": -10.631,
+   "order": 81.605
+  },
+  {
+   "symbol": "BAJAJ-AUTO",
+   "at": "2025-01-01T15:15:00",
+   "entry": 8526.5,
+   "sold": "2025-03-03T09:15:00",
+   "exit": 7673.85,
+   "how": "stop",
+   "pct": -10.363,
+   "order": 72.115
+  },
+  {
+   "symbol": "BRITANNIA",
+   "at": "2025-01-01T15:15:00",
+   "entry": 4795.8,
+   "sold": "2025-02-01T12:15:00",
+   "exit": 5275.38,
+   "how": "target",
+   "pct": 9.641,
+   "order": 77.275
+  },
+  {
+   "symbol": "DLF",
+   "at": "2025-01-01T15:15:00",
+   "entry": 824.05,
+   "sold": "2025-01-13T09:15:00",
+   "exit": 741.645,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 63.23
+  },
+  {
+   "symbol": "INDIAMART",
+   "at": "2025-01-01T15:15:00",
+   "entry": 2285.8,
+   "sold": "2025-01-27T09:15:00",
+   "exit": 2057.22,
+   "how": "stop",
+   "pct": -10.632,
+   "order": 81.325
+  },
+  {
+   "symbol": "LTTS",
+   "at": "2025-01-01T15:15:00",
+   "entry": 4701.55,
+   "sold": "2025-01-16T09:15:00",
+   "exit": 5171.705,
+   "how": "target",
+   "pct": 9.422,
+   "order": 68.835
+  },
+  {
+   "symbol": "SIEMENS",
+   "at": "2025-01-01T15:15:00",
+   "entry": 3301.537,
+   "sold": "2025-01-13T11:00:00",
+   "exit": 2971.383,
+   "how": "stop",
+   "pct": -10.362,
+   "order": 66.405
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "at": "2025-01-01T15:15:00",
+   "entry": 2406.3,
+   "sold": "2025-02-01T12:15:00",
+   "exit": 2646.93,
+   "how": "target",
+   "pct": 9.642,
+   "order": 69.77
+  }
+ ]
+}

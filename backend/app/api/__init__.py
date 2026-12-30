@@ -3,9 +3,9 @@ from datetime import date, timedelta
 from decimal import Decimal
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import RedirectResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import func, select, text
 
 from ..core.config import settings
@@ -13,7 +13,12 @@ from ..core.crypto import encrypt
 from ..core.db import session_scope
 from ..core.timeutil import now_ist, now_utc
 from ..derivatives import derivatives
+from ..dictionary import TABLES
+from ..explorer import QueryError, query, schema, statistics
+from .. import buy_page, deep_research
+from ..company import deep, holdings, listing, names
 from ..jobs import JOBS, enqueue
+from ..jobs.buys import after_login
 from ..jobs.macro import record
 from ..jobs.universe import apply_constituents
 from ..models import (Announcement, CorporateAction, DataSource, FinancialFact, FinancialFiling, Instrument,
@@ -24,8 +29,6 @@ from ..screen import one, overview
 from ..sources import SourceError
 from ..sources import kite as kite_source
 from ..sources.nse import parse_constituents
-from ..paper import overview as paper_overview
-from ..strategy import STUDY, backtest, candlesticks, evening, longer_trades, named_strategies, quick_trades, six_strategies
 from ..valuation import valuation
 
 router = APIRouter()
@@ -73,9 +76,11 @@ def kite_callback(request_token: str = "", state: str = "", status: str = "", s=
         return back("failed")
     row.token_encrypted, row.login_at = encrypt(token), now_utc()
     row.expires_at = kite_source.token_expiry(row.login_at)
+    later = after_login(s)  # today's list first, if it is due
+    enqueue(s, "holdings", "login")
     enqueue(s, "quotes", "login")  # skips itself when the market is closed
-    enqueue(s, "prices", "login")
-    enqueue(s, "derivatives", "login")
+    enqueue(s, "prices", "login", run_after=later)
+    enqueue(s, "derivatives", "login", run_after=later)
     return back("connected")
 
 
@@ -83,7 +88,7 @@ def kite_callback(request_token: str = "", state: str = "", status: str = "", s=
 @router.get("/status")
 def status(s=Depends(db)):
     k = s.get(KiteSession, 1)
-    snap = s.scalar(select(UniverseSnapshot).order_by(UniverseSnapshot.id.desc()).limit(1))
+    snap = s.scalar(select(UniverseSnapshot).where(UniverseSnapshot.index_name == "NIFTY 100").order_by(UniverseSnapshot.id.desc()).limit(1))
     runs = {r["name"]: r for r in rows(s.execute(text("""
         select distinct on (name) name, status, started_at, finished_at, rows_written, progress, details, error
         from ingestion_run order by name, id desc""")))}
@@ -254,6 +259,24 @@ def stock_derivatives(symbol: str, s=Depends(db)):
     return derivatives(s, find(s, symbol))
 
 
+@router.get("/companies")
+def companies(s=Depends(db)):
+    """For the Companies page: price, support and the past year of each company."""
+    return listing(s)
+
+
+@router.get("/names")
+def all_names(s=Depends(db)):
+    """For the search: every company and index that can be opened."""
+    return names(s)
+
+
+@router.get("/holdings")
+def own_shares(s=Depends(db)):
+    """The company shares in your Kite account. Reading only."""
+    return holdings(s)
+
+
 @router.get("/screen")
 def screen(s=Depends(db)):
     return overview(s)
@@ -264,49 +287,93 @@ def stock_screen(symbol: str, s=Depends(db)):
     return one(s, find(s, symbol).id)
 
 
-@router.get("/strategy")
-def strategy(s=Depends(db)):
-    return evening(s)
+@router.get("/pulse")
+def pulse(s=Depends(db)):
+    k = s.get(KiteSession, 1)
+    return buy_page.pulse(s) | {"kite": {"configured": bool(settings().kite_api_key and settings().kite_api_secret), "connected": bool(k and k.token_encrypted and k.expires_at > now_utc()), "expires_at": k.expires_at if k else None}}
 
 
-@router.get("/strategy/backtest")
-def strategy_backtest(s=Depends(db)):
-    return backtest(s)
+@router.get("/buys")
+def buy_list(s=Depends(db)):
+    """The latest buy list, by industry, with the argument for each company, and the purchases approved so far."""
+    return buy_page.overview(s)
 
 
-@router.get("/strategy/study")
-def strategy_study(s=Depends(db)):
-    return backtest(s, STUDY)
+@router.get("/buys/{idea_id}/charts")
+def buy_charts(idea_id: int, s=Depends(db)):
+    found = buy_page.charts(s, idea_id)
+    if not found:
+        raise HTTPException(404, "No such recommendation")
+    return found
 
 
-@router.get("/strategy/intraday")
-def strategy_intraday():
-    return quick_trades()
+class Approval(BaseModel):
+    quantity: int = Field(ge=1, le=10_000_000)
 
 
-@router.get("/strategy/named")
-def strategy_named():
-    return named_strategies()
+def carried_out(do):
+    try:
+        o = do()
+    except buy_page.Refused as e:
+        raise HTTPException(409, str(e))
+    return {"id": o.id, "status": getattr(o, "status", None)}
 
 
-@router.get("/strategy/six")
-def strategy_six():
-    return six_strategies()
+@router.post("/buys/{idea_id}/approve", status_code=201)
+def approve_buy(idea_id: int, body: Approval, s=Depends(db)):
+    """Approve a purchase with pretend money. Nothing is sent to a broker."""
+    return carried_out(lambda: buy_page.approve(s, idea_id, body.quantity))
 
 
-@router.get("/strategy/candles")
-def strategy_candles():
-    return candlesticks()
+@router.post("/buys/{idea_id}/skip")
+def skip_buy(idea_id: int, s=Depends(db)):
+    """Note that you decided against it. It is still followed, so your choices can be compared with the list."""
+    return carried_out(lambda: buy_page.skip(s, idea_id, True))
 
 
-@router.get("/strategy/longer")
-def strategy_longer():
-    return longer_trades()
+@router.post("/buys/{idea_id}/unskip")
+def unskip_buy(idea_id: int, s=Depends(db)):
+    return carried_out(lambda: buy_page.skip(s, idea_id, False))
 
 
-@router.get("/paper")
-def paper(s=Depends(db)):
-    return paper_overview(s)
+@router.post("/buys/orders/{order_id}/sell")
+def sell_buy(order_id: int, s=Depends(db)):
+    return carried_out(lambda: buy_page.sell(s, order_id))
+
+
+@router.post("/buys/orders/{order_id}/undo")
+def undo_buy(order_id: int, s=Depends(db)):
+    return carried_out(lambda: buy_page.undo(s, order_id))
+
+
+@router.get("/instruments/{symbol}/deep")
+def deep_dive(symbol: str, s=Depends(db)):
+    return deep(s, find(s, symbol))
+
+
+# ---------- database page ----------
+@router.get("/database")
+def database(s=Depends(db)):
+    return schema(s)
+
+
+@router.get("/database/{table}/statistics")
+def table_statistics(table: str):
+    if table not in TABLES:
+        raise HTTPException(404, "No such table")
+    return statistics(table)
+
+
+class Statement(BaseModel):
+    sql: str
+
+
+@router.post("/database/query")
+def run_query(body: Statement):
+    try:
+        return query(body.sql)
+    except QueryError as e:
+        raise HTTPException(422, str(e))
 
 
 @router.get("/regime")
@@ -341,6 +408,33 @@ def research(day: date | None = None, s=Depends(db)):
         "executive_summary": run.executive_summary, "watch": run.watch or [],
         "gaps": run.gaps, "rejected_items": run.rejected_items}}
 
+
+@router.get("/research/deep")
+def deep_labels(s=Depends(db)):
+    """The newest verdict on each company that was looked at, and the runs under way."""
+    return deep_research.labels(s)
+
+
+@router.get("/research/deep/{key}")
+def deep_report(key: int, s=Depends(db)):
+    found = deep_research.report(s, key)
+    if not found:
+        raise HTTPException(404, "No such report")
+    return found
+
+
+@router.get("/instruments/{symbol}/research")
+def company_research(symbol: str, s=Depends(db)):
+    return deep_research.page(s, find(s, symbol))
+
+
+@router.post("/instruments/{symbol}/research", status_code=202)
+def start_research(symbol: str):
+    """Start one Claude cloud run on this company. It counts towards your Claude usage."""
+    try:
+        return {"id": deep_research.ask(symbol)}
+    except deep_research.Refused as e:
+        raise HTTPException(409, str(e))
 
 class Review(BaseModel):
     decision: Literal["approved", "rejected"]

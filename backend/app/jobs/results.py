@@ -50,9 +50,22 @@ def run(ctx, client: NseClient | None = None):
         ctx.step(f"{inst.symbol}: {new} new filings listed", new)
     with session_scope() as s:
         # Failed files are tried again on each run.
-        todo = s.execute(select(FinancialFiling.id, FinancialFiling.xbrl_url, Instrument.symbol).join(Instrument).where(
-            FinancialFiling.status.in_(["listed", "failed"]), FinancialFiling.xbrl_url.is_not(None)
-        ).order_by(FinancialFiling.published_at.desc())).all()
+        todo = waiting(s, [i.id for i in stocks])
+    failed = read(ctx, nse, todo)
+    ctx.details.update(files=len(todo), failed=failed)
+    if len(todo) > failed:  # check new figures now, not after tomorrow's prices
+        with session_scope() as s:
+            enqueue(s, "quality", "follow-up")
+
+
+def waiting(s, ids: list[int]) -> list:
+    return s.execute(select(FinancialFiling.id, FinancialFiling.xbrl_url, Instrument.symbol).join(Instrument).where(
+        FinancialFiling.status.in_(["listed", "failed"]), FinancialFiling.xbrl_url.is_not(None), Instrument.id.in_(ids)
+    ).order_by(FinancialFiling.published_at.desc())).all()
+
+
+def read(ctx, nse, todo: list) -> int:
+    """Download and store results files. Returns how many could not be read."""
     failed = 0
     for i, (fid, url, symbol) in enumerate(todo, 1):
         n = 0
@@ -70,7 +83,4 @@ def run(ctx, client: NseClient | None = None):
                 f = s.get(FinancialFiling, fid)
                 f.status, f.error = "failed", str(e)
         ctx.step(f"Results file {i} of {len(todo)} ({symbol})", n)
-    ctx.details.update(files=len(todo), failed=failed)
-    if len(todo) > failed:  # check new figures now, not after tomorrow's prices
-        with session_scope() as s:
-            enqueue(s, "quality", "follow-up")
+    return failed

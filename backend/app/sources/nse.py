@@ -13,6 +13,10 @@ from .http import PoliteClient
 
 API = "https://www.nseindia.com/api/"
 CONSTITUENTS_URL = "https://nsearchives.nseindia.com/content/indices/ind_nifty100list.csv"
+WIDE_URL = "https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv"
+TOTAL_URL = "https://nsearchives.nseindia.com/content/indices/ind_niftytotalmarket_list.csv"  # about 750 companies
+SYMBOL_CHANGES_URL = "https://nsearchives.nseindia.com/content/equities/symbolchange.csv"
+DEAL_COLUMNS = ["Date", "Symbol", "Security Name", "Client Name", "Buy / Sell", "Quantity Traded", "Trade Price / Wght. Avg. Price"]
 
 
 @dataclass(frozen=True)
@@ -55,6 +59,17 @@ class Holding:
 
 
 @dataclass(frozen=True)
+class Deal:
+    kind: str  # bulk | block
+    deal_date: date
+    symbol: str  # as it was on the day
+    client: str
+    side: str
+    quantity: int
+    price: Decimal
+
+
+@dataclass(frozen=True)
 class Notice:
     symbol: str
     kind: str
@@ -62,15 +77,15 @@ class Notice:
     note: str
 
 
-def parse_constituents(text: str) -> list[Constituent]:
+def parse_constituents(text: str, size: int = 100) -> list[Constituent]:
     rows = list(csv.DictReader(io.StringIO(text.lstrip("\ufeff"))))
     try:
         out = [Constituent(r["Symbol"].strip(), r["ISIN Code"].strip(), r["Company Name"].strip(),
                            r["Industry"].strip()) for r in rows]
     except KeyError as e:
         raise SourceError(f"Constituent file has no column {e}")
-    # Demergers can briefly add extra lines, so allow a little slack around 100.
-    if not 95 <= len(out) <= 110 or len({c.isin for c in out}) != len(out):
+    # Demergers can briefly add extra lines, so allow a little slack.
+    if not .95 * size <= len(out) <= size + 10 or len({c.isin for c in out}) != len(out):
         raise SourceError(f"Constituent file looks wrong: {len(out)} rows")
     return out
 
@@ -179,6 +194,37 @@ def parse_surveillance(rows: list[dict], stamp: str) -> list[Notice]:
     return out
 
 
+def parse_symbol_changes(content: str) -> dict[str, str]:
+    steps = {}
+    for r in csv.reader(io.StringIO(content)):
+        day = parse_nse_date(r[-1]) if len(r) >= 4 else None
+        if day:
+            steps[r[-3].strip()] = r[-2].strip()
+    if not steps:
+        raise SourceError("The list of symbol changes could not be read")
+    out = {}
+    for old in steps:
+        new, seen = steps[old], {old}
+        while new in steps and new not in seen:
+            seen.add(new)
+            new = steps[new]
+        out[old] = new
+    return out
+
+
+def parse_deals(content: str, kind: str) -> list[Deal]:
+    rows = [r for r in csv.reader(io.StringIO(content.lstrip("\ufeff"))) if any(x.strip() for x in r)]
+    if not rows or [x.strip() for x in rows[0][:7]] != DEAL_COLUMNS:
+        raise SourceError(f"The list of {kind} deals has changed shape")
+    out, number = [], lambda x: Decimal(x.replace(",", "").strip())
+    for r in rows[1:]:
+        day, side = parse_nse_date(r[0]), r[4].strip().upper()
+        if not day or side not in ("BUY", "SELL"):
+            raise SourceError(f"A {kind} deal could not be read: {r}")
+        out.append(Deal(kind, day, r[1].strip(), " ".join(r[3].split()), side, int(number(r[5])), number(r[6])))
+    return out
+
+
 class NseClient:
     def __init__(self, client: PoliteClient | None = None):
         self.http = client or PoliteClient(settings().nse_min_interval)
@@ -199,6 +245,13 @@ class NseClient:
     def constituents(self):
         r = self.http.get(CONSTITUENTS_URL)
         return parse_constituents(r.text), CONSTITUENTS_URL, r.content
+
+    def wide(self):
+        r = self.http.get(WIDE_URL)
+        return parse_constituents(r.text, 500), WIDE_URL, r.content
+
+    def total(self) -> list[Constituent]:
+        return parse_constituents(self.http.get(TOTAL_URL).text, 750)
 
     def holidays(self) -> list[tuple[date, str]]:
         d, _, _ = self._json("holiday-master", {"type": "trading"})
@@ -246,3 +299,14 @@ class NseClient:
 
     def document(self, url: str) -> bytes:
         return self.http.get(url).content
+
+    def symbol_changes(self) -> dict[str, str]:
+        """Old symbol -> new symbol, following companies that changed more than once."""
+        return parse_symbol_changes(self.http.get(SYMBOL_CHANGES_URL).text)
+
+    def large_deals(self, kind: str, start: date, end: date) -> tuple[list[Deal], str, bytes]:
+        """Bulk or block deals of all companies. The JSON version stops at 70 rows without saying so, so the file version is used.
+        Ask for at most a year at a time."""
+        r = self.http.get(API + "historicalOR/bulk-block-short-deals", {
+            "optionType": f"{kind}_deals", "from": f"{start:%d-%m-%Y}", "to": f"{end:%d-%m-%Y}", "csv": "true"})
+        return parse_deals(r.text, kind), str(r.url), r.content

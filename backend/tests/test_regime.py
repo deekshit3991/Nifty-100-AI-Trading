@@ -171,7 +171,7 @@ def test_job_keeps_the_published_score(db, stocks, monkeypatch):
         assert first == rows[-1].score
         page = R.market(s, None, evening)
         assert page["current"] and page["day"]["date"] == DAYS[-1] and page["previous"]["date"] == DAYS[-2]
-        assert len(page["day"]["components"]) == 5 and sum(r["sessions"] for r in page["record"]) == len(rows) - 20
+        assert len(page["day"]["components"]) == 5 and "record" not in page
         assert not R.market(s, None, evening + timedelta(days=5))["current"]
         assert R.market(s, date(2020, 1, 1), evening)["day"] is None
     # The official close arrives overnight and moves the score. What was shown stays.
