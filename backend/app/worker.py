@@ -11,7 +11,7 @@ from sqlalchemy import select, text, update
 
 from .core.db import engine, session_scope
 from .core.timeutil import IST, now_utc
-from . import deep_research
+from . import business, deep_research
 from .jobs import JOBS, LANES, Context, More, Stopped, enqueue
 from .jobs.live import poll as poll_prices
 from .jobs.research_import import poll_inbox
@@ -162,6 +162,7 @@ def main():
     threads += [threading.Thread(target=loop, args=(inbox, stop, 15)),
                 threading.Thread(target=loop, args=(poll_repo, stop, 180)),
                 threading.Thread(target=loop, args=(deep_research.poll, stop, 30)),
+                threading.Thread(target=loop, args=(business.poll, stop, 30)),
                 threading.Thread(target=loop, args=(lambda: poll_prices() and False, stop, 10)),
                 threading.Thread(target=loop, args=(lambda: enqueue_due(now_utc()), stop, 30))]
     for t in threads:

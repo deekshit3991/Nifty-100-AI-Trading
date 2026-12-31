@@ -226,19 +226,6 @@ def test_an_approval_can_be_refused_or_taken_back(db, idea, monkeypatch):
             P.approve(s, idea.id, 1)
 
 
-def test_skipping(client, db, idea):
-    head = {"X-App": "nifty100"}
-    post = lambda path: client.post(f"/api/v1/buys/{path}", headers=head, json={"quantity": 10} if "approve" in path else None).status_code
-    first = lambda: client.get("/api/v1/buys").json()["groups"][0]["ideas"][0]
-    left = lambda: client.get("/api/v1/pulse").json()["list"]["left"]
-    assert first()["skipped_at"] is None and left() == 1
-    assert post(f"{idea.id}/skip") == 200 and first()["skipped_at"] and left() == 0
-    assert post(f"{idea.id}/unskip") == 200 and first()["skipped_at"] is None and left() == 1
-    assert post(f"{idea.id}/skip") == 200 and post(f"{idea.id}/approve") == 201  # a changed mind
-    x = first()
-    assert x["skipped_at"] is None and x["held"] == "waiting" and x["approved"] and left() == 0 and post(f"{idea.id}/skip") == 409 and post("999/skip") == 409
-
-
 def test_a_split_restates_the_number_of_shares(db, idea):
     with db() as s:
         o = approved(s, idea, 50)

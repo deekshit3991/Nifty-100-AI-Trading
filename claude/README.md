@@ -40,16 +40,18 @@ A file that fails the checks goes to `exchange/rejected` on the PC, with a `.rea
 
     docker compose run --rm --no-deps -T api python -m app.jobs.research_import > claude/research-repo/research.schema.json
 
-# Deep research on one company
+# Deep research, and what a company does
 
-A second cloud task, started by a button in the app. It uses the same repo and the same read-only GitHub token as the daily task, and writes its reports to the folder `deep/`.
+A second cloud task with two jobs. **Deep research** on one company is started only by a button in the app and writes to the folder `deep/`. **Business texts** say what a company does, how it earns, what protects it and who it competes with, and go to the folder `business/`. The task uses the same repo and the same read-only GitHub token as the daily task.
 
 1. On https://claude.ai/code/routines, make a task called **Deep research** with the whole of `deep_research_prompt.md` as its prompt, only the research repo, and no connectors.
 2. **Cloud environment:** choose one with full network access. The report needs company websites, news and foreign sources, which cannot be listed in advance.
 3. **Trigger:** none on a schedule. Add an **API** trigger and create its token. It is shown once.
 4. In `.env`, set `DEEP_RESEARCH_TASK` to the id of the task (`trig_...`, the end of its web address) and `DEEP_RESEARCH_TOKEN` to the token. Never paste the token into a chat.
-5. Run `docker compose up -d`, open a company and choose **Start deep research**.
+5. Run `docker compose up -d`, open a company and choose **Start deep research**, or press **Start** in its row on the Companies page.
 
-Each run takes about 10 minutes and counts towards your Claude usage. The app sends the company's name, price, scores, results and dividends, and nothing about you or your purchases.
+Business texts are asked for by the app itself, after 15:31 on trading days, for companies on the newest buy list, those whose price you wait for and those you hold that have no text yet: at most 6 companies in a run and 12 a day (`A_RUN` and `A_DAY` in `backend/app/business.py`). For any other company, press **Have Claude write it** on its page. The app sends each company's name, industry and reported figures.
+
+A deep research run takes about 10 minutes. Every run counts towards your Claude usage. For deep research the app sends the company's name, price, scores, results and dividends. Neither job is told anything about you, your purchases or your holdings.
 
 The Python block in the prompt is a copy of `backend/app/deep_check.py` without its first line. When you change one, change the other, and paste the new prompt into the task. The app still reads reports written by earlier versions of the prompt.

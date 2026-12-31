@@ -6,6 +6,7 @@ from sqlalchemy import select, text
 
 from .. import buys as B
 from .. import support as S
+from .. import views
 from ..buy_page import background, follow_ideas, follow_orders
 from ..core.db import session_scope
 from ..core.timeutil import IST, now_ist, now_utc
@@ -94,7 +95,9 @@ def run(ctx):
         n = give(ctx, day, eve, False, charts())
         ctx.details.update(listed=n)
     followed = follow_ideas(ctx)
-    ctx.details.update(followed=followed, orders=follow_orders(ctx))
+    orders = follow_orders(ctx)
+    with session_scope() as s:
+        ctx.details.update(followed=followed, orders=orders, prices_reached=views.follow(s))
     ctx.step(f"Buy list of {day}: {followed} entries followed")
 
 

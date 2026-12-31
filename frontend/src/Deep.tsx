@@ -35,19 +35,34 @@ export function ResearchTag({ symbol }: { symbol: string }) {
   return <span title={`Deep research of ${day(r.run_date)}: ${full}${r.outdated ? ". New results came out since" : ""}`}><Badge tone={r.outdated ? "idle" : tone}>{r.outdated ? "Research out of date" : `Research: ${full.toLowerCase()}`}</Badge></span>;
 }
 
-/** A run is started here and nowhere else, always after a question, because it costs part of the Claude allowance. */
-function Start({ symbol, name, again, small }: { symbol: string; name: string; again?: boolean; small?: boolean }) {
-  const { say, renew } = useLive(), [open, setOpen] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState<string>();
+export type Firm = { symbol: string; name: string };
+/** The question before a run. A run is started here and nowhere else, because it costs part of the Claude allowance. */
+export function Ask({ of, close }: { of?: Firm; close: () => void }) {
+  const { say, renew } = useLive(), [busy, setBusy] = useState(false), [error, setError] = useState<string>();
+  useEffect(() => setError(undefined), [of]);
   const go = async () => {
     setBusy(true); setError(undefined);
-    try { await post(`instruments/${encodeURIComponent(symbol)}/research`); setOpen(false); say(`Research on ${plain(name)} has started`); } catch (e) { setError((e as Error).message); }
+    try { await post(`instruments/${encodeURIComponent(of!.symbol)}/research`); close(); say(`Research on ${plain(of!.name)} has started`); } catch (e) { setError((e as Error).message); }
     setBusy(false); renew();
   };
-  return <><button className={`btn${small ? " sm" : ""}`} onClick={() => { setError(undefined); setOpen(true); }}>{again ? "Run it again" : "Start deep research"}</button>
-    <Dialog open={open} close={() => setOpen(false)} label="Deep research"><div className="in"><h2>Research {plain(name)}?</h2>
+  return <Dialog open={!!of} close={close} label="Deep research"><div className="in"><h2>Research {plain(of?.name ?? "")}?</h2>
       <p>Claude reads the filings, the results call and the news, and comes back with a verdict and a report. It takes about 10 minutes and counts towards your Claude usage.</p>
       <p>The app sends the company's name, price, results and scores. It sends nothing about you or your purchases.</p><Failed error={error} />
-      <div className="answers"><button className="btn" onClick={() => setOpen(false)}>Not now</button><button className="btn go" disabled={busy} onClick={go}>{busy ? "Starting…" : "Start"}</button></div></div></Dialog></>;
+      <div className="answers"><button className="btn" onClick={close}>Not now</button><button className="btn go" disabled={busy} onClick={go}>{busy ? "Starting…" : "Start"}</button></div></div></Dialog>;
+}
+
+function Start({ symbol, name, again, small }: Firm & { again?: boolean; small?: boolean }) {
+  const [of, setOf] = useState<Firm>();
+  return <><button className={`btn${small ? " sm" : ""}`} onClick={() => setOf({ symbol, name })}>{again ? "Run it again" : "Start deep research"}</button><Ask of={of} close={() => setOf(undefined)} /></>;
+}
+
+/** In a table of companies: the verdict, which opens the report, and the button for a run. The table holds one question for all its rows. `alone`: not under a heading, so the words must say what it is. */
+export function ResearchCell({ symbol, name, ask, alone }: Firm & { ask: (of: Firm) => void; alone?: boolean }) {
+  const { research } = useLive(), x = useLabel(symbol), r = x?.report;
+  if (!research) return null;
+  const word = r ? "Run again" : x?.failed ? "Try again" : alone ? "Deep research" : "Start", what = (s: string) => (alone ? `Research ${s.toLowerCase()}` : s);
+  return <span className="rescell">{r && <a href={reportLink(symbol)} title={`Read the research of ${day(r.run_date)}: ${r.headline}`}>{alone ? <ResearchTag symbol={symbol} /> : <VerdictTag verdict={r.verdict} outdated={r.outdated} />}</a>}
+    {x?.running ? <Badge tone="blue">{what("Running")}</Badge> : <>{x?.failed && <span title={x.failed}><Badge tone="critical">{what("Failed")}</Badge></span>}<button className="btn sm" aria-label={`${word}${word === "Deep research" ? "" : ": deep research"} on ${plain(name)}`} onClick={() => ask({ symbol, name })}>{word}</button></>}</span>;
 }
 
 const Running = ({ x }: { x: Label }) => <p className="note">Research has been running since {istDay(x.asked_at) === istDay(Date.now()) ? clock(x.asked_at) : when(x.asked_at)}. It takes about 10 minutes and appears here by itself. {x.run_url ? <Source url={x.run_url}>Watch the run</Source> : "Claude did not confirm the start, so it may not come."}</p>;

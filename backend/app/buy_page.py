@@ -4,14 +4,14 @@ from collections import defaultdict
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
-from sqlalchemy import select, text
+from sqlalchemy import select, text, update
 
 from . import buys as B
 from . import support as S
 from . import trading as T
 from .core.db import session_scope
 from .core.timeutil import IST, now_ist, now_utc
-from .models import BuyDay, BuyIdea, BuyOrder, IngestionRun, Instrument, Job
+from .models import BuyDay, BuyIdea, BuyOrder, IngestionRun, Instrument, Job, StockView
 from .regime import holidays, is_session, next_open
 
 OPEN = ("waiting", "held", "selling")
@@ -146,18 +146,10 @@ def approve(s, idea_id: int, quantity: int) -> BuyOrder:
         raise Refused("You already hold this company or have approved it")
     o = BuyOrder(idea_id=x.id, instrument_id=x.instrument_id, quantity=quantity, status="waiting", approved_at=now_utc())
     s.add(o)
+    s.execute(update(StockView).where(StockView.instrument_id == x.instrument_id, StockView.ended_at.is_(None)).values(ended_at=o.approved_at, ended_how="bought"))
     x.skipped_at = None
     s.flush()
     return o
-
-
-def skip(s, idea_id: int, yes: bool) -> BuyIdea:
-    """Decide against a recommendation, or take that back. It is followed either way."""
-    x = current(s, idea_id)
-    if yes and s.scalar(select(BuyOrder.id).where(BuyOrder.idea_id == x.id, BuyOrder.status.in_(OPEN))):
-        raise Refused("You have approved this one already")
-    x.skipped_at = now_utc() if yes else None
-    return x
 
 
 def sell(s, order_id: int) -> BuyOrder:
@@ -178,6 +170,7 @@ def undo(s, order_id: int) -> BuyOrder:
         raise Refused("The price was already fixed when the next 15-minute candle began")
     if o.status == "waiting":
         o.status = "cancelled"
+        s.execute(update(StockView).where(StockView.instrument_id == o.instrument_id, StockView.ended_at == o.approved_at, StockView.ended_how == "bought").values(ended_at=None, ended_how=None))
     else:
         o.status, o.sell_asked_at = "held", None
     return o
@@ -238,7 +231,8 @@ def pulse(s) -> dict:
     trades = is_session(today, closed)
     run = s.execute(select(IngestionRun.status, IngestionRun.started_at, IngestionRun.finished_at, IngestionRun.progress, IngestionRun.error).where(
         IngestionRun.name == "buys_live", IngestionRun.started_at >= datetime.combine(today, time(0), IST)).order_by(IngestionRun.id.desc()).limit(1)).mappings().first()
-    count, left = s.execute(text("""select count(*), count(*) filter (where b.skipped_at is null and not exists (select 1 from buy_order o where o.instrument_id = b.instrument_id and o.status in ('waiting', 'held', 'selling')))
+    count, left = s.execute(text("""select count(*), count(*) filter (where not exists (select 1 from buy_order o where o.instrument_id = b.instrument_id and o.status in ('waiting', 'held', 'selling'))
+            and not exists (select 1 from stock_view v where v.instrument_id = b.instrument_id and v.ended_at is null and v.reached_at is null))
         from buy_idea b where b.version = :v and b.session_date = :d"""), {"v": B.VERSION, "d": day and day.session_date}).one()
     live = prices(s)
     alerts = rows(s, """select o.id, i.symbol, i.name, o.touched as what, o.touched_on as on, o.touched_at as at, o.stop::float8, o.target::float8, o.result_pct::float8 pct from buy_order o join instrument i on i.id = o.instrument_id

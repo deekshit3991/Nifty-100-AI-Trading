@@ -76,6 +76,9 @@ TABLES = {
     "holding": ("Your shares", "The company shares in your Kite account, and the funds the app follows, as last read. Other funds and bonds are left out", {
         "isin": "International number of the share", "symbol": "Symbol as Kite shows it", "exchange": "NSE or BSE: whose price Kite shows for it. The app uses the NSE price", "instrument_id": "The company, see instrument; empty if it is not on NSE", "quantity": "Shares, pledged ones and those not yet delivered included", "average_price": "Average price you paid", "last_price": "Price at Kite when read",
         "previous_close": "Close of the session before", "read_at": "When the account was read"}),
+    "stock_view": ("Buy list", "Why you did not buy a company: a lower price you wait for, or that you are not interested. Earlier views are kept", {
+        "kind": "wait (for a lower price) or no (not interested)", "level": "The price you wait for, in the shares of the day you set it", "reasons": "The reasons you picked", "note": "Your own words", "made_at": "When you noted it", "price_then": "Price at that time",
+        "reached_at": "When the price first touched yours", "reached_price": "The price then", "ended_at": "When the view ended; empty while it is open", "ended_how": "changed, removed or bought"}),
     "research_run": ("Claude research", "Each daily file from the Claude task", {
         "run_date": "Day of the file", "file_name": "Name of the file", "model": "Claude model", "prompt_version": "Version of the instructions", "macro_summary": "Summary of the economy", "executive_summary": "Summary of the day", "watch": "Things to watch",
         "gaps": "What it could not find", "rejected_items": "Items that failed the checks", "superseded": "Replaced by a newer file for that day", "imported_at": "When it was loaded"}),
@@ -84,6 +87,9 @@ TABLES = {
     "deep_report": ("Claude research", "Deep research on one company, asked for on its page. The verdict is a label and steers nothing", {
         "request_id": "Name of the request, part of the file name", "status": "starting, running, done or failed", "asked_at": "When you asked for it; for a report started elsewhere, when it was collected", "sent": "What the run was told about the company",
         "run_url": "The run on claude.ai", "finished_at": "When the report came in or the run failed", "run_date": "Day of the report", "verdict": "clear, clear_with_conditions, avoid or not_enough_evidence", "headline": "The verdict in a sentence", "report": "The whole report"}),
+    "business_text": ("Claude research", "What a company does, how it earns, what protects it and who it competes with. The figures beside it on the page come from the filings", {
+        "request_id": "Name of the request, part of the file name; one run can write about several companies", "status": "starting, running, done or failed", "by_itself": "Whether the app asked for it by itself", "asked_at": "When it was asked for", "run_url": "The run on claude.ai",
+        "finished_at": "When the text came in or the run failed", "written_on": "Day of the text", "body": "The whole text"}),
     "data_source": ("Operations", "Where data comes from and what may be stored", {"code": "Short name", "name": "Full name", "url": "Website", "terms_note": "What its terms say", "storage_status": "Whether storing is allowed"}),
     "source_artifact": ("Operations", "The untouched copy of every response", {"source": "The source, see data_source", "url": "Address asked", "path": "File name in storage", "size": "Bytes", "retrieved_at": "When"}),
     "job": ("Operations", "Queue of loads and calculations", {"name": "Which job", "lane": "Jobs in one lane run one at a time", "params": "Settings", "status": "queued, running, succeeded, failed or needs_login", "trigger": "schedule, manual or follow-up", "run_after": "Not before this time", "attempts": "Times tried"}),

@@ -79,9 +79,9 @@ class KiteClient:
         self.http = httpx.Client(base_url=ROOT, timeout=45, transport=transport, headers={
             "X-Kite-Version": "3", "Authorization": f"token {settings().kite_api_key}:{access_token}"})
 
-    def _get(self, path: str, params: dict | None = None) -> httpx.Response:
+    def _get(self, path: str, params: dict | None = None, tries: int = 5) -> httpx.Response:
         last = ""
-        for attempt in range(5):
+        for attempt in range(tries):
             if attempt:
                 self.sleep(2 ** attempt)
             self.throttle.wait()
@@ -124,14 +124,14 @@ class KiteClient:
     def holdings(self) -> list[dict]:
         return self._get("/portfolio/holdings").json()["data"]
 
-    def quotes(self, keys: list[str]) -> tuple[dict[str, dict], list[bytes]]:
+    def quotes(self, keys: list[str], tries: int = 5) -> tuple[dict[str, dict], list[bytes]]:
         """Full quotes. Kite accepts up to 500 instruments a request, but long option
         names then make the address too long (HTTP 400), so ask for 400. It leaves out any it does not know."""
         out, raw = {}, []
         for i in range(0, len(keys), 400):
             if i:
                 self.sleep(0.7)  # Kite allows about one quote request a second
-            r = self._get("/quote", {"i": keys[i:i + 400]})
+            r = self._get("/quote", {"i": keys[i:i + 400]}, tries)
             out |= r.json()["data"]
             raw.append(r.content)
         return out, raw

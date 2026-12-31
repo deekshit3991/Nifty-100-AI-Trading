@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { clock, istDay, pct, plain, price, short, useApi, when } from "./api";
+import { clock, companyLink, istDay, pct, plain, price, short, useApi, when } from "./api";
+import type { Told } from "./Business";
 import { Companies } from "./Companies";
 import { Company } from "./Company";
 import { Database } from "./Database";
@@ -12,6 +13,7 @@ import { LiveContext, phaseAt, seconds, type Alert, type Pulse } from "./pulse";
 import { System } from "./System";
 import { Today } from "./Today";
 import { Dialog, useSaved } from "./ui";
+import { turned, type View } from "./views";
 import "./style.css";
 
 const icon = (inner: ReactNode) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{inner}</svg>, dot = (x: number, y: number, r = 2) => <circle cx={x} cy={y} r={r} fill="currentColor" />;
@@ -30,8 +32,10 @@ const reached = (a: Alert) => (a.what === "stop" ? "fell to your stop" : "reache
 function App() {
   const [at, setAt] = useState(route), { data: p, error, reload } = useApi<Pulse>("pulse", 15000), behind = useMemo(() => (p ? Date.parse(p.now) - Date.now() : 0), [p]);
   const [toast, setToast] = useState<{ text: string; undo?: () => void; id: number }>(), [find, setFind] = useState(false), [login, setLogin] = useState(false), [seen, setSeen] = useSaved<string[]>("alerts-seen", []);
-  const say = useMemo(() => (text: string, undo?: () => void) => setToast({ text, undo, id: Date.now() }), []), deep = useApi<Label[]>("research/deep", 30000), running = useRef<string[]>([]), live = useMemo(() => ({ p, behind, reload, say, research: deep.data, renew: deep.reload }), [p, behind, reload, say, deep.data, deep.reload]);
+  const say = useMemo(() => (text: string, undo?: () => void) => setToast({ text, undo, id: Date.now() }), []), deep = useApi<Label[]>("research/deep", 30000), running = useRef<string[]>([]), own = useApi<View[]>("views", 20000), told = useApi<Told[]>("business", 30000), writing = useRef<string[]>([]);
+  const live = useMemo(() => ({ p, behind, reload, say, research: deep.data, renew: deep.reload, views: own.data, renewViews: own.reload, business: told.data, renewBusiness: told.reload }), [p, behind, reload, say, deep.data, deep.reload, own.data, own.reload, told.data, told.reload]);
   useEffect(() => { if (!deep.data) return; for (const r of deep.data) if (!r.running && running.current.includes(r.symbol)) say(`Research on ${plain(r.name)} ${r.failed ? "failed" : "is ready"}`); running.current = deep.data.filter((r) => r.running).map((r) => r.symbol); }, [deep.data, say]);
+  useEffect(() => { if (!told.data) return; for (const x of told.data) if (!x.running && writing.current.includes(x.symbol)) say(x.failed ? `Writing about ${plain(x.name)} failed` : `The business of ${plain(x.name)} is written`); writing.current = told.data.filter((x) => x.running && !x.by_itself).map((x) => x.symbol); }, [told.data, say]);
   useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(undefined), toast.undo ? 7000 : 5000); return () => clearTimeout(t); }, [toast]);
   useEffect(() => {
     const moved = () => { const next = route(); setAt((was) => { if (was[0] !== next[0] || next[0] !== "database" || was[1] !== next[1]) scrollTo(0, 0); return next; }); setToast((t) => (t?.undo ? t : undefined)); };
@@ -41,8 +45,8 @@ function App() {
     if (back) { say(back === "connected" ? "Kite is connected" : "Kite login did not complete. Try again."); history.replaceState(null, "", location.pathname + location.hash); }
     return () => { removeEventListener("hashchange", moved); removeEventListener("keydown", key); };
   }, [say]);
-  const id = (a: Alert) => `${a.id}:${a.what}:${a.on}`, alerts = (p?.alerts ?? []).filter((a) => !seen.includes(id(a))), phase = p && phaseAt(p, seconds(behind)), fresh = !!p?.list && p.list.date === p.today, left = fresh ? p!.list!.left : 0, due = left > 0 && phase === "list";
-  useEffect(() => { const page = at[0] === "company" ? at[1] : PAGES.find(([h]) => h === at[0])![1]; document.title = `${alerts.length ? `(!) ${alerts[0].symbol} ${reached(alerts[0])}` : due ? `(${left}) to decide by 15:15` : page} – Nifty desk`; }, [at, alerts.length, alerts[0]?.id, due, left]);  // eslint-disable-line
+  const id = (a: Alert) => `${a.id}:${a.what}:${a.on}`, alerts = (p?.alerts ?? []).filter((a) => !seen.includes(id(a))), phase = p && phaseAt(p, seconds(behind)), fresh = !!p?.list && p.list.date === p.today, left = fresh ? p!.list!.left : 0, due = left > 0 && phase === "list", hits = (own.data ?? []).filter((v) => v.reached && !v.ended_at && !seen.includes(`view:${v.id}`));
+  useEffect(() => { const page = at[0] === "company" ? at[1] : PAGES.find(([h]) => h === at[0])![1]; document.title = `${alerts.length ? `(!) ${alerts[0].symbol} ${reached(alerts[0])}` : hits.length ? `(!) ${hits[0].symbol} reached your price` : due ? `(${left}) to decide by 15:15` : page} – Nifty desk`; }, [at, alerts.length, alerts[0]?.id, hits.length, hits[0]?.id, due, left]);  // eslint-disable-line
   const [page, a, b, c] = at, on = p?.kite.connected;
   useLayoutEffect(() => { document.body.dataset.page = page === "company" ? "companies" : page; }, [page]);
   return <LiveContext value={live}>
@@ -52,8 +56,11 @@ function App() {
       <button className="find" onClick={() => setFind(true)} aria-label="Search a company"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="7" cy="7" r="4.8" /><path d="M10.600 10.600L14 14" /></svg><span>Search a company</span><kbd>Ctrl K</kbd></button></div>
       {alerts.map((x) => <div key={id(x)} role="alert" className={`alarm ${x.what}`}><div className="wrap"><p><b>{plain(x.name)} {reached(x)}</b> of {price(x.what === "stop" ? x.stop : x.target)}{x.at && istDay(x.at) === x.on ? (x.on === p!.today ? ` at ${clock(x.at)}` : ` on ${when(x.at)}`) : ` on ${short(x.on)}`}.{x.price != null ? ` It is at ${price(x.price)} now.` : x.pct != null ? ` It stood at ${pct(x.pct)} after costs.` : ""} Selling is your decision.</p>
         <a className="btn sm" href="#portfolio">Open portfolio</a><button className="btn sm" onClick={() => setSeen([...seen.slice(-50), id(x)])}>Hide</button></div></div>)}
+      {hits.length > 0 && <div role="alert" className="alarm target mineprice"><div className="wrap">{hits.length > 1 ? <p><b>{hits.length} companies reached your price:</b> {hits.slice(0, 4).map((v) => `${plain(v.name)} ${price(v.level)}`).join(", ")}{hits.length > 4 && ` and ${hits.length - 4} more`}.</p>
+        : <p><b>{plain(hits[0].name)} reached your price</b> of {price(hits[0].level)}{hits[0].reached_at && (istDay(hits[0].reached_at) === p?.today ? ` at ${clock(hits[0].reached_at)}` : ` on ${when(hits[0].reached_at)}`)}. {turned(hits[0])}</p>}
+        <a className="btn sm" href={hits.length > 1 ? "#companies/waiting" : companyLink(hits[0].symbol)}>{hits.length > 1 ? "Look at them" : "Look at it"}</a><button className="btn sm" onClick={() => setSeen([...seen.slice(-50), ...hits.map((v) => `view:${v.id}`)])}>Hide</button></div></div>}
       {error && <div role="alert" className="alarm stop"><div className="wrap"><p><b>The app does not answer.</b> What you see may be out of date. {error}</p></div></div>}</header>
-    <main>{page === "today" ? <Today part={a} /> : page === "portfolio" ? <Portfolio /> : page === "companies" ? <Companies /> : page === "company" && a && b === "report" ? <Report key={`${a}/${c}`} symbol={a} id={c} /> : page === "company" ? <Company key={a} symbol={a ?? "NIFTY 50"} /> : page === "market" ? <Market view={a} /> : page === "database" ? <Database view={a} name={b} /> : <System view={a} />}</main>
+    <main>{page === "today" ? <Today part={a} /> : page === "portfolio" ? <Portfolio /> : page === "companies" ? <Companies part={a} /> : page === "company" && a && b === "report" ? <Report key={`${a}/${c}`} symbol={a} id={c} /> : page === "company" ? <Company key={a} symbol={a ?? "NIFTY 50"} /> : page === "market" ? <Market view={a} /> : page === "database" ? <Database view={a} name={b} /> : <System view={a} />}</main>
     <Dialog open={find} close={() => setFind(false)} label="Search" className="finder"><Find close={() => setFind(false)} /></Dialog>
     <Dialog open={login} close={() => setLogin(false)} label="Kite login"><div className="in"><h2>Kite is connected</h2><p>The login lasts until {when(p?.kite.expires_at)}. You log in once each trading day: before 15:00 for the list, and before 16:15 for the day's prices.{p?.priced_at && ` The newest price is from ${when(p.priced_at)}.`}</p>
       <div className="answers"><a className="btn" href="/api/v1/kite/login">Log in again</a><button className="btn go" onClick={() => setLogin(false)}>Close</button></div></div></Dialog>

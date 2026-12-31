@@ -47,8 +47,8 @@ export const move = (o: Order) => (o.entry && o.last_price ? 100 * (o.last_price
 /** Weakest first; a purchase that still waits for its price comes before them. */
 export const weakest = (list: Order[]) => [...list].sort((a, b) => (move(a) ?? -99) - (move(b) ?? -99));
 
-export type Choice = "yes" | "no" | "held" | null;
-export const choice = (x: Idea, orders: Order[]): Choice => (orders.some((o) => o.idea_id === x.id && isOpen(o)) ? "yes" : x.skipped_at ? "no" : x.held ? "held" : null);
+export type Choice = "yes" | "held" | null;
+export const choice = (x: Idea, orders: Order[]): Choice => (orders.some((o) => o.idea_id === x.id && isOpen(o)) ? "yes" : x.held ? "held" : null);
 export const above = (n: Near) => Math.max(0, n.now ? 100 * (n.now.price / n.high - 1) : n.away);
 
 /** What the test on past data said, in one line. */

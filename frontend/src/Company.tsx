@@ -3,9 +3,13 @@ import { clock, companyLink, crore, day, istDay, many, num, pct, plain, price as
 import { isOpen, move, useBuys } from "./buys";
 import { compact, EVENT_NAMES, PriceChart, signed, type Average, type OpenInterest, type Bar, type ChartEvent, type EventKind, type Step, type Zone } from "./Chart";
 import { Scores, type One } from "./Companies";
+import { Business, useTold } from "./Business";
 import { DeepCard, ResearchTag } from "./Deep";
+import { LiveSwitch, Ticking, useLook } from "./Live";
 import { Owned, useShares } from "./Holdings";
 import { Card, Check, Failed, Fold, Head, Loading, N, Notice, RangeBar, Segmented, Source, Table, useSaved } from "./ui";
+import { ViewCard } from "./View";
+import { useView, zone as watched } from "./views";
 
 type Fact = { metric: string; period_type: string; value: string; unit: string };
 type Detail = {
@@ -148,14 +152,14 @@ function standing(one: One | undefined, listed: boolean, away: number | null) {
 }
 
 export function Company({ symbol }: { symbol: string }) {
-  const [range, setRange] = useState<Range>("1 year");
+  const [range, setRange] = useState<Range>("1 year"), mine = useView(symbol), told = useTold(symbol)?.text;
   const [basis, setBasis] = useState("consolidated");
   const [saved, setOptions] = useSaved("chart", OPTIONS);
   const options = { ...OPTIONS, ...saved };
   const set = (o: Partial<typeof OPTIONS>) => setOptions({ ...options, ...o });
   const path = `instruments/${encodeURIComponent(symbol)}`;
   const { data, error } = useApi<Detail>(path);
-  const stock = data?.kind === "stock", fund = data?.kind === "fund";
+  const stock = data?.kind === "stock", fund = data?.kind === "fund", looking = useLook(symbol, stock || fund);
   const scores = useApi<One>(stock ? `${path}/screen` : "").data, buys = useBuys().data, share = useShares().data?.shares.find((x) => x.symbol === symbol);
   const value = useApi<Valuation>(stock ? `${path}/valuation` : "");
   const derived = useApi<Derivatives>(data && data.kind !== "global" ? `${path}/derivatives` : "");
@@ -191,14 +195,15 @@ export function Company({ symbol }: { symbol: string }) {
 
   if (!data) return error ? <Head title="No such company" text={<>{error}. <a href="#companies">See all companies</a></>} /> : <Loading />;
   const list = bars.data, [previous, end] = recent.data?.slice(-2) ?? [];
-  const idea = buys?.groups?.flatMap((g) => g.ideas).find((x) => x.symbol === symbol), own = buys?.orders.find((o) => o.symbol === symbol && isOpen(o)), now = idea?.now ?? buys?.day?.near.find((x) => x.symbol === symbol)?.now ?? (own?.at ? { price: own.last_price!, close: own.before ?? null, at: own.at } : share?.at ? { price: share.price, close: share.before, at: share.at } : null);
+  const idea = buys?.groups?.flatMap((g) => g.ideas).find((x) => x.symbol === symbol), own = buys?.orders.find((o) => o.symbol === symbol && isOpen(o)), now = looking.look ?? idea?.now ?? buys?.day?.near.find((x) => x.symbol === symbol)?.now ?? (own?.at ? { price: own.last_price!, close: own.before ?? null, at: own.at } : share?.at ? { price: share.price, close: share.before, at: share.at } : null);
   const live = now && end && istDay(now.at) > end.session_date ? now : null, price = live ? live.price : end && Number(end.close), before = live ? live.close ?? (end && Number(end.close)) : previous && Number(previous.close), change = price && before ? 100 * (price / before - 1) : null;
   const hasVolume = !!list?.some((b) => b.volume > 0), v = value.data, zone = more?.zones[0], away = zone && price ? 100 * Math.max(0, price / zone.high - 1) : null, failed = bars.error ?? (stock ? value.error : undefined) ?? derived.error ?? deep.error;
-  return <><Head title={<>{plain(data.name)} <ResearchTag symbol={symbol} /></>} text={`${symbol}, ${stock || fund ? trade(data.industry) : data.kind === "index" ? "index" : "overseas index"}. ${stock ? standing(scores, !!idea, away) : fund ? "It is not a company, so it has no scores and cannot reach the buy list." : ""}`}>
-      {price != null && <div className="quote"><div className="price">{stock || fund ? rupee(price) : num(price)}</div><p className={`r ${tone(change)}`}>{pct(change)} {live ? `today, ${clock(live.at)}` : `on ${day(end!.session_date)}`}</p></div>}</Head>
+  return <><Head title={<>{plain(data.name)} <ResearchTag symbol={symbol} /></>} text={`${told ? `${told.line} ` : ""}${symbol}, ${stock || fund ? trade(data.industry) : data.kind === "index" ? "index" : "overseas index"}. ${stock ? standing(scores, !!idea, away) : fund ? "It is not a company, so it has no scores and cannot reach the buy list." : ""}`}>
+      {price != null && <div className="quote"><div className="price">{stock || fund ? <Ticking value={price} /> : num(price)}</div><p className={`r ${tone(change)}`}>{pct(change)} {live ? `today, ${clock(live.at)}` : `on ${day(end!.session_date)}`}</p><LiveSwitch l={looking} /></div>}</Head>
     <div className="wrap body stack"><Failed error={failed} />
       {share && <Owned x={share} />}
       {(idea || own) && <p className="note">{own ? <>You bought {num(own.quantity, 0)} shares with pretend money{own.entry ? ` at ${rupee(own.entry)}, now ${pct(move(own))}` : ", waiting for a price"}. <a href="#portfolio">Open portfolio</a></> : <>Recommended on {day(idea!.session_date)} with {num(idea!.conviction, 0)} points. <a href="#today/list">Read the case</a></>}</p>}
+      {stock && <ViewCard of={{ symbol, name: data.name, now: price ?? null, picks: (more?.zones ?? []).slice(0, 3).map((z) => ({ price: Math.round(z.high), text: "support" })) }} />}
       <section>
         <div className="charthead"><Segmented label="Period" options={Object.keys(RANGES) as Range[]} value={range} onChange={setRange} /><Segmented label="Chart type" options={["Line", "Candles"] as const} value={options.style} onChange={(style) => set({ style })} /></div>
         <div className="show">
@@ -210,7 +215,7 @@ export function Company({ symbol }: { symbol: string }) {
             {KINDS.map((k) => <Check key={k} on={options[k]} set={(on) => set({ [k]: on })}><i className={`mark ${k}`} />{EVENT_NAMES[k]}</Check>)}</>}
         </div>
         {!list ? <div className="hold"><Notice>Loading…</Notice></div> : list.length < 2 ? <p className="empty">No prices loaded yet for this range.</p>
-          : <><PriceChart bars={list} intraday={intraday} money={stock || fund} show={options} events={events} steps={v?.steps ?? []} openInterest={derived.data?.open_interest ?? []} averages={more?.averages ?? NONE} zones={more?.zones ?? NONE} />
+          : <><PriceChart bars={list} intraday={intraday} money={stock || fund} show={options} events={events} steps={v?.steps ?? []} openInterest={derived.data?.open_interest ?? []} averages={more?.averages ?? NONE} zones={mine?.level ? [{ ...watched(mine.level), times: 0, last: "", mine: true }, ...(more?.zones ?? [])] : more?.zones ?? NONE} />
             {!!more?.zones.length && <details className="more"><summary>Support levels</summary><Table id="zones" cols={[N("From"), N("To"), N("Turned up there"), "Last time"]}>
               {more.zones.map((z) => <tr key={z.low}><td className="n">{num(z.low)}</td><td className="n">{num(z.high)}</td><td className="n">{z.times} times</td><td>{day(z.last)}</td></tr>)}</Table>
               <Notice>The nearest levels at or below the price, found as for the buy list: a narrow range from which the price rose at least twice, on both the daily and the weekly chart. It describes the past; it does not have to hold.</Notice></details>}
@@ -222,6 +227,7 @@ export function Company({ symbol }: { symbol: string }) {
           {data.quote.spread_bps && `, bid ${num(data.quote.best_bid)}, offer ${num(data.quote.best_ask)}, spread ${num(data.quote.spread_bps)} basis points`}
           {data.quote.lower_circuit && `, price band ${num(data.quote.lower_circuit)} to ${num(data.quote.upper_circuit)}`}.</Notice>}
       </section>
+      {stock && <Business symbol={symbol} name={data.name} />}
       {stock && <DeepCard symbol={symbol} name={data.name} />}
       {scores?.date && <Scores data={scores} />}
       {(quarters.length > 1 || !!more?.owners.length) && <div className="even">{quarters.length > 1 && <Card title="Net profit by quarter, ₹ crore" action={other}><Profits list={quarters} /></Card>}

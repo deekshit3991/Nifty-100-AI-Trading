@@ -559,6 +559,25 @@ class LivePrice(Base):
     fetched_at: Mapped[datetime]
 
 
+# ---------- your own view ----------
+class StockView(Base):
+    """Why you did not buy a company: a lower price you wait for, or that you are not interested. One open view per company; earlier ones are kept."""
+    __tablename__ = "stock_view"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"))
+    kind: Mapped[str] = mapped_column(String(10))  # wait | no
+    level: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))  # in the shares of the day it was made
+    reasons: Mapped[list]
+    note: Mapped[str] = mapped_column(Text)
+    made_at: Mapped[datetime]
+    price_then: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    reached_at: Mapped[datetime | None]
+    reached_price: Mapped[Decimal | None] = mapped_column(Numeric(14, 4))
+    ended_at: Mapped[datetime | None]
+    ended_how: Mapped[str | None] = mapped_column(String(10))  # changed | removed | bought
+    __table_args__ = (Index("ix_stock_view_stock", "instrument_id", "made_at"), Index("uq_stock_view_open", "instrument_id", unique=True, postgresql_where=text("ended_at is null")))
+
+
 # ---------- your own shares ----------
 class Holding(Base):
     """The company shares in your Kite account, and the funds the app follows, as last read. Each read replaces them all."""
@@ -593,6 +612,24 @@ class DeepReport(Base):
     report: Mapped[dict | None]
     __table_args__ = (Index("ix_deep_report_stock", "instrument_id", "asked_at"),
                       Index("uq_deep_report_active", "instrument_id", unique=True, postgresql_where=text("status in ('starting','running')")))
+
+
+class BusinessText(Base):
+    """What a company does, how it earns, what protects it and who it competes with, written by a Claude cloud task. The figures beside it come from the filings."""
+    __tablename__ = "business_text"
+    id: Mapped[int] = pk()
+    instrument_id: Mapped[int] = mapped_column(ForeignKey("instrument.id"))
+    request_id: Mapped[str] = mapped_column(String(40))  # one run can write about several companies
+    status: Mapped[str] = mapped_column(String(10))  # starting | running | done | failed
+    by_itself: Mapped[bool] = mapped_column(Boolean)  # started by the app, not by a button
+    asked_at: Mapped[datetime]
+    run_url: Mapped[str | None] = mapped_column(Text)
+    finished_at: Mapped[datetime | None]
+    error: Mapped[str | None] = mapped_column(Text)
+    written_on: Mapped[date | None]
+    body: Mapped[dict | None]
+    __table_args__ = (UniqueConstraint("request_id", "instrument_id"), Index("ix_business_text_stock", "instrument_id", "asked_at"),
+                      Index("uq_business_text_active", "instrument_id", unique=True, postgresql_where=text("status in ('starting','running')")))
 
 
 # ---------- Claude research (staging only) ----------

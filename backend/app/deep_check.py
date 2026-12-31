@@ -1,4 +1,4 @@
-"""Checks a deep research report. claude/deep_research_prompt.md holds an exact copy, which Claude runs before saving."""
+"""Checks a deep research report, and a text about what a company does. claude/deep_research_prompt.md holds an exact copy, which Claude runs before saving."""
 import datetime, json, os, re, sys
 SRC = ["t10", 1, 8]
 POINT = {"title": "t80", "detail": "t400", "sources": SRC}
@@ -22,6 +22,21 @@ SPEC = {
  "sources": [{"id": "t10", "title": "t200", "url": "t2000?", "date": "d?", "opened": "b",
    "kind": ("app", "filing", "company", "regulator", "market_data", "press", "broker")}, 2, 60],
 }
+ICONS = ("bank", "bed", "bike", "bolt", "building", "car", "chip", "cup", "drop", "factory", "flask", "gear", "leaf", "melt", "mine", "paper", "people", "person", "phone", "pill", "plane", "rupee", "screen", "shield", "shop", "tower", "truck", "wrench")
+BUSINESS = {
+ "schema_version": (1,), "prompt_version": ("b1",), "request_id": "t40", "symbol": "t20", "company": "t100", "run_date": "d",
+ "line": "t110", "short": "t60", "since": "n",
+ "facts": [{"value": "t18", "label": "t40", "sources": SRC}, 2, 2],
+ "steps": [{"icon": ICONS, "title": "t34", "text": "t70"}, 3, 3],
+ "parts": {"title": "t60", "list": [{"name": "t40", "pct": "n"}, 0, 5], "sources": ["t10", 0, 8]},
+ "moats": [{"name": "t36", "strength": (1, 2, 3), "text": "t80"}, 3, 4], "weak": "t140",
+ "rivals": {"title": "t90", "unit": "t14?", "list": [{"name": "t40", "symbol": "t20?", "value": "n?", "note": "t80?", "me": "b"}, 2, 6], "sources": SRC},
+ "flags": [{"tone": ("good", "watch"), "title": "t34", "text": "t90", "sources": SRC}, 3, 4],
+ "story": [{"year": "n", "text": "t60"}, 3, 5],
+ "not_checked": ["t200", 0, 6],
+ "sources": [{"id": "t10", "title": "t200", "url": "t2000?", "date": "d?", "opened": "b",
+   "kind": ("app", "filing", "company", "regulator", "market_data", "press", "broker")}, 2, 20],
+}
 def is_date(v):
     try: return isinstance(v, str) and str(datetime.date.fromisoformat(v)) == v
     except ValueError: return False
@@ -40,14 +55,37 @@ def check(v, s, at, bad):
         ok = {"t": lambda: isinstance(v, str) and 0 < len(v.strip()) and len(v) <= int(size), "d": lambda: is_date(v),
               "n": lambda: isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 1e12, "b": lambda: isinstance(v, bool)}[kind]()
         if not ok: bad.append(f"{at}: does not fit {s}")
-def problems(x, name):
-    bad = []
-    check(x, SPEC, "file", bad)
-    if bad: return bad
+def sources(x, bad):
     src = {s["id"]: s for s in x["sources"]}
     if len(src) != len(x["sources"]): bad.append("sources: ids repeat")
     for s in x["sources"]:
         if s["kind"] != "app" and not re.fullmatch(r"https?://\S+", s["url"] or ""): bad.append(f"source {s['id']}: needs a web link")
+    return src
+def names(x, name, bad):
+    if not re.fullmatch(r"[A-Z0-9&-]{1,20}", x["symbol"]) or not re.fullmatch(r"[A-Za-z0-9-]{6,40}", x["request_id"]): bad.append("symbol or request_id: wrong characters")
+    if name != f"{x['run_date']}-{x['symbol']}-{x['request_id']}.json": bad.append("file name does not match its contents")
+def business_problems(x, name):
+    bad = []
+    check(x, BUSINESS, "file", bad)
+    if bad: return bad
+    src, year = sources(x, bad), int(x["run_date"][:4])
+    for at, used in [("parts", x["parts"]), ("rivals", x["rivals"])] + [(f"{k}[{i}]", v) for k in ("facts", "flags") for i, v in enumerate(x[k])]:
+        for u in sorted(set(used["sources"]) - set(src)): bad.append(f"{at}: unknown source {u}")
+        if used["sources"] and not any(src.get(u, {}).get("opened") for u in used["sources"]): bad.append(f"{at}: no opened source")
+    parts, rivals, years = x["parts"]["list"], x["rivals"]["list"], [s["year"] for s in x["story"]]
+    if len(parts) == 1 or parts and not 98 <= sum(p["pct"] for p in parts) <= 102: bad.append("parts: must add up to 100, or be left empty")
+    if any(p["pct"] <= 0 for p in parts) or parts and not x["parts"]["sources"]: bad.append("parts: each must be above 0 and the list needs a source")
+    if sum(r["me"] for r in rivals) != 1: bad.append("rivals: exactly one entry is the company itself")
+    if len({r["value"] is None for r in rivals}) != 1 or any((r["value"] or 0) < 0 for r in rivals): bad.append("rivals: give every one a value, or none")
+    if years != sorted(years) or not all(1600 < y <= year + 15 and y == int(y) for y in years + [x["since"]]) or x["since"] > year: bad.append("story, since: years must be whole and in order")
+    if "watch" not in [f["tone"] for f in x["flags"]]: bad.append("flags: needs at least one to watch")
+    names(x, name, bad)
+    return bad
+def problems(x, name):
+    bad = []
+    check(x, SPEC, "file", bad)
+    if bad: return bad
+    src = sources(x, bad)
     for key in ("conditions", "reasons_for", "reasons_against", "questions", "payments_to_promoter", "scores_missed"):
         for i, item in enumerate(x[key]):
             for u in sorted(set(item["sources"]) - set(src)): bad.append(f"{key}[{i}]: unknown source {u}")
@@ -64,9 +102,9 @@ def problems(x, name):
             if not any(abs(m - want) <= 1 for m in moves): bad.append(f"scenarios: {words}")
     for s in x["scenarios"]:
         if price and abs((s["value_per_share"] / price - 1) * 100 - s["change_pct"]) > 1: bad.append(f"scenario {s['name']}: change_pct does not match")
-    if not re.fullmatch(r"[A-Z0-9&-]{1,20}", x["symbol"]) or not re.fullmatch(r"[A-Za-z0-9-]{6,40}", x["request_id"]): bad.append("symbol or request_id: wrong characters")
-    if name != f"{x['run_date']}-{x['symbol']}-{x['request_id']}.json": bad.append("file name does not match its contents")
+    names(x, name, bad)
     return bad
 if __name__ == "__main__":
-    bad = problems(json.load(open(sys.argv[1], encoding="utf-8")), os.path.basename(sys.argv[1]))
+    x = json.load(open(sys.argv[1], encoding="utf-8"))
+    bad = (business_problems if "moats" in x else problems)(x, os.path.basename(sys.argv[1]))
     print("\n".join(bad) or "OK"); sys.exit(bool(bad))

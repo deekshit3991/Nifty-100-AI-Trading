@@ -1,5 +1,7 @@
 import { createContext, useContext, useEffect, useState } from "react";
+import type { Told } from "./Business";
 import type { Label } from "./Deep";
+import type { View } from "./views";
 
 export type Alert = { id: number; symbol: string; name: string; what: "stop" | "target"; on: string; at: string | null; stop: number; target: number; pct: number | null; price: number | null };
 export type Pulse = {
@@ -10,9 +12,9 @@ export type Pulse = {
 };
 /** off: no trading today. early: before 09:15. open: until 15:00. list: until 15:15, when the price is taken. late: until the close. after: the evening. */
 export type Phase = "off" | "early" | "open" | "list" | "late" | "after";
-type Live = { p?: Pulse; behind: number; reload: () => void; say: (text: string, undo?: () => void) => void; research?: Label[]; renew: () => void };
+type Live = { p?: Pulse; behind: number; reload: () => void; say: (text: string, undo?: () => void) => void; research?: Label[]; renew: () => void; views?: View[]; renewViews: () => Promise<void>; business?: Told[]; renewBusiness: () => Promise<void> };
 
-export const LiveContext = createContext<Live>({ behind: 0, reload: () => {}, say: () => {}, renew: () => {} });
+export const LiveContext = createContext<Live>({ behind: 0, reload: () => {}, say: () => {}, renew: () => {}, renewViews: async () => {}, renewBusiness: async () => {} });
 export const useLive = () => useContext(LiveContext);
 
 export const LIST = 15 * 3600, TAKEN = LIST + 900, LATEST = LIST + 1500, CLOSE = LIST + 1800;

@@ -152,3 +152,71 @@ def test_scores_that_come_in_late_ask_for_the_list(db, monkeypatch):
 
 def test_the_worker_asks_for_prices():
     assert worker.poll_prices is L.poll
+
+
+# ---------- the price of the company you are looking at ----------
+class One(Kite):
+    def quotes(self, keys, tries=5):
+        got, raw = super().quotes(keys)
+        return {k: q | {"volume": 1234, "depth": {"buy": [{"price": 100.5, "quantity": 5}], "sell": [{"price": 101.5, "quantity": 7}]}} for k, q in got.items()}, raw
+
+
+@pytest.fixture
+def looking(held, monkeypatch):
+    clock = [100.0]
+    monkeypatch.setattr(L, "time_now", lambda: clock[0])
+    monkeypatch.setattr(L, "_seen", {})
+    return lambda s: clock.__setitem__(0, clock[0] + s)
+
+
+def test_the_live_price_of_one_company(db, looking):
+    kite = One(HDFCBANK=(101, at(11, 0, 4, AFTER), 99, 102))
+    x = L.look("HDFCBANK", kite, at(11, 0, 5, AFTER))
+    assert x == {"price": 101, "low": 99, "high": 102, "close": 100, "at": at(11, 0, 4, AFTER), "bid": 100.5, "ask": 101.5, "volume": 1234} and kite.asked == [["NSE:HDFCBANK"]]
+    looking(1)
+    assert L.look("HDFCBANK", kite, at(11, 0, 6, AFTER)) == x and len(kite.asked) == 1  # a second tab does not ask again
+    looking(1.5)
+    kite.prices["HDFCBANK"] = (102, at(11, 0, 7, AFTER), 99, 102)
+    assert L.look("HDFCBANK", kite, at(11, 0, 8, AFTER))["price"] == 102 and len(kite.asked) == 2
+    with db() as s:
+        assert [float(p) for p in s.scalars(select(LivePrice.price))] == [102]  # the other pages see it too
+
+
+def test_looking_also_notes_a_touch(db, looking, held):
+    L.look("RELIANCE", One(RELIANCE=(89, at(11, 0, 0, AFTER), 89, 102)), at(11, 0, 5, AFTER))
+    with db() as s:
+        assert s.get(BuyOrder, held).touched == "stop"
+
+
+@pytest.mark.parametrize("symbol, now, words", [
+    ("RELIANCE", at(9, 14, 0, AFTER), "opens at 09:15"), ("RELIANCE", at(15, 31, 0, AFTER), "closed at 15:30"), ("RELIANCE", datetime(2027, 1, 2, 11, 0, tzinfo=IST), "no trading today"),
+    ("RELIANCE", at(9, 15, 2, AFTER), "no price of today"), ("NOPE", at(11, 0, 0, AFTER), "no live price"), ("NIFTY 50", at(11, 0, 0, AFTER), "no live price")])
+def test_why_there_is_no_live_price(db, looking, symbol, now, words):
+    with pytest.raises(L.Closed, match=words):
+        L.look(symbol, One(RELIANCE=(101, at(15, 29), 99, 102)), now)
+    with db() as s:
+        assert not s.scalars(select(LivePrice.price)).all()
+
+
+def test_the_page_says_why_there_is_no_live_price(looking, monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+    ask = lambda: TestClient(app).get("/api/v1/instruments/RELIANCE/live")
+    monkeypatch.setattr(L, "now_ist", lambda: at(16, 0, 0, AFTER))
+    r = ask()
+    assert r.status_code == 409 and "closed at 15:30" in r.json()["detail"]
+    monkeypatch.setattr(L, "now_ist", lambda: at(11, 0, 0, AFTER))
+    r = ask()
+    assert r.status_code == 409 and r.json()["detail"] == "Log in to Kite to get live prices"
+    kite = One(RELIANCE=(101, at(11, 0, 0, AFTER), 99, 102))
+    monkeypatch.setattr(L, "current_client", lambda: kite)
+    r = ask()
+    assert r.status_code == 200 and r.json()["price"] == 101 and kite.http.timeout == L.PATIENCE
+    monkeypatch.setattr(L, "PATIENCE", .01)
+    L._one_at_a_time.acquire()
+    try:
+        r = ask()
+    finally:
+        L._one_at_a_time.release()
+    assert r.status_code == 502 and "slow" in r.json()["detail"]

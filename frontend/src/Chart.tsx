@@ -7,7 +7,7 @@ export type ChartEvent = { date: string; kind: EventKind; text: string; note?: s
 export type OpenInterest = { date: string; oi: number; spot: string | null };
 export type Step = { start: string; eps: number | null };
 export type Average = { date: string; a20: number | null; a50: number | null; a200: number | null };
-export type Zone = { low: number; high: number; times: number; last: string };
+export type Zone = { low: number; high: number; times: number; last: string; mine?: boolean };
 
 /** One drawn slot: a bar, or a week or month of them. */
 type Slot = { from: string; to: string; ts: string; o: number; h: number; l: number; c: number; v: number; n: number };
@@ -159,7 +159,7 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
         }}>
         {m.ticks.map((v) => <g key={v}><line className="grid" x1={L} x2={W - R} y1={y(v)} y2={y(v)} /><text x={T} y={y(v) + 4}>{num(v)}</text></g>)}
         <clipPath id={clip}><rect x={L} y={top} width={plot} height={PRICE} /></clipPath>
-        {shownZones.map((z) => <rect key={z.low} className="zone" x={zoneLeft} width={W - R - zoneLeft} y={z.a} height={z.h} />)}
+        {shownZones.map((z) => <rect key={z.low} className={z.mine ? "zone mine" : "zone"} x={zoneLeft} width={W - R - zoneLeft} y={z.a} height={z.h} />)}
         {marked.map(([k, list]) => {
           const showChip = x(k) - chipEnd > 18;
           if (showChip) chipEnd = x(k);
@@ -174,7 +174,7 @@ export function PriceChart({ bars, intraday, money, show, events, steps, openInt
             <rect className={body >= 4 ? "body" : "body solid"} x={x(k) - body / 2} width={body} y={a} height={Math.max(1, z - a)} /></g>;
         }) : <><path className="area" d={`${line(slots.map((c) => c.c), y)}L${x(last)},${top + PRICE}L${x(0)},${top + PRICE}Z`} /><path className="line" d={line(slots.map((c) => c.c), y)} /></>}
         <g clipPath={`url(#${clip})`}>{lines.map((a) => <path key={a.key} className={`average ${a.key}`} d={line(a.values, y)} />)}</g>
-        {shownZones.filter((z) => z.free).map((z) => <text key={z.low} className="label" x={zoneLeft + 4} y={z.a - 4}>Support {num(z.low, z.low >= 1000 ? 0 : 1)} to {num(z.high, z.high >= 1000 ? 0 : 1)}</text>)}
+        {shownZones.filter((z) => z.free).map((z) => <text key={z.low} className="label" x={zoneLeft + 4} y={z.a - 4}>{z.mine ? "Your price, watched from" : "Support"} {num(z.low, z.low >= 1000 ? 0 : 1)} to {num(z.high, z.high >= 1000 ? 0 : 1)}</text>)}
         {names.map((n) => <text key={n.key} className="ink" x={W - R + 5} y={n.y}>{n.name}</text>)}
         {hasVolume && <g className="volume"><text className="label" x={L} y={volumeTop - 6}>Volume</text>
           <text x={T} y={volumeTop + 8}>{compact(m.volume)}</text><line className="axis" x1={L} x2={W - R} y1={volumeTop + VOLUME} y2={volumeTop + VOLUME} />

@@ -33,9 +33,9 @@ const Rules = () => <Fold title="The exact rules"><ul className="dot read">
 function Earlier({ d }: { d: Page }) {
   const all = d.past ?? [], mean = (list: typeof all) => { const got = list.filter((x) => x.live && x.counted && x.result_pct != null); return got.length ? `${many(got.length, "trade")}, ${pct(got.reduce((a, x) => a + x.result_pct!, 0) / got.length)} on average` : "none yet"; };
   return <Fold title="Earlier recommendations" note={d.record?.live.trades ? `${d.record.live.trades} given live, ${pct(d.record.live.after)} on average` : `The live record starts on ${day(d.begin)}`}>{!all.length ? <Notice>Only the newest list exists so far.</Notice> : <>
-    <p className="read">Of those given live, you bought: {mean(all.filter((x) => x.approved))}. You skipped: {mean(all.filter((x) => x.skipped_at))}.</p>
+    <p className="read">Of those given live, you bought: {mean(all.filter((x) => x.approved))}. You passed on: {mean(all.filter((x) => x.skipped_at))}.</p>
     <Table id="buys-past" tall cols={["Day", "Company", "Sector", N("Points"), "You", N("Price at 15:15"), "What became of it", N("Sessions"), N("After costs")]}>{all.map((x) => { const [mark, label] = ENDS[x.exit_kind ?? "open"]; return <tr key={x.id}><td>{day(x.session_date)}{!x.live && <><br /><span className="mut s">Worked out later</span></>}</td><td><a href={companyLink(x.symbol)}>{x.symbol}</a></td><td>{trade(x.industry)}</td>
-      <td className="n">{num(x.conviction, 0)}</td><td>{x.approved ? "Bought" : x.skipped_at ? "Skipped" : "–"}</td><td className="n">{price(x.entry)}</td><td><Badge tone={mark}>{label}</Badge></td><td className="n">{x.sessions ?? "–"}</td><td className={`n ${tone(x.result_pct)}`}>{pct(x.result_pct)}</td></tr>; })}</Table>
+      <td className="n">{num(x.conviction, 0)}</td><td>{x.approved ? "Bought" : x.skipped_at ? "Passed on" : "–"}</td><td className="n">{price(x.entry)}</td><td><Badge tone={mark}>{label}</Badge></td><td className="n">{x.sessions ?? "–"}</td><td className={`n ${tone(x.result_pct)}`}>{pct(x.result_pct)}</td></tr>; })}</Table>
     <Notice>Every recommendation, sold at 10% above or below, whether you bought it or not.</Notice></>}</Fold>;
 }
 
